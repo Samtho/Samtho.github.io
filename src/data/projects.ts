@@ -214,7 +214,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
       es: "Entrenar el recomendador con el gusto propio, no con el de la plataforma. El historial completo de Trakt se cruza con 45.000 películas, y el modelo aprende de lo que uno ha visto de verdad.",
       en: "Train the recommender on your own taste, not the platform's. A full Trakt history is crossed with 45,000 films, and the model learns from what you actually watched.",
     },
-    stack: ["HTML", "CSS", "JavaScript", "Trakt", "The Movies Dataset"],
+    stack: ["React", "Python", "scikit-learn", "TypeScript", "Trakt", "TMDB"],
     tags: ["data", "ai"],
     liveUrl: "https://samtho.github.io/the-movies-database/",
     repoUrl: "https://github.com/Samtho/the-movies-database",
