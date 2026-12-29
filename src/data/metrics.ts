@@ -25,7 +25,7 @@ export const metrics: Metric[] = z.array(metricSchema).parse([
   },
   {
     id: "certifications",
-    value: 4,
+    value: 5,
     label: {
       es: "certificaciones en marcos de producto y agilidad",
       en: "certifications in product and agile frameworks",

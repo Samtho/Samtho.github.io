@@ -8,35 +8,35 @@ import { profileSchema, type Profile } from "./schema";
  * Los parrafos se separan con dos saltos de linea.
  */
 const bioEs = [
-  "Empecé como ingeniero de telecomunicaciones en Venezuela. Cables, protocolos, infraestructura: el tipo de trabajo donde si algo se rompe te enteras al instante. De ahí me quedó una idea que sigo aplicando: cuando algo falla hay una causa, y encontrarla vale más que parchear el síntoma.",
-  "Después pasé a producto. Fui Product Owner técnico en una startup de transporte, Product Owner en una plataforma de chatbots y Product Manager con un cliente de utilities.",
-  "En NTT DATA estuve casi seis años. Desde los roles de agilidad trabajé lado a lado con product managers y product owners: los ayudaba en su día a día y les enseñaba qué hacer para que el equipo funcionara mejor y fuera más productivo. Así conocí por dentro negocios, productos y sectores muy distintos, también en empresas grandes.",
-  "En 2025 me mudé a Madrid para cursar un máster en Business Analytics e Inteligencia Artificial. En 2026 entré en Giunti Psychometrics como Product Owner del ecommerce global, donde pongo todo eso en práctica: quién es dueño de qué, qué se prioriza y por qué, y cómo cada decisión llega a la persona correcta.",
-  "Hoy uso IA en mi trabajo diario y construyo mis propias apps con ella. Hacia dónde voy: un entorno donde producto tenga influencia estratégica real y donde las decisiones se tomen con criterio.",
+  "Soy ingeniero de telecomunicaciones. Empecé en Venezuela, en proyectos de infraestructura, y después programé el ERP que compartían las empresas de un holding. Ahí entendí cómo se lleva un proyecto y cómo se construye el software por dentro.",
+  "En 2016 llegué a Chile y a una empresa de transporte. Primero aprendí el negocio desde operaciones y al año siguiente pasé a producto. Después fui Product Owner en una consultora y en una plataforma de chatbots, con clientes en Chile, Perú y México.",
+  "En NTT DATA estuve casi seis años. Empecé como Product Manager para una compañía eléctrica y seguí como Scrum Master y Agile Lead en banca y telecomunicaciones. Trabajé lado a lado con product managers y product owners: los ayudaba en su día a día y les enseñaba qué hacer para que el equipo funcionara mejor. Así conocí por dentro negocios, productos y sectores muy distintos.",
+  "En 2025 me mudé a Madrid para cursar un máster en Business Analytics e Inteligencia Artificial. Desde 2026 soy Product Manager del ecommerce global de Giunti Psychometrics, donde pongo todo eso en práctica: qué se prioriza y por qué, quién decide y cómo cada decisión llega a quien la necesita.",
+  "Uso IA en mi trabajo diario y construyo mis propias apps con ella. Me interesa el producto con influencia estratégica real, donde las decisiones se toman con criterio.",
 ].join("\n\n");
 
 const bioEn = [
-  "I started out as a telecommunications engineer in Venezuela. Cables, protocols, infrastructure: the kind of work where you find out the instant something breaks. It left me with an idea I still apply: when something fails there is a cause, and finding it is worth more than patching the symptom.",
-  "Then I moved into product. I was a technical Product Owner at a transport startup, a Product Owner on a chatbot platform and a Product Manager with a utilities client.",
-  "I spent almost six years at NTT DATA. From agile roles I worked side by side with product managers and product owners: I helped them day to day and taught them what to do so the team worked better and got more done. That is how I got to know very different businesses, products and industries from the inside, large companies included.",
-  "In 2025 I moved to Madrid for a master's degree in Business Analytics and Artificial Intelligence. In 2026 I joined Giunti Psychometrics as Product Owner of the global ecommerce channel, where I put all of that into practice: who owns what, what gets prioritised and why, and how each decision reaches the right person.",
-  "Today I use AI in my daily work and build my own apps with it. Where I am heading: an environment where product has real strategic influence and where decisions are made with judgement.",
+  "I am a telecommunications engineer. I started in Venezuela on infrastructure projects, and then programmed the ERP shared by the companies of a holding. That is where I understood how a project is run and how software is built from the inside.",
+  "In 2016 I arrived in Chile and joined a transport company. I first learned the business from operations and a year later moved into product. Then I was a Product Owner at a consultancy and on a chatbot platform, with clients in Chile, Peru and Mexico.",
+  "I spent almost six years at NTT DATA. I started as a Product Manager for a power company and went on as Scrum Master and Agile Lead in banking and telecommunications. I worked side by side with product managers and product owners: I helped them day to day and taught them what to do so the team worked better. That is how I got to know very different businesses, products and industries from the inside.",
+  "In 2025 I moved to Madrid for a master's degree in Business Analytics and Artificial Intelligence. Since 2026 I have been Product Manager of global ecommerce at Giunti Psychometrics, where I put all of that into practice: what gets prioritised and why, who decides and how each decision reaches the people who need it.",
+  "I use AI in my daily work and build my own apps with it. I care about product with real strategic influence, where decisions are made with judgement.",
 ].join("\n\n");
 
 export const profile: Profile = profileSchema.parse({
   name: "Samuel Ortega",
-  // Opcion A de la ficha. El puesto es Product Owner; el titular del hero
-  // dice Product Manager, igual que en su LinkedIn.
   headline: {
     es: "Product Manager de ecommerce multirregional. Creo claridad donde hay muchos mercados, varios países y ninguna estructura previa.",
     en: "Product Manager for multi-regional ecommerce. I create clarity where there are many markets, several countries and no structure in place.",
   },
   bio: { es: bioEs, en: bioEn },
   location: { es: "Madrid, España", en: "Madrid, Spain" },
-  email: "stortega.11@gmail.com",
+  email: "samuelthomasortega@gmail.com",
   linkedin: "https://www.linkedin.com/in/ortegasamuel",
   github: "https://github.com/Samtho",
   // Decisiones de Sam: el telefono no se publica y el blog personal
   // (thepandoramachine.blogspot.com) no se enlaza por ahora.
   cvPath: "/cv-samuel-ortega.pdf",
+  // Falta sacar la clave en web3forms.com. Sin ella el formulario no se publica.
+  formKey: undefined,
 });

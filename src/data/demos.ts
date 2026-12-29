@@ -2,8 +2,8 @@ import { z } from "zod";
 import { demoSchema, type Demo } from "./schema";
 
 /**
- * Dos antes y despues de las skills. El material es inventado y la pagina lo
- * dice: nada sale de una reunion ni de un ticket real de un empleador.
+ * Dos antes y despues de las skills. El material es de ejemplo: nada sale de
+ * una reunion ni de un ticket real de un empleador.
  */
 export const demos: Demo[] = z.array(demoSchema).parse([
   {

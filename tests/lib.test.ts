@@ -1,15 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
 import { demos } from "@/data/demos";
-import { faultNodes, ROOTS, SYMPTOM } from "@/data/fault";
+import { mapNodes } from "@/data/map";
 import { COMPETENCY_TAGS, findConfidentialTerms } from "@/data/schema";
 import { timeline } from "@/data/timeline";
 import { locales } from "@/i18n/config";
 import en from "@/i18n/dictionaries/en.json";
 import es from "@/i18n/dictionaries/es.json";
 import { getDictionary } from "@/i18n/getDictionary";
-import { formatRange } from "@/lib/date";
+import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments, centerOf, toMonth, tune } from "@/lib/dial";
-import { nodeState } from "@/lib/fault";
+import { sendMessage } from "@/lib/form";
 import { buildMetadata, personJsonLd } from "@/lib/metadata";
 import { fill } from "@/lib/text";
 import { appViews, evidence, stations } from "@/lib/view";
@@ -42,12 +43,11 @@ describe("dial: reparto del tiempo", () => {
 
   it("si dos empleos comparten mes, manda el que empieza", () => {
     const { index } = tune(toMonth("2019-09"), segments);
-    expect(segments[index]?.id).toBe("ntt-data");
+    expect(segments[index]?.id).toBe("ntt-data-product-manager");
   });
 
   it("todos los tramos encuentran su ficha", () => {
-    const ids = segments.map((segment) => segment.id);
-    expect(stations(ids, "es", "hoy")).toHaveLength(ids.length);
+    expect(stations(segments, "es", "hoy")).toHaveLength(segments.length);
   });
 });
 
@@ -77,18 +77,81 @@ describe("dial: claridad de la senal", () => {
   });
 });
 
-describe("la falla", () => {
-  it("todas las piezas reciben de otra que existe", () => {
-    const ids = faultNodes.map((node) => node.id);
-    for (const node of faultNodes) {
-      for (const parent of node.from) expect(ids).toContain(parent);
+describe("dial: estudios en paralelo", () => {
+  const views = stations(segments, "es", "hoy");
+  const studiesOf = (id: string) => views.find((view) => view.id === id)?.studies;
+
+  it("el MBA de 2021 a 2023 aparece en las dos etapas que cruza", () => {
+    expect(studiesOf("ntt-data-scrum-master")).toEqual(["MBA en Transformación Digital"]);
+    expect(studiesOf("ntt-data-agile-lead")).toContain("MBA en Transformación Digital");
+  });
+
+  it("una etapa de estudio no se anuncia a si misma", () => {
+    expect(studiesOf("inesdi-master-business-analytics-ia")).toEqual([]);
+  });
+});
+
+describe("trayectoria completa", () => {
+  it("todo puesto y toda formacion tienen algo que contar", () => {
+    for (const entry of timeline.filter((item) => item.kind !== "certification")) {
+      expect(entry.summary, entry.id).toBeDefined();
     }
   });
 
-  it.each(ROOTS)("con la causa en %s hay solucion y el sintoma se nota", (root) => {
-    const states = faultNodes.map((node) => nodeState(node.id, root, faultNodes));
-    expect(states.filter((state) => state === "root")).toHaveLength(1);
-    expect(nodeState(SYMPTOM, root, faultNodes)).toBe("starved");
+  it("toda certificacion dice quien la emite", () => {
+    for (const entry of timeline.filter((item) => item.kind === "certification")) {
+      expect(entry.org, entry.id).toBeTruthy();
+    }
+  });
+
+  it("cada imagen de certificado existe en public", () => {
+    const images = timeline.flatMap((entry) => entry.certificate?.src ?? []);
+    expect(images.length).toBeGreaterThan(0);
+    for (const src of images) {
+      expect(existsSync(new URL(`../public${src}`, import.meta.url)), src).toBe(true);
+    }
+  });
+
+  it("una certificacion con caducidad ensenia su periodo", () => {
+    const base = { kind: "certification", start: "2025" } as const;
+    expect(entryRange({ ...base, end: "2026" }, "es", "hoy")).toBe("2025 a 2026");
+    expect(entryRange({ ...base, end: null }, "es", "hoy")).toBe("2025");
+  });
+});
+
+describe("mapa de Product Manager", () => {
+  it("no repite partes ni coloca dos en el mismo sitio", () => {
+    expect(new Set(mapNodes.map((node) => node.id)).size).toBe(mapNodes.length);
+    expect(new Set(mapNodes.map((node) => `${node.x},${node.y}`)).size).toBe(mapNodes.length);
+  });
+});
+
+describe("formulario de contacto", () => {
+  const message = { name: "Ana", email: "ana@example.com", message: "Hola" };
+  const reply = (body: unknown, status = 200) =>
+    vi.fn<typeof fetch>(async () => new Response(JSON.stringify(body), { status }));
+
+  it("sin clave no envia nada y lo dice", async () => {
+    const send = reply({ success: true });
+    expect(await sendMessage(message, undefined, send)).toBe("unconnected");
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("manda la clave y lo que escribio la persona", async () => {
+    const send = reply({ success: true });
+    expect(await sendMessage(message, "clave", send)).toBe("sent");
+    const body = JSON.parse(String(send.mock.calls[0]?.[1]?.body));
+    expect(body).toMatchObject({ access_key: "clave", ...message });
+  });
+
+  it("solo da por enviado lo que el servicio confirma", async () => {
+    expect(await sendMessage(message, "clave", reply({ success: false }))).toBe("failed");
+    expect(await sendMessage(message, "clave", reply({ success: true }, 500))).toBe("failed");
+    expect(await sendMessage(message, "clave", reply("no es un objeto"))).toBe("failed");
+    const offline = vi.fn<typeof fetch>(async () => {
+      throw new TypeError("sin red");
+    });
+    expect(await sendMessage(message, "clave", offline)).toBe("failed");
   });
 });
 

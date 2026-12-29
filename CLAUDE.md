@@ -99,13 +99,13 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | Ancla | Sección | Qué se toca |
 |---|---|---|
 | `#overview` | Portada | El dial que recorre la trayectoria |
-| `#about` | De los cables al producto | Bio y cifras |
+| `#about` | Cómo llegué a producto | Bio y cifras |
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
-| `#method` | Cómo trabajo | Encontrar la causa de una falla |
+| `#method` | Cómo trabajo | El mapa de un Product Manager |
 | `#mis-skills` | Sistema de IA | Convertir una petición o una reunión |
-| `#timeline` | Trayectoria completa | Desplegar cada puesto |
-| `#faq`, `#contact` | Preguntas y contacto | Desplegar, copiar el correo |
+| `#timeline` | Trayectoria completa | Desplegar cada puesto, ver certificados |
+| `#faq`, `#contact` | Preguntas y contacto | Desplegar, enviar el formulario, copiar el correo |
 
 Las anclas son las de la versión anterior, para no romper enlaces ya compartidos.
 El id de una app (`/#jano`) la abre en la sección de apps. El conmutador de
@@ -122,7 +122,29 @@ que se construye el sitio.
 
 Criterio de Sam: el hilo es producto. Los años de agilidad se cuentan como el
 sitio desde el que trabajó lado a lado con product managers y product owners,
-ayudándolos y enseñándoles. Los cargos reales no se cambian.
+ayudándolos y enseñándoles.
+
+En Giunti el rol es Product Manager, igual que en su LinkedIn. NTT DATA va partida en
+tres etapas (Product Manager, Scrum Master, Agile Lead) porque son trabajos
+distintos. Las fechas y cargos del resto salen de su LinkedIn.
+
+### El mapa (`src/data/map.ts`)
+
+Es el mapa del oficio, no una autoevaluación. Nunca dice ni insinúa qué parte
+domina Sam y cuál no.
+
+### El formulario de contacto (`src/lib/form.ts`)
+
+Envía por Web3Forms, porque el sitio no tiene servidor. La clave (`formKey` en
+`profile.ts`) es pública por diseño. Va plegado por defecto. Sin clave no se
+muestra en la web publicada; para verlo en local, `FORM_PREVIEW=1 npm run build`. Prohibido `mailto:` en toda la página: un test lo comprueba. Los tests
+nunca envían un mensaje de verdad.
+
+### Los certificados (`public/certs/`)
+
+Salen de los archivos que Sam tiene en LinkedIn. Antes de añadir uno hay que
+mirarlo: no puede llevar número de documento, dirección ni otro dato privado. Una
+certificación caducada lleva `end` y se publica con su periodo de vigencia.
 
 ### Los embeds son perezosos, siempre
 
@@ -168,11 +190,12 @@ src/
 │   ├── Nav, Dial, Wave    cabecera, dial y señal
 │   ├── Projects           lista de apps y app abierta
 │   ├── Capabilities       la frase y sus pruebas
-│   ├── Fault, SkillDemo   los dos juegos de "cómo trabajo"
+│   ├── ProductMap, SkillDemo  lo que se toca en "cómo trabajo"
+│   ├── Certificate, ContactForm
 │   └── Contact
 ├── data/           contenido bilingüe validado con Zod
 ├── i18n/           textos de interfaz
-└── lib/            lógica pura con tests: dial, fault, view, date, metadata
+└── lib/            lógica pura con tests: dial, view, date, form, metadata
 scripts/            og, thumbs, serve (npm run preview)
 ```
 
@@ -211,6 +234,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 
 - `TODO: Sam debe rellenar` nunca se renderiza. Es un dato que falta.
 - `[por definir]` ya no puede llegar a la página: un test rompe el build.
+- Falta la clave del formulario (`profile.formKey`). Al ponerla, el formulario aparece solo.
 - Faltan: foto (`profile.photo`), PDF del CV en `public/cv-samuel-ortega.pdf`
   (el botón aparece solo cuando el archivo existe) y revisar el inglés.
 

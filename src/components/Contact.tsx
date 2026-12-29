@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { ContactForm } from "./ContactForm";
 import { Wave } from "./Wave";
 
 type Props = {
@@ -10,14 +11,18 @@ type Props = {
   github: string;
   /** Solo llega cuando el PDF existe: nunca se ofrece un enlace roto. */
   cv?: string;
+  formKey?: string;
+  /** Sin formulario conectado no se ofrece: nadie escribe para nada. */
+  showForm: boolean;
   dictionary: Dictionary["contact"];
 };
 
 type CopyState = "copy" | "copied" | "copyFailed";
 
-export function Contact({ email, linkedin, github, cv, dictionary }: Props) {
+export function Contact({ email, linkedin, github, cv, formKey, showForm, dictionary }: Props) {
   const [copy, setCopy] = useState<CopyState>("copy");
   const [near, setNear] = useState(false);
+  const [open, setOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   // El ruido se limpia al llegar aqui, igual que en el dial de la portada.
@@ -31,6 +36,19 @@ export function Contact({ email, linkedin, github, cv, dictionary }: Props) {
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
+
+  // Los "Escribeme" de la cabecera y la portada traen aqui con el formulario abierto.
+  useEffect(() => {
+    if (!showForm) return;
+    function onClick(event: MouseEvent) {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[href="#contact-title"]')) {
+        setOpen(true);
+      }
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [showForm]);
 
   async function copyEmail() {
     try {
@@ -48,13 +66,20 @@ export function Contact({ email, linkedin, github, cv, dictionary }: Props) {
         <Wave clarity={near ? 1 : 0} pitch={5} />
         <h2 id="contact-title">{dictionary.title}</h2>
         <p>{dictionary.lead}</p>
-        <a className="contact__mail" href={`mailto:${email}`}>
-          {email}
-        </a>
+        {/* Texto y no enlace: un mailto abre un programa de correo que casi nadie usa. */}
+        <p className="contact__mail">{email}</p>
         <div className="contact__acts">
-          <a className="btn" href={`mailto:${email}`}>
-            {dictionary.write}
-          </a>
+          {showForm ? (
+            <button
+              type="button"
+              className="btn contact__toggle"
+              aria-expanded={open}
+              aria-controls="contact-form"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? dictionary.hide : dictionary.write}
+            </button>
+          ) : null}
           <button type="button" className="btn alt contact__copy" onClick={copyEmail}>
             <span aria-live="polite">{dictionary[copy]}</span>
           </button>
@@ -70,6 +95,13 @@ export function Contact({ email, linkedin, github, cv, dictionary }: Props) {
             </a>
           ) : null}
         </div>
+        {showForm ? (
+          <div id="contact-form" className="contact__form" data-open={open} inert={!open}>
+            <div>
+              <ContactForm formKey={formKey} dictionary={dictionary} />
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

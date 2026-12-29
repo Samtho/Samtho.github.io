@@ -78,6 +78,8 @@ export const profileSchema = z.object({
   /** Foto del hero. Sin ella la seccion funciona igual. */
   photo: z.string().startsWith("/").optional(),
   cvPath: z.string().startsWith("/"),
+  /** Clave de Web3Forms. Es publica por diseno: solo permite escribirle a Sam. */
+  formKey: z.uuid().optional(),
 });
 export type Profile = z.infer<typeof profileSchema>;
 
@@ -117,6 +119,14 @@ const timelineEntryBaseSchema = z.object({
    */
   summary: bilingualSchema.optional(),
   highlights: z.array(bilingualSchema),
+  /** Imagen del certificado o diploma, en public/certs. */
+  certificate: z
+    .object({
+      src: z.string().startsWith("/certs/"),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })
+    .optional(),
   tags: z.array(competencyTagSchema),
 });
 
@@ -342,17 +352,20 @@ export const methodStepSchema = z.object({
 });
 export type MethodStep = z.infer<typeof methodStepSchema>;
 
-/** Una pieza del sistema de ejemplo de la seccion de metodo. */
-export const faultNodeSchema = z.object({
+/** Una parte del mapa de un Product Manager. */
+export const mapNodeSchema = z.object({
   id: z.string().min(1),
   name: bilingualSchema,
   /** Posicion en el plano, en porcentaje. */
   x: z.number().min(0).max(100),
   y: z.number().min(0).max(100),
-  /** Piezas de las que recibe. */
-  from: z.array(z.string()),
+  /** "cycle" va en el recorrido; "core" va dentro y sostiene a las demas. */
+  ring: z.enum(["cycle", "core"]),
+  question: bilingualSchema,
+  topics: z.array(bilingualSchema).min(3),
+  ai: bilingualSchema,
 });
-export type FaultNode = z.infer<typeof faultNodeSchema>;
+export type MapNode = z.infer<typeof mapNodeSchema>;
 
 /** Un antes y despues de una skill, con material inventado para la pagina. */
 export const demoSchema = z.object({

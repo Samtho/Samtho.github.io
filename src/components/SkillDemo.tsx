@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { demos } from "@/data/demos";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
+import type { DemoView } from "@/lib/view";
 
 type Props = {
-  locale: Locale;
+  demos: DemoView[];
   dictionary: Dictionary["system"];
 };
 
 /** De una peticion suelta o una reunion a algo que alguien puede ejecutar. */
-export function SkillDemo({ locale, dictionary }: Props) {
+export function SkillDemo({ demos, dictionary }: Props) {
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState(false);
   const demo = demos[index];
@@ -31,7 +30,7 @@ export function SkillDemo({ locale, dictionary }: Props) {
               setDone(false);
             }}
           >
-            {item.tab[locale]}
+            {item.tab}
           </button>
         ))}
       </div>
@@ -41,7 +40,7 @@ export function SkillDemo({ locale, dictionary }: Props) {
           <h3>{dictionary.before}</h3>
           <div className="demo__talk">
             {demo.before.map((message) => (
-              <p key={message.es}>{message[locale]}</p>
+              <p key={message}>{message}</p>
             ))}
           </div>
           <button type="button" className="btn" onClick={() => setDone(!done)}>
@@ -55,13 +54,13 @@ export function SkillDemo({ locale, dictionary }: Props) {
             {dictionary.empty}
           </p>
           <div className="demo__paper" hidden={!done}>
-            <p className="demo__title">{demo.resultTitle[locale]}</p>
+            <p className="demo__title">{demo.resultTitle}</p>
             {demo.result.map((part) => (
-              <div key={part.label.es}>
-                <h4>{part.label[locale]}</h4>
+              <div key={part.label}>
+                <h4>{part.label}</h4>
                 <ul>
                   {part.items.map((item) => (
-                    <li key={item.es}>{item[locale]}</li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
@@ -69,7 +68,6 @@ export function SkillDemo({ locale, dictionary }: Props) {
           </div>
         </div>
       </div>
-      <p className="demo__note">{dictionary.note}</p>
     </div>
   );
 }

@@ -103,7 +103,7 @@ palabras completas.
 | `src/data/method.ts` | Los tres pasos de método |
 | `src/data/metrics.ts` | Los números de la trayectoria |
 | `src/data/faq.ts` | Preguntas de recruiter |
-| `src/data/fault.ts` | El sistema de ejemplo donde se busca la causa |
+| `src/data/map.ts` | El mapa de un Product Manager |
 | `src/data/demos.ts` | Los ejemplos inventados de las skills |
 | `src/i18n/dictionaries/` | Textos de interfaz, no contenido |
 

@@ -29,8 +29,8 @@ test.describe("portada", () => {
       await previous.click();
       heard.add(await dial(page).getAttribute("aria-valuetext"));
     }
-    // Ocho empleos y el master.
-    expect(heard.size).toBe(9);
+    // Once etapas: diez empleos y el master.
+    expect(heard.size).toBe(11);
   });
 
   test("solo se lee una etapa a la vez", async ({ page }) => {
@@ -86,20 +86,103 @@ test.describe("competencias", () => {
   });
 });
 
-test.describe("la falla", () => {
-  test("se resuelve en la causa y al repetir cambia de sitio", async ({ page }) => {
+test.describe("mapa de Product Manager", () => {
+  test("tocar una parte ensenia su pregunta, y solo la suya", async ({ page }) => {
+    await page.emulateMedia(calm);
     await page.goto("/");
-    const map = page.locator(".fault");
-    await map.getByRole("button", { name: /^Antena/ }).click();
-    await expect(map).toContainText("Antena: funciona");
-    await map.getByRole("button", { name: /^Pantalla/ }).click();
-    await expect(map).toContainText("El problema viene de antes");
-    await map.getByRole("button", { name: /^Router/ }).click();
-    await expect(map).toContainText("Revisiones que necesitaste: 3");
+    const plane = page.getByRole("group", { name: "Partes del mapa" });
+    await plane.getByRole("button", { name: "Prototipado" }).click();
+    await expect(page.locator(".map__card:visible")).toHaveCount(1);
+    await expect(page.locator(".map__card:visible")).toContainText("si la idea funciona");
+    await page.getByRole("button", { name: "Siguiente parte" }).click();
+    await expect(plane.getByRole("button", { name: "Evaluación" })).toHaveAttribute("aria-pressed", "true");
+  });
 
-    await map.getByRole("button", { name: "Romper otra pieza" }).click();
-    await map.getByRole("button", { name: /^Router/ }).click();
-    await expect(map).toContainText("Router: no le llega la señal");
+  for (const width of [320, 375, 1024, 1440]) {
+    test(`a ${width} ninguna parte tapa a otra`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const overlaps = await page.locator(".node").evaluateAll((nodes) => {
+        const boxes = nodes.map((node) => ({ name: node.textContent, box: node.getBoundingClientRect() }));
+        return boxes.flatMap((one, index) =>
+          boxes.slice(index + 1).filter(({ box }) =>
+            one.box.left < box.right && box.left < one.box.right &&
+            one.box.top < box.bottom && box.top < one.box.bottom,
+          ).map((two) => `${one.name} y ${two.name}`),
+        );
+      });
+      expect(overlaps).toEqual([]);
+    });
+  }
+});
+
+test.describe("certificados", () => {
+  test("se ven al pasar el cursor y se abren al pulsar", async ({ page, isMobile }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const thumb = page.getByRole("button", { name: "Ver el certificado: Certified OKR Foundation" });
+    await thumb.scrollIntoViewIfNeeded();
+    if (!isMobile) {
+      await thumb.hover();
+      await expect(page.locator(".cert__peek:visible")).toHaveCount(1);
+    }
+    await thumb.click();
+    const dialog = page.getByRole("dialog", { name: "Certificado: Certified OKR Foundation" });
+    await expect(dialog.getByRole("img")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+});
+
+test.describe("contacto", () => {
+  test("ningun enlace abre el programa de correo", async ({ page }) => {
+    for (const path of ["/", "/en/"]) {
+      await page.goto(path);
+      await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    }
+  });
+
+  test("el formulario empieza plegado y se abre en el mismo sitio", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const card = page.locator(".contact__card");
+    const closed = (await card.boundingBox())?.height ?? 0;
+    await expect(page.getByLabel("Tu mensaje")).toBeHidden();
+    await card.getByRole("button", { name: "Escríbeme" }).click();
+    await expect(page.getByLabel("Tu mensaje")).toBeVisible();
+    expect((await card.boundingBox())?.height ?? 0).toBeGreaterThan(closed + 200);
+    await card.getByRole("button", { name: "Cerrar el formulario" }).click();
+    await expect(page.getByLabel("Tu mensaje")).toBeHidden();
+  });
+
+  test("Escribeme de la portada abre el formulario", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await page.locator(".hero").getByRole("link", { name: "Escríbeme" }).click();
+    await expect(page.getByRole("heading", { name: "¿Qué producto quieres hacer crecer?" })).toBeInViewport();
+    await expect(page.getByLabel("Tu nombre")).toBeVisible();
+  });
+
+  test("no se envia a medias y nunca finge un envio", async ({ page }) => {
+    // Nada sale de verdad: cualquier llamada al servicio se corta aqui.
+    let calls = 0;
+    await page.route("https://api.web3forms.com/**", (route) => {
+      calls += 1;
+      return route.abort();
+    });
+    await page.goto("/");
+    await page.locator(".contact__card").getByRole("button", { name: "Escríbeme" }).click();
+    const send = page.getByRole("button", { name: "Enviar mensaje" });
+    await send.click();
+    await expect(page.getByLabel("Tu nombre")).toBeFocused();
+    expect(calls).toBe(0);
+
+    await page.getByLabel("Tu nombre").fill("Ana");
+    await page.getByLabel("Tu correo").fill("ana@example.com");
+    await page.getByLabel("Tu mensaje").fill("Hola");
+    await send.click();
+    await expect(page.locator(".form [role=status]")).toContainText(/copia mi correo/i);
+    await expect(page.getByLabel("Tu mensaje")).toHaveValue("Hola");
   });
 });
 

@@ -8,7 +8,7 @@
   "nav": {
     "skipToContent": "Skip to content",
     "languageShort": "ES",
-    "languageLabel": "View this page in Spanish",
+    "languageLabel": "ES, view this page in Spanish",
     "label": "Main navigation",
     "menu": "Menu",
     "about": "About me",
@@ -19,17 +19,18 @@
   "hero": {
     "before": "I am Samuel Ortega, a Product Manager who builds apps",
     "mark": "with AI",
-    "lead": "I started out as a telecommunications engineer in Venezuela. Today I am the Product Owner of global ecommerce at Giunti Psychometrics, in Madrid. Along the way I did product, supported it and taught it, across banking, utilities, telecommunications and transport.",
+    "lead": "Today I run the product side of global ecommerce at Giunti Psychometrics, in Madrid. Before that I did product, supported it and taught it across banking, energy, telecommunications and transport, in Chile.",
     "viewProjects": "See my projects"
   },
   "dial": {
     "title": "Turn the dial and move through my career",
     "label": "Move through my career by date",
     "previous": "Previous stage",
-    "next": "Next stage"
+    "next": "Next stage",
+    "parallel": "Studying at the same time"
   },
   "about": {
-    "title": "From cables to product",
+    "title": "How I got into product",
     "from": "from {value} to"
   },
   "apps": {
@@ -56,24 +57,17 @@
   },
   "method": {
     "title": "How I work",
-    "quote": "When something fails there is a cause, and finding it is worth more than patching the symptom.",
-    "gameTitle": "Try it: the screen lost its signal",
-    "gameLead": "Check the parts and find where the cause is.",
-    "check": "Check",
-    "fine": "Working",
-    "starved": "No signal",
-    "root": "The cause",
-    "back": "Signal back",
-    "sayFine": "{name}: working. It passes on what it receives.",
-    "sayStarved": "{name}: the signal never arrives. The problem comes from further back.",
-    "sayRoot": "Found it: {name}. It receives well and delivers badly.",
-    "steps": "Checks you needed: {count}.",
-    "again": "Break another part"
+    "quote": "Before deciding what to build, I look for the cause of the problem. That way the team works on what changes something for the customer.",
+    "mapTitle": "A Product Manager's map",
+    "mapLead": "Pick a part and see which question it answers.",
+    "mapLabel": "Parts of the map",
+    "topics": "What to master",
+    "ai": "With AI",
+    "next": "Next part"
   },
   "system": {
     "title": "My work, turned into a system",
     "lead": "I have a dozen skills of my own: instructions that teach AI to do the tasks I repeat most, with my judgement built in.",
-    "note": "Example made up for this page.",
     "before": "What comes in",
     "after": "What comes out",
     "run": "Run the skill",
@@ -85,19 +79,33 @@
     "work": "Experience",
     "education": "Education",
     "certification": "Certifications",
-    "present": "today"
+    "present": "today",
+    "viewCertificate": "View the certificate: {name}",
+    "certificateAlt": "Certificate: {name}",
+    "close": "Close"
   },
   "faq": {
     "title": "Questions I usually get"
   },
   "contact": {
-    "title": "Tell me what is failing",
-    "lead": "We look for the cause and see what can be built.",
+    "title": "Which product do you want to grow?",
+    "lead": "Tell me where it stands and what you would like to achieve.",
     "write": "Write to me",
     "copy": "Copy the email",
     "copied": "Email copied",
     "copyFailed": "Copy the email by hand",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Your message",
+    "send": "Send message",
+    "sending": "Sending",
+    "sent": "Message sent. I will reply to {email}.",
+    "another": "Write another",
+    "failed": "The message did not go out. Try again or copy my email.",
+    "unconnected": "The form is not connected yet. Copy my email and write to me there.",
+    "privacy": "I only use your details to reply to you. Messages go through Web3Forms.",
+    "hide": "Close the form"
   },
   "tags": {
     "discovery": "discovery",

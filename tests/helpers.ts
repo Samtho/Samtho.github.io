@@ -1,7 +1,7 @@
 import { capabilities } from "@/data/capabilities";
 import { demos } from "@/data/demos";
 import { faq } from "@/data/faq";
-import { faultNodes } from "@/data/fault";
+import { mapNodes } from "@/data/map";
 import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
 import { profile } from "@/data/profile";
@@ -18,7 +18,7 @@ export const dataModules = [
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },
   { file: "src/data/demos.ts", value: demos as unknown },
-  { file: "src/data/fault.ts", value: faultNodes as unknown },
+  { file: "src/data/map.ts", value: mapNodes as unknown },
 ];
 
 /** Recorre cualquier estructura y visita cada valor junto con su ruta. */

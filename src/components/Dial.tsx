@@ -73,7 +73,14 @@ export function Dial({ stations, segments, dictionary }: Props) {
               <p className="dial__role">{station.role}</p>
               <p className="dial__org">{station.org}</p>
             </div>
-            {station.summary ? <p className="dial__sum">{station.summary}</p> : null}
+            <div className="dial__sum">
+              {station.summary ? <p>{station.summary}</p> : null}
+              {station.studies.length > 0 ? (
+                <p className="dial__study">
+                  {dictionary.parallel}: <strong>{station.studies.join(", ")}</strong>
+                </p>
+              ) : null}
+            </div>
           </div>
         ))}
       </div>

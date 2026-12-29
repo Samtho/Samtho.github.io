@@ -7,13 +7,12 @@ import type { Dictionary } from "@/i18n/getDictionary";
 type Props = {
   locale: Locale;
   name: string;
-  email: string;
   dictionary: Dictionary;
 };
 
 const LINKS = ["about", "apps", "method", "timeline"] as const;
 
-export function Nav({ locale, name, email, dictionary }: Props) {
+export function Nav({ locale, name, dictionary }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
   const target = locale === "es" ? localePath.en : localePath.es;
   const { nav, contact } = dictionary;
@@ -46,7 +45,7 @@ export function Nav({ locale, name, email, dictionary }: Props) {
           >
             {nav.languageShort}
           </a>
-          <a className="btn nav__write" href={`mailto:${email}`}>
+          <a className="btn nav__write" href="#contact-title">
             {contact.write}
           </a>
           <button className="btn alt nav__menu" type="button" popoverTarget="menu">

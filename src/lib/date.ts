@@ -1,3 +1,4 @@
+import type { TimelineEntry } from "@/data/schema";
 import type { Locale } from "@/i18n/config";
 
 const YEAR_ONLY = /^\d{4}$/;
@@ -28,4 +29,18 @@ export function formatRange(
   const from = formatDate(start, locale);
   const to = end === null ? presentLabel : formatDate(end, locale);
   return from === to ? from : `${from} ${joiner} ${to}`;
+}
+
+/**
+ * Fechas de una entrada. Una certificacion sin caducidad lleva solo su anio;
+ * con caducidad, el periodo en que estuvo vigente.
+ */
+export function entryRange(
+  entry: Pick<TimelineEntry, "kind" | "start" | "end">,
+  locale: Locale,
+  presentLabel: string,
+): string {
+  return entry.kind === "certification" && entry.end === null
+    ? formatDate(entry.start, locale)
+    : formatRange(entry.start, entry.end, locale, presentLabel);
 }

@@ -1,10 +1,13 @@
 import { capabilities } from "@/data/capabilities";
+import { demos } from "@/data/demos";
+import { mapNodes } from "@/data/map";
 import { projectsByGroup, publicProjects } from "@/data/projects";
 import { COMPETENCY_TAGS, type CompetencyTag, type Project } from "@/data/schema";
 import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
-import { formatRange } from "./date";
+import { entryRange, formatRange } from "./date";
+import { toMonth, type Segment } from "./dial";
 
 /**
  * Traduce los datos bilingues a lo que pinta cada seccion interactiva, ya en
@@ -50,14 +53,16 @@ export type Station = {
   org: string;
   range: string;
   summary?: string;
+  /** Lo que estudiaba a la vez que trabajaba en esta etapa. */
+  studies: string[];
 };
 
 export function stations(
-  ids: string[],
+  segments: Segment[],
   locale: Locale,
   present: string,
 ): Station[] {
-  return ids.flatMap((id) => {
+  return segments.flatMap(({ id, from, to }) => {
     const entry = timeline.find((item) => item.id === id);
     if (!entry) return [];
     return [
@@ -67,6 +72,15 @@ export function stations(
         org: entry.org ?? "",
         range: formatRange(entry.start, entry.end, locale, present),
         summary: entry.summary?.[locale],
+        studies: timeline
+          .filter(
+            (item) =>
+              item.kind === "education" &&
+              item.id !== id &&
+              toMonth(item.start) <= to &&
+              (item.end === null || toMonth(item.end) >= from),
+          )
+          .map((item) => item.role[locale]),
       },
     ];
   });
@@ -111,16 +125,15 @@ export function evidence(
         tagline: project.tagline[locale],
         thumb: project.group === "apps" ? (project.thumb ?? project.id) : undefined,
       })),
+    // Un certificado se estudia, no se vive: esos salen en su propia lista.
     lived: timeline
-      .filter((entry) => entry.tags.includes(tag))
+      .filter((entry) => entry.kind !== "certification" && entry.tags.includes(tag))
       .map((entry) => ({
         id: entry.id,
         title: entry.role[locale],
         detail: [
           entry.org,
-          entry.kind === "certification"
-            ? String(entry.start)
-            : formatRange(entry.start, entry.end, locale, dictionary.timeline.present),
+          entryRange(entry, locale, dictionary.timeline.present),
         ]
           .filter(Boolean)
           .join(", "),
@@ -130,4 +143,46 @@ export function evidence(
 
 function projectTitle(project: Project, locale: Locale): string {
   return project.headline?.[locale] ?? project.name;
+}
+
+export type MapView = {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  ring: "cycle" | "core";
+  question: string;
+  topics: string[];
+  ai: string;
+};
+
+export function mapViews(locale: Locale): MapView[] {
+  return mapNodes.map((node) => ({
+    ...node,
+    name: node.name[locale],
+    question: node.question[locale],
+    topics: node.topics.map((topic) => topic[locale]),
+    ai: node.ai[locale],
+  }));
+}
+
+export type DemoView = {
+  id: string;
+  tab: string;
+  before: string[];
+  resultTitle: string;
+  result: Array<{ label: string; items: string[] }>;
+};
+
+export function demoViews(locale: Locale): DemoView[] {
+  return demos.map((demo) => ({
+    id: demo.id,
+    tab: demo.tab[locale],
+    before: demo.before.map((message) => message[locale]),
+    resultTitle: demo.resultTitle[locale],
+    result: demo.result.map((part) => ({
+      label: part.label[locale],
+      items: part.items.map((item) => item[locale]),
+    })),
+  }));
 }

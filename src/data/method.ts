@@ -10,8 +10,8 @@ export const method: MethodStep[] = z.array(methodStepSchema).parse([
       en: "Look for the cause.",
     },
     description: {
-      es: "Los sistemas tienen lógica. Cuando algo falla hay un motivo, y encontrarlo vale más que tapar el problema.",
-      en: "Systems have a logic. When something fails there is a reason, and finding it is worth more than covering the problem up.",
+      es: "Hablo con quien vive el problema y miro los datos hasta separar el síntoma de lo que lo provoca.",
+      en: "I talk to the people living the problem and look at the data until I can tell the symptom from what is behind it.",
     },
   },
   {

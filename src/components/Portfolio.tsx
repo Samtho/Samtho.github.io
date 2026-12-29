@@ -9,16 +9,17 @@ import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/getDictionary";
 import { hasCv } from "@/lib/assets";
-import { formatRange } from "@/lib/date";
+import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { fill } from "@/lib/text";
-import { appViews, evidence, stations } from "@/lib/view";
+import { appViews, demoViews, evidence, mapViews, stations } from "@/lib/view";
 import { Capabilities } from "./Capabilities";
+import { Certificate } from "./Certificate";
 import { Contact } from "./Contact";
 import { Dial } from "./Dial";
-import { Fault } from "./Fault";
 import { Nav } from "./Nav";
+import { ProductMap } from "./ProductMap";
 import { Projects } from "./Projects";
 import { SkillDemo } from "./SkillDemo";
 
@@ -44,7 +45,7 @@ export function Portfolio({ locale }: Props) {
       <a href="#main" className="skip">
         {t.nav.skipToContent}
       </a>
-      <Nav locale={locale} name={profile.name} email={profile.email} dictionary={t} />
+      <Nav locale={locale} name={profile.name} dictionary={t} />
 
       <main id="main">
         <div id="overview" className="wrap hero">
@@ -54,7 +55,7 @@ export function Portfolio({ locale }: Props) {
           <div className="hero__side">
             <p>{t.hero.lead}</p>
             <div className="acts">
-              <a className="btn" href={`mailto:${profile.email}`}>
+              <a className="btn" href="#contact-title">
                 {t.contact.write}
               </a>
               <a className="btn alt" href="#apps">
@@ -64,7 +65,7 @@ export function Portfolio({ locale }: Props) {
           </div>
           <Dial
             stations={stations(
-              segments.map((segment) => segment.id),
+              segments,
               locale,
               t.timeline.present,
             )}
@@ -112,7 +113,7 @@ export function Portfolio({ locale }: Props) {
           <blockquote>
             <p>“{t.method.quote}”</p>
           </blockquote>
-          <Fault locale={locale} dictionary={t.method} />
+          <ProductMap nodes={mapViews(locale)} dictionary={t.method} />
           <ol className="steps">
             {method.map((step) => (
               <li key={step.id}>
@@ -128,7 +129,7 @@ export function Portfolio({ locale }: Props) {
             <h2 id="system-title">{t.system.title}</h2>
             <p>{t.system.lead}</p>
           </div>
-          <SkillDemo locale={locale} dictionary={t.system} />
+          <SkillDemo demos={demoViews(locale)} dictionary={t.system} />
           <ul className="families">
             {skills?.families.map((family) => (
               <li key={family.label.es}>
@@ -182,6 +183,9 @@ export function Portfolio({ locale }: Props) {
           email={profile.email}
           linkedin={profile.linkedin}
           github={profile.github}
+          formKey={profile.formKey}
+          // FORM_PREVIEW=1 lo ensenia en local antes de tener la clave.
+          showForm={Boolean(profile.formKey) || process.env.FORM_PREVIEW === "1"}
           cv={hasCv ? profile.cvPath : undefined}
           dictionary={t.contact}
         />
@@ -208,13 +212,19 @@ type CvEntryProps = {
   dictionary: Dictionary;
 };
 
-/** Se despliega solo si hay algo dentro. Un cargo sin detalle queda fijo. */
+/** Trabajo y formacion se despliegan. Las certificaciones ensenian su imagen. */
 function CvEntry({ entry, locale, dictionary }: CvEntryProps) {
   const present = dictionary.timeline.present;
-  const range =
-    entry.kind === "certification"
-      ? entry.start
-      : formatRange(entry.start, entry.end, locale, present);
+  const range = entryRange(entry, locale, present);
+  const certificate = entry.certificate ? (
+    <Certificate
+      id={entry.id}
+      {...entry.certificate}
+      alt={fill(dictionary.timeline.certificateAlt, { name: entry.role[locale] })}
+      label={fill(dictionary.timeline.viewCertificate, { name: entry.role[locale] })}
+      close={dictionary.timeline.close}
+    />
+  ) : null;
   const row = (
     <span className="cv__row">
       <strong>{entry.role[locale]}</strong>
@@ -222,8 +232,14 @@ function CvEntry({ entry, locale, dictionary }: CvEntryProps) {
       <span className="num">{range}</span>
     </span>
   );
-  const hasDetail = entry.summary || entry.roles?.length || entry.highlights.length > 0;
-  if (!hasDetail) return <div className="fold fold--still">{row}</div>;
+  if (entry.kind === "certification") {
+    return (
+      <div className="fold fold--still">
+        {row}
+        {certificate}
+      </div>
+    );
+  }
 
   return (
     <details className="fold">
@@ -232,9 +248,14 @@ function CvEntry({ entry, locale, dictionary }: CvEntryProps) {
         <Plus />
       </summary>
       {entry.summary ? <p>{entry.summary[locale]}</p> : null}
-      {entry.highlights.map((highlight) => (
-        <p key={highlight.es}>{highlight[locale]}</p>
-      ))}
+      {entry.highlights.length > 0 ? (
+        <ul className="cv__done">
+          {entry.highlights.map((highlight) => (
+            <li key={highlight.es}>{highlight[locale]}</li>
+          ))}
+        </ul>
+      ) : null}
+      {certificate}
       {entry.roles?.length ? (
         <ul className="cv__roles">
           {entry.roles.map((role) => (
