@@ -25,6 +25,8 @@ const bioEn = [
 
 export const profile: Profile = profileSchema.parse({
   name: "Samuel Ortega",
+  // Recortada, con fondo transparente, a la medida del marco de Companion (100 x 118).
+  photo: "/samuel-ortega.webp",
   headline: {
     es: "Product Manager de ecommerce multirregional. Creo claridad donde hay muchos mercados, varios países y ninguna estructura previa.",
     en: "Product Manager for multi-regional ecommerce. I create clarity where there are many markets, several countries and no structure in place.",

@@ -76,7 +76,7 @@ export const profileSchema = z.object({
   linkedin: pending(z.url()),
   github: z.url(),
   /** Foto del hero. Sin ella la seccion funciona igual. */
-  photo: z.string().startsWith("/").optional(),
+  photo: z.string().startsWith("/"),
   cvPath: z.string().startsWith("/"),
   /** Clave de Web3Forms. Es publica por diseno: solo permite escribirle a Sam. */
   formKey: z.uuid().optional(),
@@ -102,7 +102,14 @@ const timelineEntryBaseSchema = z.object({
    * emisor sin verificar es peor que no publicarlo.
    */
   org: z.string().min(1).optional(),
-  orgLogo: z.string().startsWith("/").optional(),
+  /** Logo para el dial, en public/logos. Las medidas son las de pantalla. */
+  orgLogo: z
+    .object({
+      src: z.string().startsWith("/logos/"),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })
+    .optional(),
   start: pending(dateSchema),
   /** null significa "en curso". El marcador TODO significa "no lo se todavia". */
   end: pending(dateSchema).nullable(),

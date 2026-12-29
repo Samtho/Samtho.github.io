@@ -16,6 +16,20 @@
     "method": "Cómo trabajo",
     "timeline": "Trayectoria"
   },
+  "companion": {
+    "label": "Foto de Samuel Ortega. Escríbeme",
+    "hints": {
+      "overview": "Mueve el dial",
+      "about": "Así empecé",
+      "apps": "Pruébalas aquí",
+      "capabilities": "Cambia la palabra",
+      "method": "Toca el mapa",
+      "mis-skills": "Pulsa y compara",
+      "timeline": "Abre un puesto",
+      "faq": "¿Alguna duda?",
+      "contact": "¿Hablamos?"
+    }
+  },
   "hero": {
     "before": "Soy Samuel Ortega, Product Manager que construye apps",
     "mark": "con IA",

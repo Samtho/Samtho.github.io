@@ -3,16 +3,18 @@
 import { useRef } from "react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { Companion } from "./Companion";
 
 type Props = {
   locale: Locale;
   name: string;
+  photo: string;
   dictionary: Dictionary;
 };
 
 const LINKS = ["about", "apps", "method", "timeline"] as const;
 
-export function Nav({ locale, name, dictionary }: Props) {
+export function Nav({ locale, name, photo, dictionary }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
   const target = locale === "es" ? localePath.en : localePath.es;
   const { nav, contact } = dictionary;
@@ -25,6 +27,7 @@ export function Nav({ locale, name, dictionary }: Props) {
 
   return (
     <header className="nav">
+      <Companion photo={photo} dictionary={dictionary.companion} />
       <div className="wrap nav__bar">
         <a className="nav__name" href="#overview">
           {name}

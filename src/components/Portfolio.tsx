@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
@@ -45,7 +44,7 @@ export function Portfolio({ locale }: Props) {
       <a href="#main" className="skip">
         {t.nav.skipToContent}
       </a>
-      <Nav locale={locale} name={profile.name} dictionary={t} />
+      <Nav locale={locale} name={profile.name} photo={profile.photo} dictionary={t} />
 
       <main id="main">
         <div id="overview" className="wrap hero">
@@ -77,9 +76,6 @@ export function Portfolio({ locale }: Props) {
         <section id="about" className="wrap block about" aria-labelledby="about-title">
           <div className="about__side">
             <h2 id="about-title">{t.about.title}</h2>
-            {profile.photo ? (
-              <img src={profile.photo} alt={profile.name} width={800} height={1000} loading="lazy" />
-            ) : null}
             <ul className="facts">
               {metrics.map((metric) => (
                 <li key={metric.id}>

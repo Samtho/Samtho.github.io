@@ -198,6 +198,66 @@ test.describe("skills", () => {
   });
 });
 
+test("cada etapa del dial ensenia un solo logo, cargado y dentro de la tarjeta", async ({ page }) => {
+  await page.emulateMedia(calm);
+  await page.goto("/");
+  const seen: string[] = [];
+  for (;;) {
+    const shown = page.locator('.dial__logo[data-on="true"]');
+    await expect(shown).toHaveCount(1);
+    const state = await shown.evaluate((node: HTMLImageElement) => {
+      const logo = node.getBoundingClientRect();
+      const card = node.closest(".dial")!.getBoundingClientRect();
+      return {
+        src: node.getAttribute("src")!,
+        ok: node.naturalWidth > 0 && logo.left > card.left && logo.right < card.right,
+      };
+    });
+    expect(state.ok, state.src).toBe(true);
+    seen.push(state.src);
+    const back = page.getByRole("button", { name: "Etapa anterior" });
+    if (await back.isDisabled()) break;
+    await back.click();
+  }
+  expect(seen.length).toBeGreaterThan(9);
+  expect(seen[0]).toBe("/logos/giunti.webp");
+});
+
+test.describe("la foto que acompania", () => {
+  test("baja con la lectura, cambia el consejo y no tapa nada", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en pantallas estrechas va fija en la cabecera");
+    await page.setViewportSize({ width: 1120, height: 800 });
+    await page.goto("/");
+    const companion = page.locator(".companion");
+    await expect(companion).toContainText("Mueve el dial");
+    const start = (await companion.boundingBox())?.y ?? 0;
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(companion).toContainText("¿Hablamos?");
+    await expect.poll(async () => (await companion.boundingBox())?.y ?? 0).toBeGreaterThan(start + 300);
+    const box = await companion.boundingBox();
+    const card = await page.locator(".contact__card").boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThan(card?.x ?? 0);
+  });
+
+  test("con movimiento reducido se queda en su sitio", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const companion = page.locator(".companion");
+    const start = (await companion.boundingBox())?.y;
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    expect((await companion.boundingBox())?.y).toBe(start);
+  });
+
+  test("lleva al formulario", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await page.getByRole("link", { name: "Foto de Samuel Ortega. Escríbeme" }).click();
+    await expect(page.getByLabel("Tu nombre")).toBeVisible();
+  });
+});
+
 test.describe("idioma", () => {
   test("cambia a ingles y conserva la seccion", async ({ page }) => {
     await page.goto("/#method");
@@ -221,7 +281,7 @@ test.describe("reglas de diseno", () => {
             return box.width > 0 && !node.closest("svg") && (box.right > wide + 1 || box.left < -1);
           });
           const broken = [
-            ...document.querySelectorAll(".btn, .chip, .words span, .apps__tabs button, .nav a"),
+            ...document.querySelectorAll(".btn, .chip, .words span, .apps__tabs button, .nav a:not(.companion__face)"),
           ].filter((node) => {
             const range = document.createRange();
             range.selectNodeContents(node);

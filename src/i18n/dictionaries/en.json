@@ -16,6 +16,20 @@
     "method": "How I work",
     "timeline": "Track record"
   },
+  "companion": {
+    "label": "Photo of Samuel Ortega. Write to me",
+    "hints": {
+      "overview": "Move the dial",
+      "about": "How I started",
+      "apps": "Try them here",
+      "capabilities": "Change the word",
+      "method": "Tap the map",
+      "mis-skills": "Press and compare",
+      "timeline": "Open a job",
+      "faq": "Any questions?",
+      "contact": "Shall we talk?"
+    }
+  },
   "hero": {
     "before": "I am Samuel Ortega, a Product Manager who builds apps",
     "mark": "with AI",

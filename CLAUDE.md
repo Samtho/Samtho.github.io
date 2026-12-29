@@ -128,6 +128,22 @@ En Giunti el rol es Product Manager, igual que en su LinkedIn. NTT DATA va parti
 tres etapas (Product Manager, Scrum Master, Agile Lead) porque son trabajos
 distintos. Las fechas y cargos del resto salen de su LinkedIn.
 
+### La foto que acompaña (`src/components/Companion.tsx`)
+
+Baja por el margen izquierdo con la lectura y dice qué se puede tocar en cada
+sección. Desde 1100px `.wrap` le reserva el margen; por debajo va en la cabecera.
+El anillo es la misma señal del dial. Sin movimiento deja de pintar. Usa
+`profile.photo`, que debe ser un retrato recortado con fondo transparente;
+la actual sale de un original de 200 px.
+
+### Los logos del dial (`public/logos/`)
+
+Cada etapa abre un hueco en el centro de la señal y ahí aparece su logo
+(`orgLogo` en `timeline.ts`). Salen de la web de cada empresa, el del BCV de
+Wikimedia Commons y el de Inelectra de LinkedIn. Van en su color: es la única
+excepción al tono único, junto a la foto y las capturas de las apps. Antes de
+añadir uno hay que mirarlo: LinkedIn mostraba el de otra empresa en el BCV.
+
 ### El mapa (`src/data/map.ts`)
 
 Es el mapa del oficio, no una autoevaluación. Nunca dice ni insinúa qué parte
@@ -235,7 +251,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 - `TODO: Sam debe rellenar` nunca se renderiza. Es un dato que falta.
 - `[por definir]` ya no puede llegar a la página: un test rompe el build.
 - Falta la clave del formulario (`profile.formKey`). Conectarla antes de compartir la URL.
-- Faltan: foto (`profile.photo`), PDF del CV en `public/cv-samuel-ortega.pdf`
+- Faltan: una foto con más resolución, PDF del CV en `public/cv-samuel-ortega.pdf`
   (el botón aparece solo cuando el archivo existe) y revisar el inglés.
 
 ## Comandos

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -30,6 +31,12 @@ export function Dial({ stations, segments, dictionary }: Props) {
 
   const { index, clarity } = tune(month, segments);
   const active = stations[index];
+  // Varias etapas seguidas en la misma empresa comparten logo, que asi no parpadea.
+  const logos = [
+    ...new Map(
+      stations.flatMap(({ logo }) => (logo ? [[logo.src, logo] as const] : [])),
+    ).values(),
+  ];
   const place = (value: number) => (value - min) / (max - min);
 
   // Un unico recorrido de entrada. Cualquier gesto sobre el dial lo corta.
@@ -58,7 +65,24 @@ export function Dial({ stations, segments, dictionary }: Props) {
 
   return (
     <section className="dial" aria-labelledby="dial-title">
-      <Wave clarity={clarity} pitch={2.4 + index * 0.75} />
+      <div className="dial__signal">
+        <Wave
+          clarity={clarity}
+          pitch={2.4 + index * 0.75}
+          gap={active?.logo ? active.logo.width / 2 + 6 : 0}
+        />
+        {/* Sin texto alternativo: el nombre de la empresa se lee justo debajo. */}
+        {logos.map((logo) => (
+          <img
+            key={logo.src}
+            {...logo}
+            alt=""
+            className="dial__logo"
+            style={{ "--w": `${logo.width}px` } as CSSProperties}
+            data-on={logo.src === active?.logo?.src}
+          />
+        ))}
+      </div>
 
       <div className="dial__stations">
         {stations.map((station, position) => (

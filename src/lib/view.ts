@@ -2,7 +2,7 @@ import { capabilities } from "@/data/capabilities";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
 import { projectsByGroup, publicProjects } from "@/data/projects";
-import { COMPETENCY_TAGS, type CompetencyTag, type Project } from "@/data/schema";
+import { COMPETENCY_TAGS, type CompetencyTag, type Project, type TimelineEntry } from "@/data/schema";
 import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
@@ -51,6 +51,7 @@ export type Station = {
   id: string;
   role: string;
   org: string;
+  logo?: TimelineEntry["orgLogo"];
   range: string;
   summary?: string;
   /** Lo que estudiaba a la vez que trabajaba en esta etapa. */
@@ -70,6 +71,7 @@ export function stations(
         id,
         role: entry.role[locale],
         org: entry.org ?? "",
+        logo: entry.orgLogo,
         range: formatRange(entry.start, entry.end, locale, present),
         summary: entry.summary?.[locale],
         studies: timeline
