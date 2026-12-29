@@ -2,7 +2,11 @@
   "meta": {
     "title": "Samuel Ortega · Product Manager",
     "description": "Product Manager en Madrid, con más de 10 años entre producto y agilidad. Mi trayectoria, cómo trabajo y las apps con IA que construyo, listas para usar.",
-    "previewLines": ["Soy Samuel Ortega,", "Product Manager que", "construye apps"],
+    "previewLines": [
+      "Soy Samuel Ortega,",
+      "Product Manager que",
+      "construye apps"
+    ],
     "previewAlt": "Samuel Ortega, Product Manager que construye apps con IA"
   },
   "nav": {
@@ -24,10 +28,15 @@
       "apps": "Pruébalas aquí",
       "capabilities": "Cambia la palabra",
       "method": "Toca el mapa",
-      "mis-skills": "Pulsa y compara",
       "timeline": "Abre un puesto",
       "faq": "¿Alguna duda?",
       "contact": "¿Hablamos?"
+    },
+    "skills": {
+      "detector": "Prueba con tu texto",
+      "sprint": "Elige qué entra",
+      "ticket": "Escribe tu petición",
+      "meeting": "Pega tu reunión"
     }
   },
   "hero": {
@@ -81,12 +90,79 @@
   },
   "system": {
     "title": "Mi trabajo, convertido en sistema",
-    "lead": "Tengo una docena de skills propias: instrucciones que le enseñan a la IA a hacer las tareas que más repito, con mi criterio dentro.",
+    "lead": "Tengo una docena de skills propias: instrucciones que le enseñan a la IA a hacer las tareas que más repito, con mi criterio dentro. Prueba cuatro, también con tu propio material.",
     "before": "Lo que llega",
     "after": "Lo que sale",
     "run": "Pasar por la skill",
-    "reset": "Volver al original",
-    "empty": "Aquí aparece el resultado."
+    "empty": "Aquí aparece el resultado.",
+    "detector": {
+      "tab": "¿Suena a IA?",
+      "label": "Escribe o pega tu texto",
+      "privacy": "Tu texto no sale de esta página. Señala costumbres de escritura, no demuestra quién lo escribió.",
+      "count": "{n} pistas en el texto",
+      "countOne": "1 pista en el texto",
+      "clean": "Limpiar el texto",
+      "undo": "Deshacer",
+      "placeholder": "Pega aquí un post, un correo o lo que tengas a mano.",
+      "fine": "Suena a persona",
+      "some": "Algún tic suelto. Se tolera",
+      "many": "Suena a IA. Toca reescribir",
+      "empty": "Escribe algo y lo escucho",
+      "cleaned": "Arreglado con reglas, sin IA. Léelo antes de usarlo.",
+      "left": "Lo que sigue marcado pide tu criterio.",
+      "none": "No encontré ninguna de las {n} costumbres que busco.",
+      "nothing": "Estas te toca reescribirlas a ti."
+    },
+    "sprint": {
+      "tab": "Arma el sprint",
+      "title": "Tienes {n} días. ¿Qué entra?",
+      "left": "Días libres: {n}",
+      "refused": "No cabe. Días libres: {n}",
+      "days": "{n} días",
+      "compare": "Comparar con mi skill",
+      "after": "Lo que elige mi skill",
+      "empty": "Elige qué entra y compara.",
+      "same": "Elegimos lo mismo",
+      "agreed": "Elegiste {n} de las {total} que entran",
+      "how": "Suma valor, urgencia y riesgo de esperar. Luego divide entre los días de trabajo. Se llama WSJF (Weighted Shortest Job First).",
+      "in": "Entra.",
+      "out": "Espera.",
+      "dayOne": "1 día",
+      "add": "Agregar una petición mía",
+      "name": "Qué te piden",
+      "work": "Días de trabajo",
+      "value": "Valor",
+      "urgency": "Urgencia",
+      "risk": "Riesgo de esperar",
+      "save": "Agregar",
+      "mine": "La agregaste tú",
+      "why": "Esperar cuesta {cost} puntos. Trabajo: {work}."
+    },
+    "mine": "Probar con lo mío",
+    "sample": "Usar el ejemplo",
+    "basic": "Versión básica: aquí trabajan reglas y tu texto no sale de esta página. La skill completa usa IA.",
+    "ticket": {
+      "label": "Escribe la petición como te llegó",
+      "placeholder": "El informe de ventas sale vacío. ¿Lo pueden mirar?",
+      "said": "Ya lo dice",
+      "ask": "Falta preguntar",
+      "ready": "Nada. Con esto se puede escribir el ticket."
+    },
+    "meeting": {
+      "label": "Pega la reunión, una línea por persona",
+      "placeholder": "Ana: quedamos en publicar el lunes.\nLuis: yo reviso el texto mañana.",
+      "title": "Lo que salió de la reunión",
+      "decisions": "Decisiones",
+      "tasks": "Tareas",
+      "blockers": "Bloqueos",
+      "questions": "Preguntas abiertas",
+      "owner": "Responsable: {name}.",
+      "noOwner": "Falta responsable.",
+      "due": "Fecha: {date}.",
+      "noDue": "Falta fecha.",
+      "none": "No encontré decisiones, tareas ni bloqueos",
+      "tip": "Prueba con una línea por persona, como «Ana: yo lo envío mañana»."
+    }
   },
   "timeline": {
     "title": "Trayectoria completa",

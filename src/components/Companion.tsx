@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { follow, readProgress, settled, type Spring } from "@/lib/follow";
+import { onSkill, type Skill } from "@/lib/skill";
 
 type Props = {
   /** Retrato recortado, con fondo transparente. */
@@ -11,7 +12,7 @@ type Props = {
   dictionary: Dictionary["companion"];
 };
 
-type Section = keyof Dictionary["companion"]["hints"];
+type Section = keyof Dictionary["companion"]["hints"] | "mis-skills";
 
 /** Lo que se agita la senal: 0 es quieta, 1 es ruido completo. */
 const LOUD = 2600;
@@ -26,6 +27,11 @@ export function Companion({ photo, dictionary }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLCanvasElement>(null);
   const [section, setSection] = useState<Section>("overview");
+  const [skill, setSkill] = useState<Skill>("detector");
+  const hint = section === "mis-skills" ? dictionary.skills[skill] : dictionary.hints[section];
+
+  // En las skills el consejo depende de cual este abierta.
+  useEffect(() => onSkill(setSkill), []);
 
   useEffect(() => {
     // Una linea a media pantalla: manda la seccion que la cruza.
@@ -37,7 +43,7 @@ export function Companion({ photo, dictionary }: Props) {
       },
       { rootMargin: "-45% 0px -55% 0px" },
     );
-    for (const id of Object.keys(dictionary.hints)) {
+    for (const id of [...Object.keys(dictionary.hints), "mis-skills"]) {
       const node = document.getElementById(id);
       if (node) observer.observe(node);
     }
@@ -219,8 +225,8 @@ export function Companion({ photo, dictionary }: Props) {
         </span>
       </a>
       {/* Repite de otra forma lo que cada seccion ya dice: no se lee en voz alta. */}
-      <p className="companion__hint" key={section} aria-hidden="true">
-        {dictionary.hints[section]}
+      <p className="companion__hint" key={hint} aria-hidden="true">
+        {hint}
       </p>
     </div>
   );

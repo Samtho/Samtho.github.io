@@ -2,7 +2,11 @@
   "meta": {
     "title": "Samuel Ortega · Product Manager",
     "description": "Product Manager in Madrid with more than 10 years across product and agile. My track record, how I work and the AI apps I build, ready to use.",
-    "previewLines": ["I am Samuel Ortega,", "a Product Manager who", "builds apps"],
+    "previewLines": [
+      "I am Samuel Ortega,",
+      "a Product Manager who",
+      "builds apps"
+    ],
     "previewAlt": "Samuel Ortega, a Product Manager who builds apps with AI"
   },
   "nav": {
@@ -24,10 +28,15 @@
       "apps": "Try them here",
       "capabilities": "Change the word",
       "method": "Tap the map",
-      "mis-skills": "Press and compare",
       "timeline": "Open a job",
       "faq": "Any questions?",
       "contact": "Shall we talk?"
+    },
+    "skills": {
+      "detector": "Try your own text",
+      "sprint": "Pick what goes in",
+      "ticket": "Write your request",
+      "meeting": "Paste your meeting"
     }
   },
   "hero": {
@@ -81,12 +90,79 @@
   },
   "system": {
     "title": "My work, turned into a system",
-    "lead": "I have a dozen skills of my own: instructions that teach AI to do the tasks I repeat most, with my judgement built in.",
+    "lead": "I have a dozen skills of my own: instructions that teach AI to do the tasks I repeat most, with my judgement built in. Try four of them, with your own material too.",
     "before": "What comes in",
     "after": "What comes out",
     "run": "Run the skill",
-    "reset": "Back to the original",
-    "empty": "The result shows up here."
+    "empty": "The result shows up here.",
+    "detector": {
+      "tab": "Sounds like AI?",
+      "label": "Write or paste your text",
+      "privacy": "Your text never leaves this page. It points at writing habits, it does not prove who wrote it.",
+      "count": "{n} clues in the text",
+      "countOne": "1 clue in the text",
+      "clean": "Clean up the text",
+      "undo": "Undo",
+      "placeholder": "Paste a post, an email or whatever you have at hand.",
+      "fine": "Sounds like a person",
+      "some": "A stray tic. Tolerable",
+      "many": "Sounds like AI. Time to rewrite",
+      "empty": "Write something and I will listen",
+      "cleaned": "Fixed with rules, no AI. Read it before you use it.",
+      "left": "What is still marked needs your judgement.",
+      "none": "I found none of the {n} habits I look for.",
+      "nothing": "These are yours to rewrite."
+    },
+    "sprint": {
+      "tab": "Build the sprint",
+      "title": "You have {n} days. What goes in?",
+      "left": "Free days: {n}",
+      "refused": "It does not fit. Free days: {n}",
+      "days": "{n} days",
+      "compare": "Compare with my skill",
+      "after": "What my skill picks",
+      "empty": "Pick what goes in and compare.",
+      "same": "We picked the same",
+      "agreed": "You picked {n} of the {total} that go in",
+      "how": "It adds value, urgency and the risk of waiting. Then it divides by the days of work. It is called WSJF (Weighted Shortest Job First).",
+      "in": "In.",
+      "out": "Waits.",
+      "dayOne": "1 day",
+      "add": "Add a request of mine",
+      "name": "What they ask for",
+      "work": "Days of work",
+      "value": "Value",
+      "urgency": "Urgency",
+      "risk": "Risk of waiting",
+      "save": "Add",
+      "mine": "You added this one",
+      "why": "Waiting costs {cost} points. Work: {work}."
+    },
+    "mine": "Try it with mine",
+    "sample": "Use the example",
+    "basic": "Basic version: rules do the work here and your text never leaves this page. The full skill uses AI.",
+    "ticket": {
+      "label": "Write the request the way it reached you",
+      "placeholder": "The sales report comes out empty. Can you take a look?",
+      "said": "Already there",
+      "ask": "Still to ask",
+      "ready": "Nothing. This is enough to write the ticket."
+    },
+    "meeting": {
+      "label": "Paste the meeting, one line per person",
+      "placeholder": "Ana: we agreed to publish on Monday.\nLuis: I will review the copy tomorrow.",
+      "title": "What came out of the meeting",
+      "decisions": "Decisions",
+      "tasks": "Tasks",
+      "blockers": "Blockers",
+      "questions": "Open questions",
+      "owner": "Owner: {name}.",
+      "noOwner": "Owner missing.",
+      "due": "Due: {date}.",
+      "noDue": "Date missing.",
+      "none": "I found no decisions, tasks or blockers",
+      "tip": "Try one line per person, like “Ana: I will send it tomorrow”."
+    }
   },
   "timeline": {
     "title": "Full track record",

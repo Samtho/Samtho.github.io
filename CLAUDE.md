@@ -103,7 +103,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
 | `#method` | Cómo trabajo | El mapa de un Product Manager |
-| `#mis-skills` | Sistema de IA | Convertir una petición o una reunión |
+| `#mis-skills` | Sistema de IA | Escribir un texto, armar un sprint, convertir una petición o una reunión |
 | `#timeline` | Trayectoria completa | Desplegar cada puesto, ver certificados |
 | `#faq`, `#contact` | Preguntas y contacto | Desplegar, enviar el formulario, copiar el correo |
 
@@ -148,6 +148,20 @@ añadir uno hay que mirarlo: LinkedIn mostraba el de otra empresa en el BCV.
 
 Es el mapa del oficio, no una autoevaluación. Nunca dice ni insinúa qué parte
 domina Sam y cuál no.
+
+### Las pruebas de skills (`src/components/SkillDemo.tsx`)
+
+Cuatro, todas en el navegador y sin llamar a ninguna IA. Las cuatro aceptan
+material de quien visita y al abrir cada una cambia el consejo de la foto (`lib/skill.ts`).
+
+- Detector (`lib/tics.ts`, reglas en `data/tics.ts`): marca costumbres de escritura y
+  arregla las que caben en una regla (`fixes`). Dice que no demuestra autoría: esa frase no se quita.
+- Sprint (`lib/sprint.ts`): ordena por WSJF peticiones de una app inventada y las que se agreguen.
+- Petición y reunión (`lib/basic.ts`, pistas en `data/clues.ts`): el ejemplo enseña el
+  resultado de la skill completa. Un texto propio pasa por reglas que solo citan lo escrito
+  y la página avisa de que es la versión básica.
+
+Ningún ejemplo sale del trabajo en un empleador.
 
 ### El formulario de contacto (`src/lib/form.ts`)
 
@@ -206,12 +220,12 @@ src/
 │   ├── Nav, Dial, Wave    cabecera, dial y señal
 │   ├── Projects           lista de apps y app abierta
 │   ├── Capabilities       la frase y sus pruebas
-│   ├── ProductMap, SkillDemo  lo que se toca en "cómo trabajo"
+│   ├── ProductMap, SkillDemo, TicDetector, SprintGame, TextField  lo que se toca en "cómo trabajo"
 │   ├── Certificate, ContactForm
 │   └── Contact
 ├── data/           contenido bilingüe validado con Zod
 ├── i18n/           textos de interfaz
-└── lib/            lógica pura con tests: dial, view, date, form, metadata
+└── lib/            lógica pura con tests: dial, tics, sprint, basic, view, date, form, metadata
 scripts/            og, thumbs, serve (npm run preview)
 ```
 

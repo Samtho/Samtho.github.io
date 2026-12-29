@@ -482,14 +482,100 @@ blockquote p { text-indent: -0.44em; color: var(--deep); }
 .demo { margin-top: clamp(32px, 4vw, 52px); }
 .demo__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .demo__body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(22px, 4vw, 56px); margin-top: 18px; padding: clamp(22px, 3.4vw, 48px); border-radius: var(--radius); background: var(--mist); }
-.demo__talk { display: grid; gap: 10px; margin: 16px 0 22px; justify-items: start; }
-.demo__talk p { padding: 14px 18px; border-radius: 18px 18px 18px 4px; background: var(--wash); line-height: 1.5; }
 .demo__out { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
 .demo__empty { display: grid; place-items: center; min-height: 170px; border-radius: 18px; background: oklch(0.947 0.02 262); color: var(--soft); }
 .demo__paper { padding: clamp(20px, 2.6vw, 34px); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); animation: arrive 0.42s var(--ease); }
 .demo__title { font-size: 1.3125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
 .demo__paper h4 { margin-top: 18px; font-size: 1rem; font-weight: 600; }
 .demo__paper li { color: var(--soft); }
+.demo__note { margin-top: 12px; max-width: 52ch; font-size: 0.9375rem; line-height: 1.45; color: var(--soft); }
+.demo__how { margin-top: 8px; max-width: 60ch; font-size: 0.9375rem; line-height: 1.45; color: var(--soft); }
+.btn:disabled { background: none; box-shadow: inset 0 0 0 1.5px var(--wash-deep); color: var(--soft); cursor: not-allowed; }
+
+/* Detector: el texto marcado va detras del campo, con la misma caja y letra. */
+.tic { display: grid; margin: 16px 0 18px; border-radius: 18px; background: var(--paper); box-shadow: 0 0 0 1.5px var(--wash-deep); }
+.tic > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 210px;
+  margin: 0;
+  padding: 18px 20px;
+  border: 0;
+  font: 400 1.0625rem/1.75 var(--font-onest), system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.tic__marks { color: transparent; }
+.tic__marks mark {
+  margin-inline: -3px;
+  padding: 2px 3px;
+  border-radius: 6px;
+  background: var(--wash-deep);
+  box-shadow: 0 2px 0 var(--blue);
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: caught 0.4s var(--ease);
+}
+.tic textarea { display: block; width: 100%; background: none; resize: none; overflow: hidden; border-radius: 18px; }
+.tic textarea:focus-visible { border-radius: 18px; }
+@keyframes caught { from { background: transparent; box-shadow: 0 0 0 transparent; } }
+.tic textarea::placeholder { color: var(--soft); opacity: 1; }
+.tic__verdict { margin-top: 10px; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+.tic__signal .demo__note { margin-top: 4px; }
+.tic__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 24px; align-content: start; }
+.tic__list li { line-height: 1.4; animation: arrive 0.35s var(--ease); }
+.tic__list li > span:last-child { display: block; color: var(--soft); }
+
+/* El sprint: dias que se llenan, peticiones y el orden de la skill. */
+.days { display: flex; gap: 4px; margin-top: 16px; }
+.days span { flex: 1; height: 14px; border-radius: 5px; background: var(--wash-deep); transition: background 0.25s var(--ease); }
+.days span[data-on="true"] { background: var(--blue); }
+.picks { display: grid; gap: 8px; margin: 18px 0 20px; }
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.pick:hover { background: var(--wash); }
+.pick:focus-visible { border-radius: 16px; }
+.pick .num { font-size: 0.9375rem; }
+.pick__voice { grid-column: 1 / -1; color: var(--soft); }
+.pick[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.pick[aria-pressed="true"] .pick__voice { color: oklch(0.94 0.03 262); }
+.pick[data-refused="true"] { animation: refuse 0.32s linear; }
+@keyframes refuse { 25% { translate: -6px; } 50% { translate: 5px; } 75% { translate: -3px; } }
+.own { margin-bottom: 20px; }
+.own summary { display: inline-flex; align-items: center; gap: 10px; padding-block: 6px; font-weight: 500; color: var(--deep); cursor: pointer; list-style: none; }
+.own summary::-webkit-details-marker { display: none; }
+.own form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 22px; margin-top: 10px; padding: 18px; border-radius: 16px; background: var(--paper); }
+.own label { display: grid; gap: 6px; font-weight: 500; }
+.own label > span { display: flex; justify-content: space-between; }
+.own__name { grid-column: 1 / -1; }
+.own__name input { width: 100%; padding: 11px 14px; border: 1px solid oklch(0.62 0.05 262); border-radius: 12px; background: var(--paper); font-weight: 400; }
+.own__name input:focus-visible { border-radius: 12px; }
+.own input[type="range"] { width: 100%; height: 28px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.own .btn { grid-column: 1 / -1; justify-self: start; }
+.pick strong, .ranking strong, .demo__title { min-width: 0; overflow-wrap: anywhere; }
+.ranking { display: grid; gap: 16px; margin-top: 22px; }
+.ranking li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; line-height: 1.4; animation: arrive 0.45s var(--ease) calc(var(--at) * 0.09s) backwards; }
+.ranking li > strong, .ranking .num { color: var(--ink); }
+.ranking__bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--wash); }
+.ranking__bar::before { content: ""; display: block; width: calc(var(--score) * 100%); height: 100%; border-radius: 4px; background: var(--echo); transform-origin: 0 50%; animation: grow 0.7s var(--ease) calc(var(--at) * 0.09s + 0.15s) backwards; }
+.ranking li[data-in="true"] .ranking__bar::before { background: var(--blue); }
+@keyframes grow { from { transform: scaleX(0); } }
+.ranking__why { grid-column: 1 / -1; }
+.ranking__why b { font-weight: 600; color: var(--deep); }
 .families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin-top: clamp(32px, 4vw, 52px); }
 
 /* Trayectoria y preguntas */

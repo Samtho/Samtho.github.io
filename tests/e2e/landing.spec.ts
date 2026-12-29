@@ -187,14 +187,115 @@ test.describe("contacto", () => {
 });
 
 test.describe("skills", () => {
-  test("convierte la peticion y vuelve al original", async ({ page }) => {
+  test("el detector marca y arregla tambien un texto propio", async ({ page }) => {
     await page.goto("/");
-    const result = page.getByText("Criterios de aceptación");
-    await expect(result).toBeHidden();
-    await page.getByRole("button", { name: "Pasar por la skill" }).click();
-    await expect(result).toBeVisible();
-    await page.getByRole("button", { name: "Volver al original" }).click();
-    await expect(result).toBeHidden();
+    const demo = page.locator(".demo");
+    const field = demo.getByLabel("Escribe o pega tu texto");
+    await expect(demo.getByRole("status")).toHaveText("Suena a IA. Toca reescribir");
+    await demo.getByRole("button", { name: "Limpiar el texto" }).click();
+    await expect(demo.getByRole("status")).toHaveText("Suena a persona");
+    await expect(demo.locator("mark")).toHaveCount(0);
+
+    await demo.getByRole("button", { name: "Probar con lo mío" }).click();
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue("");
+    await field.fill("Es una sinergia clara.");
+    await expect(demo.locator("mark")).toHaveText("sinergia");
+    await demo.getByRole("button", { name: "Limpiar el texto" }).click();
+    await expect(field).toHaveValue("Es una colaboración clara.");
+    await demo.getByRole("button", { name: "Deshacer" }).click();
+    await expect(field).toHaveValue("Es una sinergia clara.");
+    await demo.getByRole("button", { name: "Usar el ejemplo" }).click();
+    await expect(field).toHaveValue(/^En el mundo actual/);
+  });
+
+  test("el texto marcado cae justo debajo del que se escribe", async ({ page }) => {
+    await page.goto("/");
+    const boxes = await page.locator(".tic").evaluate((node) => {
+      const [marks, field] = [...node.children].map((child) => {
+        const style = getComputedStyle(child);
+        return [style.font, style.padding, style.letterSpacing, child.clientWidth, child.clientHeight];
+      });
+      const area = node.querySelector("textarea")!;
+      return { marks, field, cut: area.scrollHeight - area.clientHeight };
+    });
+    expect(boxes.field).toEqual(boxes.marks);
+    expect(boxes.cut).toBeLessThanOrEqual(0);
+  });
+
+  test("el sprint no deja pasarse de dias y compara", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.locator(".demo");
+    await demo.getByRole("button", { name: "Arma el sprint" }).click();
+    await expect(demo.getByRole("button", { name: "Comparar con mi skill" })).toBeDisabled();
+    const ai = demo.getByRole("button", { name: /Recomendar películas/ });
+    await ai.click();
+    await demo.getByRole("button", { name: /Modo oscuro/ }).click();
+    await expect(demo.getByRole("status")).toContainText("No cabe");
+    await demo.getByRole("button", { name: "Comparar con mi skill" }).click();
+    await expect(demo.getByText("Elegiste 0 de las 3 que entran")).toBeVisible();
+    await ai.click();
+    for (const name of [/El pago falla/, /texto legal/, /sin tildes/]) {
+      await demo.getByRole("button", { name }).click();
+    }
+    await expect(demo.getByText("Elegimos lo mismo")).toBeVisible();
+  });
+
+  test("el sprint acepta una peticion propia", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.locator(".demo");
+    await demo.getByRole("button", { name: "Arma el sprint" }).click();
+    await demo.getByText("Agregar una petición mía").click();
+    await demo.getByLabel("Qué te piden").fill("Exportar a Excel");
+    await demo.getByLabel(/Días de trabajo/).fill("1");
+    await demo.getByRole("button", { name: "Agregar", exact: true }).click();
+    const mine = demo.getByRole("button", { name: /Exportar a Excel/ });
+    await expect(mine).toContainText("1 día");
+    await mine.click();
+    await demo.getByRole("button", { name: "Comparar con mi skill" }).click();
+    await expect(demo.locator(".ranking")).toContainText("Exportar a Excel");
+  });
+
+  test("la peticion funciona con el ejemplo y con una propia", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.locator(".demo");
+    await demo.getByRole("button", { name: "Una petición" }).click();
+    await demo.getByRole("button", { name: "Pasar por la skill" }).click();
+    await expect(demo.getByText("Criterios de aceptación")).toBeVisible();
+    await demo.getByLabel("Escribe la petición como te llegó").fill("El informe sale vacío.");
+    await expect(demo.getByText("Criterios de aceptación")).toHaveCount(0);
+    await expect(demo.getByText(/Versión básica/)).toBeVisible();
+    await demo.getByRole("button", { name: "Pasar por la skill" }).click();
+    await expect(demo.getByText("Dónde: «informe»")).toBeVisible();
+    await expect(demo.getByText("Falta preguntar")).toBeVisible();
+  });
+
+  test("la reunion funciona con una propia", async ({ page }) => {
+    await page.goto("/");
+    const demo = page.locator(".demo");
+    await demo.getByRole("button", { name: "Una reunión" }).click();
+    await demo.getByRole("button", { name: "Probar con lo mío" }).click();
+    await expect(demo.getByRole("button", { name: "Pasar por la skill" })).toBeDisabled();
+    await demo.getByRole("textbox").fill("Eva: yo reviso el contrato el lunes");
+    await demo.getByRole("button", { name: "Pasar por la skill" }).click();
+    await expect(demo.getByText(/Responsable: Eva\. Fecha: el lunes\./)).toBeVisible();
+  });
+
+  test("la foto aconseja segun la skill abierta", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en pantallas estrechas no hay consejo");
+    await page.goto("/");
+    const hint = page.locator(".companion__hint");
+    for (const [tab, advice] of [
+      ["Arma el sprint", "Elige qué entra"],
+      ["Una petición", "Escribe tu petición"],
+      ["Una reunión", "Pega tu reunión"],
+      ["¿Suena a IA?", "Prueba con tu texto"],
+    ] as const) {
+      const button = page.getByRole("button", { name: tab });
+      await button.click();
+      await button.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect(hint).toHaveText(advice);
+    }
   });
 });
 

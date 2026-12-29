@@ -1,4 +1,5 @@
 import { capabilities } from "@/data/capabilities";
+import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { demos } from "@/data/demos";
 import { faq } from "@/data/faq";
 import { mapNodes } from "@/data/map";
@@ -6,6 +7,8 @@ import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { requests } from "@/data/sprint";
+import { tics, ticSample } from "@/data/tics";
 import { timeline } from "@/data/timeline";
 
 /** Todos los archivos de contenido, para los tests que recorren el conjunto. */
@@ -18,6 +21,9 @@ export const dataModules = [
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },
   { file: "src/data/demos.ts", value: demos as unknown },
+  { file: "src/data/tics.ts", value: { tics, ticSample } as unknown },
+  { file: "src/data/clues.ts", value: { ticketChecks, greeting, meetingClues } as unknown },
+  { file: "src/data/sprint.ts", value: requests as unknown },
   { file: "src/data/map.ts", value: mapNodes as unknown },
 ];
 

@@ -8,7 +8,7 @@ import { demoSchema, type Demo } from "./schema";
 export const demos: Demo[] = z.array(demoSchema).parse([
   {
     id: "ticket",
-    tab: { es: "Una petición suelta", en: "A loose request" },
+    tab: { es: "Una petición", en: "A request" },
     before: [
       {
         es: "Oye, el buscador de películas está raro. Escribo Amelie sin tilde y no sale nada. ¿Lo miran cuando puedan?",

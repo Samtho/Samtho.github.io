@@ -376,7 +376,7 @@ export type MapNode = z.infer<typeof mapNodeSchema>;
 
 /** Un antes y despues de una skill, con material inventado para la pagina. */
 export const demoSchema = z.object({
-  id: z.string().min(1),
+  id: z.enum(["ticket", "meeting"]),
   tab: bilingualSchema,
   before: z.array(bilingualSchema).min(1),
   resultTitle: bilingualSchema,
@@ -385,3 +385,36 @@ export const demoSchema = z.object({
     .min(1),
 });
 export type Demo = z.infer<typeof demoSchema>;
+
+/** Un tic de escritura y como se reconoce en cada idioma. */
+export const ticSchema = z.object({
+  id: z.string().min(1),
+  label: bilingualSchema,
+  tip: bilingualSchema,
+  patterns: z.object({
+    spanish: z.array(z.string().min(1)),
+    english: z.array(z.string().min(1)),
+  }),
+  /** Pares de busqueda y reemplazo, en orden. */
+  fixes: z.object({
+    spanish: z.array(z.tuple([z.string().min(1), z.string()])),
+    english: z.array(z.tuple([z.string().min(1), z.string()])),
+  }),
+});
+export type Tic = z.infer<typeof ticSchema>;
+
+const weight = z.number().int().min(1).max(8);
+
+/** Una peticion del juego de priorizar. */
+export const requestSchema = z.object({
+  id: z.string().min(1),
+  name: bilingualSchema,
+  /** Quien la pide y con que argumento. */
+  voice: bilingualSchema,
+  why: bilingualSchema,
+  days: z.number().int().positive(),
+  value: weight,
+  urgency: weight,
+  risk: weight,
+});
+export type Request = z.infer<typeof requestSchema>;

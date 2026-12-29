@@ -2,12 +2,17 @@ import { capabilities } from "@/data/capabilities";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
 import { projectsByGroup, publicProjects } from "@/data/projects";
-import { COMPETENCY_TAGS, type CompetencyTag, type Project, type TimelineEntry } from "@/data/schema";
+import { COMPETENCY_TAGS, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
+import { greeting, meetingClues, ticketChecks } from "@/data/clues";
+import { requests } from "@/data/sprint";
+import { tics, ticSample } from "@/data/tics";
 import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { entryRange, formatRange } from "./date";
 import { toMonth, type Segment } from "./dial";
+import type { Check, MeetingClues } from "./basic";
+import type { TicRule } from "./tics";
 
 /**
  * Traduce los datos bilingues a lo que pinta cada seccion interactiva, ya en
@@ -169,7 +174,7 @@ export function mapViews(locale: Locale): MapView[] {
 }
 
 export type DemoView = {
-  id: string;
+  id: Demo["id"];
   tab: string;
   before: string[];
   resultTitle: string;
@@ -187,4 +192,49 @@ export function demoViews(locale: Locale): DemoView[] {
       items: part.items.map((item) => item[locale]),
     })),
   }));
+}
+
+export function ticViews(locale: Locale): { rules: TicRule[]; sample: string } {
+  return {
+    rules: tics.map((tic) => ({
+      id: tic.id,
+      label: tic.label[locale],
+      tip: tic.tip[locale],
+      patterns: locale === "es" ? tic.patterns.spanish : tic.patterns.english,
+      fixes: locale === "es" ? tic.fixes.spanish : tic.fixes.english,
+    })),
+    sample: ticSample[locale],
+  };
+}
+
+export type RequestView = Omit<Request, "name" | "voice" | "why"> &
+  Record<"name" | "voice" | "why", string>;
+
+export function requestViews(locale: Locale): RequestView[] {
+  return requests.map((item) => ({
+    ...item,
+    name: item.name[locale],
+    voice: item.voice[locale],
+    why: item.why[locale],
+  }));
+}
+
+export type ClueViews = { checks: Check[]; greeting: string; meeting: MeetingClues };
+
+export function clueViews(locale: Locale): ClueViews {
+  return {
+    checks: ticketChecks.map((check) => ({
+      label: check.label[locale],
+      ask: check.ask[locale],
+      clue: check.clue[locale],
+    })),
+    greeting: greeting[locale],
+    meeting: {
+      blocker: meetingClues.blocker[locale],
+      task: meetingClues.task[locale],
+      decision: meetingClues.decision[locale],
+      open: meetingClues.open[locale],
+      date: meetingClues.date[locale],
+    },
+  };
 }

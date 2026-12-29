@@ -4,6 +4,7 @@ import { metrics } from "@/data/metrics";
 import { profile } from "@/data/profile";
 import { projectsByGroup } from "@/data/projects";
 import type { TimelineEntry } from "@/data/schema";
+import { SPRINT_DAYS } from "@/data/sprint";
 import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/getDictionary";
@@ -12,7 +13,7 @@ import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { fill } from "@/lib/text";
-import { appViews, demoViews, evidence, mapViews, stations } from "@/lib/view";
+import { appViews, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
 import { Contact } from "./Contact";
@@ -125,7 +126,15 @@ export function Portfolio({ locale }: Props) {
             <h2 id="system-title">{t.system.title}</h2>
             <p>{t.system.lead}</p>
           </div>
-          <SkillDemo demos={demoViews(locale)} dictionary={t.system} />
+          <SkillDemo
+            tics={ticViews(locale)}
+            requests={requestViews(locale)}
+            capacity={SPRINT_DAYS}
+            demos={demoViews(locale)}
+            clues={clueViews(locale)}
+            locale={locale}
+            dictionary={t.system}
+          />
           <ul className="families">
             {skills?.families.map((family) => (
               <li key={family.label.es}>

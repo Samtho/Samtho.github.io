@@ -430,6 +430,21 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     tags: ["strategy", "agile"],
   },
   {
+    id: "unfix-foundation",
+    kind: "certification",
+    org: "unFIX",
+    start: "2023",
+    end: null,
+    // El documento acredita asistencia, por eso se presenta como taller.
+    role: {
+      es: "Taller unFIX Foundation",
+      en: "unFIX Foundation Workshop",
+    },
+    highlights: [],
+    certificate: { src: "/certs/unfix-foundation.webp", width: 1092, height: 765 },
+    tags: ["agile"],
+  },
+  {
     id: "kanban-system-design",
     kind: "certification",
     org: "Kanban University",
@@ -440,6 +455,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
       en: "Kanban System Design (KSD)",
     },
     highlights: [],
+    certificate: { src: "/certs/kanban-system-design.webp", width: 900, height: 1273 },
     tags: ["agile", "delivery"],
   },
   {
