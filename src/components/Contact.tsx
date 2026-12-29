@@ -12,14 +12,12 @@ type Props = {
   /** Solo llega cuando el PDF existe: nunca se ofrece un enlace roto. */
   cv?: string;
   formKey?: string;
-  /** Sin formulario conectado no se ofrece: nadie escribe para nada. */
-  showForm: boolean;
   dictionary: Dictionary["contact"];
 };
 
 type CopyState = "copy" | "copied" | "copyFailed";
 
-export function Contact({ email, linkedin, github, cv, formKey, showForm, dictionary }: Props) {
+export function Contact({ email, linkedin, github, cv, formKey, dictionary }: Props) {
   const [copy, setCopy] = useState<CopyState>("copy");
   const [near, setNear] = useState(false);
   const [open, setOpen] = useState(false);
@@ -39,7 +37,6 @@ export function Contact({ email, linkedin, github, cv, formKey, showForm, dictio
 
   // Los "Escribeme" de la cabecera y la portada traen aqui con el formulario abierto.
   useEffect(() => {
-    if (!showForm) return;
     function onClick(event: MouseEvent) {
       const target = event.target;
       if (target instanceof Element && target.closest('a[href="#contact-title"]')) {
@@ -48,7 +45,7 @@ export function Contact({ email, linkedin, github, cv, formKey, showForm, dictio
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [showForm]);
+  }, []);
 
   async function copyEmail() {
     try {
@@ -69,17 +66,15 @@ export function Contact({ email, linkedin, github, cv, formKey, showForm, dictio
         {/* Texto y no enlace: un mailto abre un programa de correo que casi nadie usa. */}
         <p className="contact__mail">{email}</p>
         <div className="contact__acts">
-          {showForm ? (
-            <button
-              type="button"
-              className="btn contact__toggle"
-              aria-expanded={open}
-              aria-controls="contact-form"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? dictionary.hide : dictionary.write}
-            </button>
-          ) : null}
+          <button
+            type="button"
+            className="btn contact__toggle"
+            aria-expanded={open}
+            aria-controls="contact-form"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? dictionary.hide : dictionary.write}
+          </button>
           <button type="button" className="btn alt contact__copy" onClick={copyEmail}>
             <span aria-live="polite">{dictionary[copy]}</span>
           </button>
@@ -95,13 +90,11 @@ export function Contact({ email, linkedin, github, cv, formKey, showForm, dictio
             </a>
           ) : null}
         </div>
-        {showForm ? (
-          <div id="contact-form" className="contact__form" data-open={open} inert={!open}>
-            <div>
-              <ContactForm formKey={formKey} dictionary={dictionary} />
-            </div>
+        <div id="contact-form" className="contact__form" data-open={open} inert={!open}>
+          <div>
+            <ContactForm formKey={formKey} dictionary={dictionary} />
           </div>
-        ) : null}
+        </div>
       </div>
     </section>
   );

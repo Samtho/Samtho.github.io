@@ -472,7 +472,8 @@ details.fold > .cert .cert__peek { right: auto; left: calc(100% + 18px); }
 /* Plegado por defecto. El recorte deja sitio al anillo de foco de los campos. */
 .contact__form { display: grid; grid-template-rows: 0fr; margin-inline: -8px; visibility: hidden; transition: grid-template-rows 0.38s var(--ease), visibility 0s 0.38s; }
 .contact__form[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.38s var(--ease); }
-.contact__form > div { min-height: 0; padding-inline: 8px; overflow: hidden; }
+/* clip y no hidden: con hidden el navegador puede desplazarlo por dentro mientras se abre. */
+.contact__form > div { min-height: 0; padding-inline: 8px; overflow: clip; }
 .contact__form[data-open="true"] > div { padding-bottom: 8px; }
 
 @media (max-width: 1000px) {

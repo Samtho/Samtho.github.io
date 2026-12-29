@@ -184,8 +184,6 @@ export function Portfolio({ locale }: Props) {
           linkedin={profile.linkedin}
           github={profile.github}
           formKey={profile.formKey}
-          // FORM_PREVIEW=1 lo ensenia en local antes de tener la clave.
-          showForm={Boolean(profile.formKey) || process.env.FORM_PREVIEW === "1"}
           cv={hasCv ? profile.cvPath : undefined}
           dictionary={t.contact}
         />

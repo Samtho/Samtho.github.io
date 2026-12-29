@@ -8,7 +8,7 @@ import { profileSchema, type Profile } from "./schema";
  * Los parrafos se separan con dos saltos de linea.
  */
 const bioEs = [
-  "Soy ingeniero de telecomunicaciones. Empecé en Venezuela, en proyectos de infraestructura, y después programé el ERP que compartían las empresas de un holding. Ahí entendí cómo se lleva un proyecto y cómo se construye el software por dentro.",
+  "Soy ingeniero de telecomunicaciones. Empecé en Venezuela con proyectos de infraestructura y después programé el ERP que compartían las empresas de un holding. Ahí entendí cómo se lleva un proyecto y cómo se construye el software por dentro.",
   "En 2016 llegué a Chile y a una empresa de transporte. Primero aprendí el negocio desde operaciones y al año siguiente pasé a producto. Después fui Product Owner en una consultora y en una plataforma de chatbots, con clientes en Chile, Perú y México.",
   "En NTT DATA estuve casi seis años. Empecé como Product Manager para una compañía eléctrica y seguí como Scrum Master y Agile Lead en banca y telecomunicaciones. Trabajé lado a lado con product managers y product owners: los ayudaba en su día a día y les enseñaba qué hacer para que el equipo funcionara mejor. Así conocí por dentro negocios, productos y sectores muy distintos.",
   "En 2025 me mudé a Madrid para cursar un máster en Business Analytics e Inteligencia Artificial. Desde 2026 soy Product Manager del ecommerce global de Giunti Psychometrics, donde pongo todo eso en práctica: qué se prioriza y por qué, quién decide y cómo cada decisión llega a quien la necesita.",
@@ -37,6 +37,7 @@ export const profile: Profile = profileSchema.parse({
   // Decisiones de Sam: el telefono no se publica y el blog personal
   // (thepandoramachine.blogspot.com) no se enlaza por ahora.
   cvPath: "/cv-samuel-ortega.pdf",
-  // Falta sacar la clave en web3forms.com. Sin ella el formulario no se publica.
+  // Falta sacar la clave en web3forms.com. Sin ella el formulario se ve,
+  // pero al enviar avisa de que no esta conectado y ofrece copiar el correo.
   formKey: undefined,
 });

@@ -201,6 +201,17 @@ describe("textos", () => {
     }
   });
 
+  // Tampoco antes: ", y" es una muletilla de la IA. Solo aplica al espanol.
+  it("en espanol no llevan coma delante de y ni de e", () => {
+    const sources = [...dataModules, { file: "es.json", value: { es } }];
+    for (const { file, value } of sources) {
+      walk(value, (leaf, path) => {
+        if (typeof leaf !== "string" || !/(^|\.)es(\.|$)/.test(path)) return;
+        expect(leaf, `${file} en ${path}`).not.toMatch(/,\s+[ye]\s/i);
+      });
+    }
+  });
+
   it("los rangos de fechas se leen como una frase", () => {
     expect(formatRange("2026-02", null, "es", "hoy")).toBe("feb 2026 a hoy");
     expect(formatRange("2007", "2013", "en", "today")).toBe("2007 to 2013");

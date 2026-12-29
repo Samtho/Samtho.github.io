@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["iPhone 13"] } },
   ],
   webServer: {
-    command: "FORM_PREVIEW=1 npm run build && npm run preview -- 3000",
+    command: "npm run build && npm run preview -- 3000",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },

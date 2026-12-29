@@ -18,7 +18,7 @@ export const method: MethodStep[] = z.array(methodStepSchema).parse([
     id: "clarity",
     title: { es: "Crear claridad.", en: "Create clarity." },
     description: {
-      es: "Quién es dueño de qué, qué se prioriza y por qué, y cómo cada decisión llega a la persona correcta en el momento correcto.",
+      es: "Quién es dueño de qué, qué se prioriza, por qué se prioriza y cómo cada decisión llega a la persona correcta en el momento correcto.",
       en: "Who owns what, what gets prioritised and why, and how each decision reaches the right person at the right time.",
     },
   },

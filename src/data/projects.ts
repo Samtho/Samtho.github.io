@@ -19,7 +19,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     year: "2026",
     problem: {
-      es: "Reescribir el CV para cada oferta cuesta horas, y la IA se inventa logros que no están en el original.",
+      es: "Reescribir el CV para cada oferta cuesta horas y la IA se inventa logros que no están en el original.",
       en: "Rewriting your CV for each job ad takes hours, and AI invents achievements that were never in the original.",
     },
     role: {
@@ -62,7 +62,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
       en: "Product end to end.",
     },
     decision: {
-      es: "Invertir el espejo. Veredicto de tres estados sobre la oferta, y el CV deja de ser un PDF para ser un enlace verificable.",
+      es: "Invertir el espejo. Veredicto de tres estados sobre la oferta. El CV deja de ser un PDF para ser un enlace verificable.",
       en: "Flip the mirror. A three-state verdict on the job ad, and the CV stops being a PDF and becomes a verifiable link.",
     },
     stack: ["Next.js 16", "Procesamiento en navegador", "Sin registro"],
@@ -97,7 +97,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     role: { es: "Producto y desarrollo", en: "Product and development" },
     decision: {
-      es: "Motor de reglas con el clima real en vez de un modelo generativo. Una recomendación de ropa tiene que ser explicable, y tiene que funcionar sin depender de una API de pago.",
+      es: "Motor de reglas con el clima real en vez de un modelo generativo. Una recomendación de ropa tiene que ser explicable y funcionar sin depender de una API de pago.",
       en: "A rules engine fed by real weather instead of a generative model. A clothing recommendation has to be explainable, and it has to work without depending on a paid API.",
     },
     stack: ["HTML", "CSS", "JavaScript", "Open-Meteo"],
@@ -128,7 +128,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     year: "2026",
     problem: {
-      es: "Planificar un quarter acaba repartido entre una hoja de cálculo, un tablero y una presentación, y ninguna de las tres cuadra con las otras dos.",
+      es: "Planificar un quarter acaba repartido entre una hoja de cálculo, un tablero y una presentación. Ninguna de las tres cuadra con las otras dos.",
       en: "Planning a quarter ends up split across a spreadsheet, a board and a deck, and none of the three agrees with the other two.",
     },
     role: { es: "Producto y desarrollo", en: "Product and development" },
@@ -211,7 +211,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     role: { es: "Producto y desarrollo", en: "Product and development" },
     decision: {
-      es: "Entrenar el recomendador con el gusto propio, no con el de la plataforma. El historial completo de Trakt se cruza con 45.000 películas, y el modelo aprende de lo que uno ha visto de verdad.",
+      es: "Entrenar el recomendador con el gusto propio, no con el de la plataforma. El historial completo de Trakt se cruza con 45.000 películas y el modelo aprende de lo que uno ha visto de verdad.",
       en: "Train the recommender on your own taste, not the platform's. A full Trakt history is crossed with 45,000 films, and the model learns from what you actually watched.",
     },
     stack: ["React", "Python", "scikit-learn", "TypeScript", "Trakt", "TMDB"],
@@ -243,12 +243,12 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     year: "2026",
     problem: {
-      es: "Las tareas que más repito como PM tienen estructura fija. Convertir una petición suelta en un ticket listo para desarrollo, resumir una reunión en decisiones y tareas con responsable, escribir un PRD, redactar algo que suene a mí. Las hacía a mano cada vez, y la calidad dependía de cuánto tiempo tuviera ese día.",
+      es: "Las tareas que más repito como PM tienen estructura fija. Convertir una petición suelta en un ticket listo para desarrollo, resumir una reunión en decisiones y tareas con responsable, escribir un PRD, redactar algo que suene a mí. Las hacía a mano cada vez y la calidad dependía de cuánto tiempo tuviera ese día.",
       en: "The tasks I repeat most as a PM have a fixed structure. Turning a loose request into a ticket ready for development, condensing a meeting into decisions and owned tasks, writing a PRD, drafting something that sounds like me. I did each one by hand every time, and the quality depended on how much time I had that day.",
     },
     role: { es: "Diseño y construcción.", en: "Design and build." },
     decision: {
-      es: "Cada skill codifica un criterio, no una plantilla. La de tickets no rellena campos: aplica un umbral de calidad y se niega a devolver un ticket sin criterios de aceptación. La de reuniones no resume: extrae decisiones, tareas con responsable y fecha, y bloqueos, y vuelve a revisarse a sí misma hasta pasar un checklist.",
+      es: "Cada skill codifica un criterio, no una plantilla. La de tickets no rellena campos: aplica un umbral de calidad y se niega a devolver un ticket sin criterios de aceptación. La de reuniones no resume: extrae decisiones, bloqueos y tareas con responsable y fecha. Después vuelve a revisarse a sí misma hasta pasar un checklist.",
       en: "Each skill encodes a standard, not a template. The ticket one does not fill in fields: it applies a quality bar and refuses to return a ticket without acceptance criteria. The meeting one does not summarise: it extracts decisions, tasks with an owner and a date, and blockers, then reviews itself again until it passes a checklist.",
     },
     // Las familias se quedan en generico a proposito. Hay skills construidas
@@ -317,7 +317,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     role: { es: "Diseño y construcción.", en: "Design and build." },
     decision: {
-      es: "Conectar el modelo directamente a Power BI y a Miro por MCP en vez de copiar y pegar contexto. Construí modelos en estrella con DAX y tablas de calendario contra una instancia local, y diagramas de arquitectura y tableros de retrospectiva en Miro.",
+      es: "Conectar el modelo directamente a Power BI y a Miro por MCP en vez de copiar y pegar contexto. Construí modelos en estrella con DAX y tablas de calendario contra una instancia local. También diagramas de arquitectura y tableros de retrospectiva en Miro.",
       en: "Connect the model straight to Power BI and Miro over MCP instead of copying and pasting context. I built star schemas with DAX and calendar tables against a local instance, plus architecture diagrams and retrospective boards in Miro.",
     },
     stack: ["MCP", "Power BI", "DAX", "Miro"],

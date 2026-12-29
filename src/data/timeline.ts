@@ -50,8 +50,12 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     },
     highlights: [
       {
-        es: "2022, Transbank. 2023, Banco de Chile. 2024, mejora organizacional dentro de NTT DATA. 2025, Entel, compañía de telecomunicaciones.",
-        en: "2022, Transbank. 2023, Banco de Chile. 2024, organisational improvement within NTT DATA. 2025, Entel, a telecommunications company.",
+        es: "Clientes: Transbank en 2022, Banco de Chile en 2023 y Entel, de telecomunicaciones, en 2025.",
+        en: "Clients: Transbank in 2022, Banco de Chile in 2023 and Entel, in telecommunications, in 2025.",
+      },
+      {
+        es: "En 2024 trabajé dentro de NTT DATA: ayudé a equipos internos, como recursos humanos y desarrollo, a organizarse mejor. También acompañé a los Scrum Masters que trabajaban con clientes.",
+        en: "In 2024 I worked within NTT DATA: I helped internal teams, such as human resources and development, get better organised. I also supported the Scrum Masters working with clients.",
       },
       {
         es: "Trabajé con los Product Owners la visión, el roadmap y el backlog de sus productos.",
@@ -76,7 +80,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     end: "2022-06",
     role: { es: "Scrum Master", en: "Scrum Master" },
     summary: {
-      es: "Empecé en la oficina ágil de proyectos de Banco de Chile y seguí como Scrum Master en Banco Santander y Telefónica. Ayudé a los Product Owners a definir el objetivo del producto y a ordenar el backlog, y a los equipos a entregar sin bloqueos.",
+      es: "Empecé en la oficina ágil de proyectos de Banco de Chile y seguí como Scrum Master en Banco Santander y Telefónica. Ayudé a los Product Owners a definir el objetivo del producto y a ordenar el backlog. También ayudé a los equipos a entregar sin bloqueos.",
       en: "I started in the agile project office at Banco de Chile and went on as Scrum Master at Banco Santander and Telefónica. I helped Product Owners define the product goal and order the backlog, and helped teams deliver without blockers.",
     },
     highlights: [

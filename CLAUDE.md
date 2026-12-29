@@ -136,8 +136,8 @@ domina Sam y cuál no.
 ### El formulario de contacto (`src/lib/form.ts`)
 
 Envía por Web3Forms, porque el sitio no tiene servidor. La clave (`formKey` en
-`profile.ts`) es pública por diseño. Va plegado por defecto. Sin clave no se
-muestra en la web publicada; para verlo en local, `FORM_PREVIEW=1 npm run build`. Prohibido `mailto:` en toda la página: un test lo comprueba. Los tests
+`profile.ts`) es pública por diseño. Va plegado por defecto. Sin clave se ve igual
+(decisión de Sam) y al enviar avisa de que no está conectado. Prohibido `mailto:` en toda la página: un test lo comprueba. Los tests
 nunca envían un mensaje de verdad.
 
 ### Los certificados (`public/certs/`)
@@ -234,7 +234,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 
 - `TODO: Sam debe rellenar` nunca se renderiza. Es un dato que falta.
 - `[por definir]` ya no puede llegar a la página: un test rompe el build.
-- Falta la clave del formulario (`profile.formKey`). Al ponerla, el formulario aparece solo.
+- Falta la clave del formulario (`profile.formKey`). Conectarla antes de compartir la URL.
 - Faltan: foto (`profile.photo`), PDF del CV en `public/cv-samuel-ortega.pdf`
   (el botón aparece solo cuando el archivo existe) y revisar el inglés.
 

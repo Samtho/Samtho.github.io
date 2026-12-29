@@ -42,7 +42,7 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
     tag: "data",
     title: { es: "Datos", en: "Data" },
     description: {
-      es: "Convertir datos en decisiones con Python, SQL y Power BI, y reconocer cuándo los datos todavía no alcanzan.",
+      es: "Convertir datos en decisiones con Python, SQL y Power BI. Saber reconocer cuándo los datos todavía no alcanzan.",
       en: "Turn data into decisions with Python, SQL and Power BI, and recognise when the data is not enough yet.",
     },
   },
