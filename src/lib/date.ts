@@ -24,7 +24,8 @@ export function formatRange(
   locale: Locale,
   presentLabel: string,
 ): string {
+  const joiner = { es: "a", en: "to" }[locale];
   const from = formatDate(start, locale);
   const to = end === null ? presentLabel : formatDate(end, locale);
-  return from === to ? from : `${from} — ${to}`;
+  return from === to ? from : `${from} ${joiner} ${to}`;
 }

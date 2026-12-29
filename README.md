@@ -1,8 +1,7 @@
 # samtho.github.io
 
-Portfolio personal de Samuel Ortega. **Aplicación con barra lateral y paneles**,
-no una landing con scroll: el producto es la trayectoria y la prueba son las
-aplicaciones, embebidas y usables dentro de la propia web.
+Portfolio personal de Samuel Ortega: una sola página, en blanco, que cuenta quién
+es, qué ha hecho y cómo trabaja, con las aplicaciones usables dentro de la web.
 
 Sitio estático en Next.js, bilingüe, desplegado en GitHub Pages con Actions.
 
@@ -23,6 +22,7 @@ npm run dev            # http://localhost:3000
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Export estático a `./out` |
+| `npm run preview` | Sirve `./out` en <http://localhost:4180> |
 | `npm run test` | Tests unitarios (Vitest) |
 | `npm run test:e2e` | Tests end to end (Playwright) |
 | `npm run lint` | ESLint |
@@ -34,14 +34,14 @@ Para los tests end to end hace falta el navegador una sola vez:
 ## Añadir una app
 
 Todo el contenido vive en `src/data/`. Para publicar una app nueva se edita
-**solo** `src/data/projects.ts`: se añade un objeto al array y aparecen solos
-su entrada en la barra lateral, su tarjeta en la rejilla y su panel completo,
-en los dos idiomas.
+**solo** `src/data/projects.ts`: se añade un objeto al array y aparece sola en la
+sección de apps y en las competencias de sus tags, en los dos idiomas. La captura
+se genera con `npm run thumbs`.
 
 ```ts
 {
   id: "mi-app",                       // tambien es el hash: /#mi-app
-  group: "apps",                      // "apps" | "analysis" | "ai"
+  group: "apps",                      // "apps" | "ai"
   name: "Mi App",
   tagline: { es: "Una frase de qué hace.", en: "One line on what it does." },
   year: "2026",
@@ -69,7 +69,7 @@ clientes, costes o métricas de negocio. Si los arrastra, no se embebe.
 
 ### Los embeds son perezosos, y no es negociable
 
-El iframe se monta al pulsar "Cargar aplicación", nunca al abrir el panel.
+El iframe se monta al pulsar "Usar aquí", nunca antes.
 Cargar seis aplicaciones de golpe hunde Lighthouse, que es el motivo de la
 regla. Un test e2e comprueba que no hay ningún iframe antes de pulsar.
 
@@ -99,11 +99,12 @@ palabras completas.
 |---|---|
 | `src/data/profile.ts` | Nombre, titular, bio, contacto, ruta del CV y de la foto |
 | `src/data/timeline.ts` | Trabajo, formación y certificaciones |
-| `src/lib/nav.ts` | Estructura de la barra lateral; los contadores salen de los datos |
 | `src/data/capabilities.ts` | Las siete competencias |
 | `src/data/method.ts` | Los tres pasos de método |
 | `src/data/metrics.ts` | Los números de la trayectoria |
 | `src/data/faq.ts` | Preguntas de recruiter |
+| `src/data/fault.ts` | El sistema de ejemplo donde se busca la causa |
+| `src/data/demos.ts` | Los ejemplos inventados de las skills |
 | `src/i18n/dictionaries/` | Textos de interfaz, no contenido |
 
 Todos validan con Zod al importarse, así que un dato mal formado rompe el build
@@ -111,12 +112,10 @@ y no la página.
 
 ## Huecos pendientes
 
-Lo que todavía no está decidido se escribe con el literal `[por definir]` y **se
-pinta en la página a propósito**, para verlo en su sitio y corregirlo mirándolo.
+Un hueco escrito como `[por definir]` rompe el build: no puede llegar publicado.
 
-Antes de poner la URL en el CV, quita el `.skip` del test
-`no queda ningun [por definir] en los datos` en `tests/data.test.ts`. A partir de
-ahí el build falla si queda alguno.
+- **Foto**: se guarda en `public/` y se apunta en `profile.photo`.
+- **CV**: `public/cv-samuel-ortega.pdf`. El botón de descarga aparece solo.
 
 ## Despliegue
 

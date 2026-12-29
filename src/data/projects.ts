@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PENDING, projectSchema, type Project } from "./schema";
+import { projectSchema, type Project } from "./schema";
 
 /**
  * Paneles con ficha: las apps, los analisis y el sistema de IA.
@@ -167,8 +167,8 @@ export const projects: Project[] = z.array(projectSchema).parse([
       en: "A distributor decides which genres to push abroad on instinct, without looking at what actually sells in each market.",
     },
     role: {
-      es: `Producto y desarrollo, dentro de un equipo de cinco del máster. ${PENDING}`,
-      en: `Product and development, within a team of five on the master's programme. ${PENDING}`,
+      es: "Producto y desarrollo, dentro de un equipo de cinco del máster.",
+      en: "Product and development, within a team of five on the master's programme.",
     },
     decision: {
       es: "Dos registros visuales sobre los mismos datos. Uno para defender la conclusión en sala, otro para que cualquiera explore las cifras y llegue por su cuenta.",
@@ -305,6 +305,7 @@ export const projects: Project[] = z.array(projectSchema).parse([
     id: "integraciones-mcp",
     group: "ai",
     name: "Integraciones MCP",
+    headline: { es: "Integraciones MCP", en: "MCP integrations" },
     tagline: {
       es: "Conectar el modelo a las herramientas donde trabajo.",
       en: "Connecting the model to the tools I work in.",
@@ -335,7 +336,7 @@ export function publicProjects(): Project[] {
   return projects.filter((project) => !project.confidential);
 }
 
-/** Los paneles de un grupo de la barra lateral, en orden. */
+/** Los proyectos de una seccion, en orden. */
 export function projectsByGroup(group: Project["group"]): Project[] {
   return publicProjects().filter((project) => project.group === group);
 }

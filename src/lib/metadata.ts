@@ -11,6 +11,7 @@ export function buildMetadata(locale: Locale): Metadata {
 
   return {
     metadataBase: new URL(SITE_URL),
+    authors: [{ name: profile.name, url: SITE_URL }],
     title: meta.title,
     description: meta.description,
     alternates: {
@@ -26,6 +27,7 @@ export function buildMetadata(locale: Locale): Metadata {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
+      images: [`${localePath[locale]}og.png`],
     },
     openGraph: {
       type: "website",
@@ -39,9 +41,22 @@ export function buildMetadata(locale: Locale): Metadata {
           url: `${localePath[locale]}og.png`,
           width: 1200,
           height: 630,
-          alt: meta.title,
+          alt: meta.previewAlt,
         },
       ],
     },
   };
+}
+
+/** Ficha de persona para los buscadores. */
+export function personJsonLd(locale: Locale): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: "Product Manager",
+    description: profile.headline[locale],
+    url: new URL(localePath[locale], SITE_URL).toString(),
+    sameAs: [profile.linkedin, profile.github],
+  });
 }

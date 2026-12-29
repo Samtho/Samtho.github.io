@@ -7,15 +7,12 @@ import { capabilitySchema, type Capability } from "./schema";
  * Son exactamente las siete del enum: una competencia por tag, sin huecos.
  * Un test lo comprueba, para que anadir un tag obligue a describirlo.
  *
- * Los textos en espanol son los aprobados por Sam. El ingles es traduccion
- * pendiente de su revision. Los nombres de icono son de lucide y se resuelven
- * con un mapa explicito en el componente, no por nombre dinamico.
+ * El ingles es traduccion pendiente de la revision de Sam.
  */
 export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "discovery",
     tag: "discovery",
-    icon: "search",
     title: { es: "Discovery", en: "Discovery" },
     description: {
       es: "Entender el problema antes de construir. Hablar con quien lo sufre y separar el síntoma de la causa.",
@@ -25,7 +22,6 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "strategy",
     tag: "strategy",
-    icon: "compass",
     title: { es: "Estrategia", en: "Strategy" },
     description: {
       es: "Decidir qué entra y qué espera, con un porqué que resiste la pregunta de cualquiera.",
@@ -35,7 +31,6 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "delivery",
     tag: "delivery",
-    icon: "rocket",
     title: { es: "Delivery", en: "Delivery" },
     description: {
       es: "Llevar producto a producción en entornos con varios países, varios equipos y ninguna estructura previa.",
@@ -45,7 +40,6 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "data",
     tag: "data",
-    icon: "chart-column",
     title: { es: "Datos", en: "Data" },
     description: {
       es: "Convertir datos en decisiones con Python, SQL y Power BI, y reconocer cuándo los datos todavía no alcanzan.",
@@ -55,7 +49,6 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "ai",
     tag: "ai",
-    icon: "sparkles",
     title: { es: "IA aplicada", en: "Applied AI" },
     description: {
       es: "Usar IA dentro del sistema de trabajo diario, en flujos que cierran el hueco entre una reunión y una acción, con integraciones MCP en Power BI y Miro.",
@@ -65,17 +58,15 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
   {
     id: "agile",
     tag: "agile",
-    icon: "refresh-cw",
     title: { es: "Agilidad", en: "Agile" },
     description: {
-      es: "Facilitar equipos y marcos de trabajo manteniendo el foco en el resultado.",
-      en: "Facilitate teams and frameworks while keeping the focus on the outcome.",
+      es: "Trabajar lado a lado con product managers y product owners para que el equipo funcione mejor y entregue más.",
+      en: "Work side by side with product managers and product owners so the team works better and delivers more.",
     },
   },
   {
     id: "stakeholders",
     tag: "stakeholders",
-    icon: "users",
     title: { es: "Stakeholders", en: "Stakeholders" },
     description: {
       es: "Coordinar áreas, equipos y países que no comparten prioridades ni huso horario.",

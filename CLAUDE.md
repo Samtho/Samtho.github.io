@@ -5,9 +5,9 @@ Contexto permanente del proyecto. Léelo entero antes de escribir código.
 ## Qué es esto
 
 Portfolio web personal de Samuel Ortega, Product Manager en Madrid.
-Es la URL que va en su CV. **No es una landing con scroll: es una aplicación con
-barra lateral y paneles.** El producto es su trayectoria, y la prueba son sus
-aplicaciones, embebidas y usables dentro de la propia web.
+Es la URL que va en su CV. **Es una sola página que cuenta quién es, qué ha hecho
+y cómo trabaja, y casi todo se puede tocar.** (v3, diciembre de 2026: sustituye a
+la aplicación con barra lateral y paneles, que sigue en el historial de git.)
 
 Audiencia: hiring managers, recruiters y contactos profesionales que dedican
 90 segundos a la página antes de decidir si siguen leyendo.
@@ -18,8 +18,7 @@ URL final: https://samtho.github.io
 
 - Next.js 16, App Router, Turbopack
 - TypeScript en modo strict
-- Tailwind v4
-- shadcn/ui
+- CSS propio en `src/app/globals.css`, sin Tailwind ni librería de componentes
 - Zod para validar los datos de contenido
 - Vitest para tests unitarios, Playwright para end to end
 - Deploy: GitHub Pages vía GitHub Actions
@@ -95,80 +94,41 @@ No se usa librería de i18n ni segmento dinámico `[locale]`. Dos rutas explíci
 que renderizan el mismo shell con un locale distinto. Es más simple, evita la
 gimnasia de redirects en export estático y deja el español en la raíz.
 
-### Paneles, no scroll
+### Una página, una idea por sección
 
-El shell tiene barra lateral y un área de contenido. Cada elemento de la barra
-abre un panel. **Los paneles se enrutan por hash** (`/#jano`, `/en/#jano`), no
-por ruta propia:
+| Ancla | Sección | Qué se toca |
+|---|---|---|
+| `#overview` | Portada | El dial que recorre la trayectoria |
+| `#about` | De los cables al producto | Bio y cifras |
+| `#apps` | Apps | Elegir una y usarla dentro de la página |
+| `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
+| `#method` | Cómo trabajo | Encontrar la causa de una falla |
+| `#mis-skills` | Sistema de IA | Convertir una petición o una reunión |
+| `#timeline` | Trayectoria completa | Desplegar cada puesto |
+| `#faq`, `#contact` | Preguntas y contacto | Desplegar, copiar el correo |
 
-- mantiene dos páginas en el export estático, no treinta y dos;
-- el conmutador de idioma conserva el hash, así que cambiar de idioma no te
-  saca del panel en el que estabas;
-- los enlaces siguen siendo compartibles.
+Las anclas son las de la versión anterior, para no romper enlaces ya compartidos.
+El id de una app (`/#jano`) la abre en la sección de apps. El conmutador de
+idioma conserva el ancla.
 
-La visibilidad del panel activo se resuelve **con CSS `:target`**, no con estado
-de React. Así no hay ni un fotograma de panel equivocado al abrir un enlace
-directo, y sin JavaScript la web degrada a un documento largo y legible.
+### El dial (`src/lib/dial.ts`)
 
-Consecuencia que hay que respetar: **el conmutador de idioma navega de verdad**
-(`location.assign`), no con `router.push`. El navegador no reevalúa `:target` en
-una navegación de cliente, y el panel se perdería.
+Reparte los meses entre etapas sin huecos ni solapes: manda el trabajo más
+reciente, después la formación en curso. La onda se ensucia cerca de la frontera
+entre dos etapas y se limpia dentro de cada una. El extremo derecho es el mes en
+que se construye el sitio.
 
-### Grupos de la barra lateral
+### El relato va desde producto
 
-| Grupo | Paneles |
-|---|---|
-| PERFIL | Overview, Trayectoria, Método, Competencias, FAQ |
-| APPS | Jano, Umbral, Aura Closet, PI Planning Lite, Panoplia, The Movies Database |
-| SISTEMA IA | Mis skills, Integraciones MCP |
-
-Los contadores de la barra **se derivan de los datos** (`src/lib/nav.ts`),
-nunca se escriben a mano.
-
-En móvil no hay barra lateral: cabecera arriba y barra inferior de cuatro
-pestañas (Overview, Apps, Trayectoria, Más). "Más" abre una hoja con el resto,
-más ES/EN y tema.
-
-### Anatomía de un panel de app
-
-Fija para todos los paneles con ficha, los de Apps y los de Sistema IA:
-
-```
-[etiqueta mono]  APP
-[titular]        Nombre, o `headline` cuando el nombre no basta
-[subtítulo]      Una frase de qué hace
-
-El problema  ·  Mi papel  ·  La decisión  ·  Stack   (rejilla de cuatro)
-
-[familias]       solo si las tiene, para un sistema con muchas piezas
-[descripción]    un párrafo, opcional
-
-[botones]        Abrir en pestaña nueva  ·  Repositorio
-─────────────────────────────────────────────────────
-[embed, altura mínima 640px]
-```
-
-La ficha es el argumento; el embed es la prueba.
-
-### Las llamadas a la acción viven solo en la portada
-
-Contacto, LinkedIn, GitHub y el CV van juntos al lado del nombre, en el bloque
-de portada del Overview, y en ningún otro sitio. Ningún panel repite un botón
-de contacto ni de descarga.
-
-Lo que sí lleva cada panel de app son sus botones de herramienta: "Abrir en
-pestaña nueva", "Repositorio" y "Cargar aplicación". Esos no son llamadas a la
-acción, son la forma de usar lo que el panel enseña.
+Criterio de Sam: el hilo es producto. Los años de agilidad se cuentan como el
+sitio desde el que trabajó lado a lado con product managers y product owners,
+ayudándolos y enseñándoles. Los cargos reales no se cambian.
 
 ### Los embeds son perezosos, siempre
 
-**El iframe no se monta al abrir el panel.** Se pinta un marco con el nombre de
-la app y un botón "Cargar aplicación"; el iframe aparece al pulsarlo. Sin esto
-se caen los 97 de Lighthouse, que es el motivo de la regla. Hay un test e2e que
-comprueba que no existe ningún iframe antes de pulsar.
-
-En móvil no hay iframe: ficha completa y un botón que abre la app en otra
-pestaña.
+**El iframe no existe hasta pulsar "Usar aquí".** Sin esto se cae Lighthouse. Hay
+un test e2e que lo comprueba. Por debajo de 900px no hay iframe: la app se abre en
+otra pestaña. Umbral no se incrusta (ver el comentario en `projects.ts`).
 
 ### Antes de embeber una app
 
@@ -202,35 +162,18 @@ El script aborta la captura, en vez de guardar algo malo, en dos casos:
 
 ```
 src/
-├── app/
-│   ├── layout.tsx              root layout, fuentes, script de arranque
-│   ├── page.tsx                <AppShell locale="es" />
-│   ├── en/page.tsx             <AppShell locale="en" />
-│   ├── opengraph-image.tsx     imagen OG generada
-│   ├── sitemap.ts, robots.ts
-│   └── globals.css
+├── app/            layout, las dos rutas, imagen de vista previa, globals.css
 ├── components/
-│   ├── AppShell.tsx            barra lateral + paneles + navegación móvil
-│   ├── Sidebar.tsx, MobileNav.tsx, NavHighlight.tsx
-│   ├── Portrait.tsx            retrato de la portada, o el monograma
-│   ├── panels/
-│   │   ├── Panel.tsx           carcasa común de panel
-│   │   ├── AppPanel.tsx        la anatomía de ficha de arriba
-│   │   ├── LazyEmbed.tsx       marco con botón "Cargar aplicación"
-│   │   ├── AppsGrid.tsx        el catálogo, compartido por Overview y #apps
-│   │   ├── Overview.tsx, AppsIndex.tsx, ProfilePanels.tsx
-│   └── ui/                     shadcn
-├── data/                       (sin cambios respecto a la v1)
-├── i18n/
-└── lib/
-    ├── nav.ts                  estructura y contadores de la barra
-    ├── metadata.ts, date.ts, assets.ts
-
-scripts/
-├── og.mjs                      copia la imagen OG con extensión .png
-└── thumbs.mjs                  captura las miniaturas de las apps
-
-public/thumbs/                  las capturas, en tres anchos cada una
+│   ├── Portfolio.tsx      la página entera, en orden
+│   ├── Nav, Dial, Wave    cabecera, dial y señal
+│   ├── Projects           lista de apps y app abierta
+│   ├── Capabilities       la frase y sus pruebas
+│   ├── Fault, SkillDemo   los dos juegos de "cómo trabajo"
+│   └── Contact
+├── data/           contenido bilingüe validado con Zod
+├── i18n/           textos de interfaz
+└── lib/            lógica pura con tests: dial, fault, view, date, metadata
+scripts/            og, thumbs, serve (npm run preview)
 ```
 
 ## Convenciones de código
@@ -240,57 +183,45 @@ public/thumbs/                  las capturas, en tres anchos cada una
 - Nada de `any`. Los tipos salen de `z.infer` de los esquemas Zod.
 - Todos los archivos de `src/data/` se validan con `schema.parse()` en el momento
   de importarlos, para que un dato mal formado rompa el build y no la página.
-- Client components solo donde hace falta estado: `Timeline`, `LanguageToggle`.
-  El resto son server components.
+- Client components solo donde hace falta estado. Reciben los textos ya en un
+  idioma (`src/lib/view.ts`), para no descargar los del otro.
 - Accesibilidad: contraste AA mínimo, foco visible, navegable con teclado,
   `prefers-reduced-motion` respetado en todas las animaciones.
 - Sin librerías de animación pesadas. Transiciones CSS y `IntersectionObserver`.
 
 ## Diseño
 
-Lenguaje visual aprobado en Claude Design. No improvisar sobre esto.
+Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 
-- **Fondo de página crema cálido** en claro, **negro real** en oscuro.
-- **Índigo, un solo acento.** Ningún segundo color de marca.
-- Tres papeles tipográficos: **sans geométrica** en titulares (Outfit), **sans
-  neutra** en cuerpo (Geist), y **monoespaciada para todo lo que sea dato**:
-  fechas, tags, contadores y etiquetas de sección (Geist Mono).
-- **Etiqueta de sección** en mono, mayúsculas, tracking amplio, gris medio,
-  encima de cada titular de panel.
-- **Tarjetas** con borde de 1px y radio suave. Sin sombras pesadas.
-- **Avatar cuadrado** con las iniciales SO sobre índigo, arriba de la barra.
-- **Portada del Overview**: bloque de tinta a sangre completa con el retrato,
-  el nombre, el titular y los enlaces. Tokens propios (`--masthead*`), porque
-  en tema oscuro no puede hundirse más que el negro de la página: se levanta.
-  El corte con el papel es seco. Cualquier degradado deja costura y ensucia.
-  El valor de `--masthead` en claro está fijado por contraste, no a ojo: con L
-  más alta el botón índigo baja de los 3:1 que pide WCAG para un control.
-- **Catálogo antes que texto.** La rejilla de apps va inmediatamente debajo de
-  la portada, con la miniatura ocupando la mayor parte de la tarjeta. Es el
-  argumento del sitio, y entra por el ojo antes que por la letra.
-- Mientras no haya foto, el retrato es el monograma sobre un halo índigo. Es un
-  marcador que se sostiene solo, no un aviso de que falta algo.
-- Modo claro y oscuro, con `prefers-color-scheme` y override manual.
-- Móvil primero. Se revisa a 375px antes de dar nada por terminado.
+- **Fondo blanco, siempre.** Sin tema oscuro, aunque el sistema lo pida.
+- **Un solo tono, 262.** Texto, fondos, sombras y acento cambian de luminosidad o
+  croma, nunca de tono. Las sombras van teñidas.
+- **Onest** para todo y **JetBrains Mono** para cifras y fechas, con cero cruzado.
+  Nada por debajo de peso 400.
+- Pocas líneas: se separa con espacio y fondos, no con filetes ni bordes.
+- El resaltado sobresale del texto y va detrás de las letras. Las comillas cuelgan.
+- El texto de un botón nunca se parte. Nada se desplaza de lado, desde 320px.
+- El anillo de foco no se quita nunca. Los estados se dicen con palabras.
+- Degradados con curva. Lo que se solapa se funde como un grupo.
+- `svh` para alturas. Animaciones por encima de 24 fps y `prefers-reduced-motion`.
+- Fuera: numeración 01, 02, 03, etiquetas en mayúsculas sobre los títulos y
+  palabras en cursiva en los titulares.
 
 ## Huecos pendientes
 
-Dos marcadores distintos, y no son intercambiables:
-
-- `TODO: Sam debe rellenar` **nunca se renderiza**. Es un dato que falta.
-- `[por definir]` **se pinta en la página a propósito**, para que Sam vea el
-  hueco en su sitio y lo corrija mirándolo.
-
-Antes de publicar la URL en el CV hay que quitar el `.skip` del test
-`no queda ningun [por definir] en los datos`.
+- `TODO: Sam debe rellenar` nunca se renderiza. Es un dato que falta.
+- `[por definir]` ya no puede llegar a la página: un test rompe el build.
+- Faltan: foto (`profile.photo`), PDF del CV en `public/cv-samuel-ortega.pdf`
+  (el botón aparece solo cuando el archivo existe) y revisar el inglés.
 
 ## Comandos
 
 ```bash
 npm run dev            # desarrollo
 npm run build          # export estático a ./out
+npm run preview        # sirve ./out en http://localhost:4180
 npm run test           # Vitest
-npm run test:e2e       # Playwright (chromium y webkit)
+npm run test:e2e       # Playwright (escritorio y móvil)
 npm run thumbs         # regenera las miniaturas de las apps
 npm run lint
 npx tsc --noEmit       # chequeo de tipos

@@ -153,13 +153,8 @@ describe("marcador de pendiente", () => {
 });
 
 describe("marcadores visibles", () => {
-  /**
-   * Activa este test (quita el .skip) antes de poner la URL en el CV.
-   * Mientras tanto "[por definir]" se pinta a proposito en la pagina, para
-   * que los huecos se vean y se corrijan mirandolos. El dia que la web se
-   * publique de verdad, ninguno puede seguir ahi.
-   */
-  it.skip("no queda ningun [por definir] en los datos", () => {
+  // La web se publica de verdad: ningun hueco puede llegar a la pagina.
+  it("no queda ningun [por definir] en los datos", () => {
     const pendings: string[] = [];
 
     for (const { file, value } of dataModules) {
@@ -185,9 +180,8 @@ describe("las apps publicadas", () => {
     ]),
   );
 
-  // La rejilla titula "Siete aplicaciones, construidas y publicadas".
-  // Si el numero deja de cuadrar, el titular miente y este test lo dice.
-  it("son siete, como dice el titular de la rejilla", () => {
+  // Seis apps, y Panoplia publica dos URLs.
+  it("suman siete direcciones publicadas", () => {
     expect([...publishedUrls].sort()).toHaveLength(7);
   });
 

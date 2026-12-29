@@ -2,13 +2,6 @@ import { z } from "zod";
 import { timelineEntrySchema, type TimelineEntry } from "./schema";
 
 /**
- * Año desde el que arranca el filtro por defecto de la timeline.
- * Lo anterior sigue en los datos y aparece al quitar filtros: el arranque
- * como ingeniero de telecomunicaciones es parte del relato.
- */
-export const DEFAULT_TIMELINE_FROM = "2018";
-
-/**
  * Trayectoria completa: trabajo, formacion y certificaciones.
  *
  * Los empleadores y los clientes aparecen aqui como contexto de un rol, que es
@@ -26,8 +19,8 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     end: null,
     role: { es: "Product Owner", en: "Product Owner" },
     summary: {
-      es: "Product Owner del canal de ecommerce global: 22 sitios en España, Italia, LATAM y Europa del Este, para mercados de psicología clínica, evaluación de RRHH y educación. Estructuré el proceso de equipo y de sprint en un canal que no tenía propiedad de producto previa, con gobernanza de tablero, flujos de validación y coordinación de despliegues entre equipos de tres países.",
-      en: "Product Owner of the global ecommerce channel: 22 sites across Spain, Italy, LATAM and Eastern Europe, serving the clinical psychology, HR assessment and education markets. I structured the team and sprint process in a channel with no prior product ownership, with board governance, validation flows and release coordination across teams in three countries.",
+      es: "Llevo el producto del ecommerce global: 22 sitios en España, Italia, LATAM y Europa del Este, para psicología clínica, evaluación de RRHH y educación. El canal no tenía propiedad de producto previa. Definí quién decide qué, cómo se prioriza y cómo se valida lo que sale, y coordino los despliegues entre equipos de tres países.",
+      en: "I own the product side of global ecommerce: 22 sites across Spain, Italy, LATAM and Eastern Europe, for clinical psychology, HR assessment and education. The channel had no prior product ownership. I defined who decides what, how work is prioritised and how releases are validated, and I coordinate deployments across teams in three countries.",
     },
     highlights: [],
     tags: ["delivery", "stakeholders", "strategy"],
@@ -75,8 +68,8 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
       },
     ],
     summary: {
-      es: "Casi seis años y cuatro roles en la unidad Europe & Latam, de Product Manager a Agile Lead. Lideré transformaciones ágiles en equipos distribuidos de Chile y LATAM, con clientes de banca y utilities. Facilité más de cincuenta sesiones de planificación y retrospectiva, y trabajé la relación con stakeholders en organizaciones grandes y con prioridades en conflicto.",
-      en: "Almost six years and four roles in the Europe & Latam unit, from Product Manager to Agile Lead. I led agile transformations across distributed teams in Chile and LATAM, with clients in banking and utilities. I facilitated more than fifty planning and retrospective sessions, and worked the stakeholder relationship in large organisations with conflicting priorities.",
+      es: "Casi seis años y cuatro roles, de Product Manager a Agile Lead, con clientes de banca y utilities en Chile y LATAM. Trabajé lado a lado con product managers y product owners: los ayudé en su día a día y les enseñé qué hacer para mejorar el equipo y su productividad. También facilité más de cincuenta sesiones de planificación y retrospectiva.",
+      en: "Almost six years and four roles, from Product Manager to Agile Lead, with banking and utilities clients in Chile and LATAM. I worked side by side with product managers and product owners: I helped them day to day and taught them what to do to improve the team and its productivity. I also facilitated more than fifty planning and retrospective sessions.",
     },
     highlights: [],
     tags: ["agile", "stakeholders", "delivery", "discovery"],
@@ -134,6 +127,10 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
         end: "2017-01",
       },
     ],
+    summary: {
+      es: "Startup de transporte. Entré como ingeniero de operaciones y al año pasé a producto.",
+      en: "Transport startup. I joined as an operations engineer and moved into product a year later.",
+    },
     highlights: [],
     tags: ["delivery", "discovery"],
   },
@@ -156,6 +153,10 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     role: {
       es: "Ingeniero de Proyectos de Telecomunicaciones",
       en: "Telecommunications Project Engineer",
+    },
+    summary: {
+      es: "Cables, protocolos, infraestructura: el tipo de trabajo donde si algo se rompe te enteras al instante.",
+      en: "Cables, protocols, infrastructure: the kind of work where you find out the instant something breaks.",
     },
     highlights: [],
     tags: [],

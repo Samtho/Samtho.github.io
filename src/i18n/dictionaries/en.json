@@ -1,114 +1,111 @@
 {
   "meta": {
     "title": "Samuel Ortega · Product Manager",
-    "description": "Portfolio of Samuel Ortega, a multi-regional ecommerce Product Manager based in Madrid. Track record, projects and ways of working."
+    "description": "Product Manager in Madrid with more than 10 years across product and agile. My track record, how I work and the AI apps I build, ready to use.",
+    "previewLines": ["I am Samuel Ortega,", "a Product Manager who", "builds apps"],
+    "previewAlt": "Samuel Ortega, a Product Manager who builds apps with AI"
   },
   "nav": {
     "skipToContent": "Skip to content",
     "languageShort": "ES",
     "languageLabel": "View this page in Spanish",
-    "themeToDark": "Switch to dark mode",
-    "themeToLight": "Switch to light mode"
-  },
-  "sections": {
-    "proof": "Where I have been",
+    "label": "Main navigation",
+    "menu": "Menu",
+    "about": "About me",
+    "apps": "Projects",
     "method": "How I work",
-    "capabilities": "What I do",
-    "timeline": "Track record",
-    "projects": "Projects",
-    "metrics": "By the numbers",
-    "faq": "Frequently asked questions",
-    "catalogue": "The catalogue"
+    "timeline": "Track record"
   },
   "hero": {
-    "viewProjects": "See projects",
-    "photoAlt": "Portrait of Samuel Ortega"
+    "before": "I am Samuel Ortega, a Product Manager who builds apps",
+    "mark": "with AI",
+    "lead": "I started out as a telecommunications engineer in Venezuela. Today I am the Product Owner of global ecommerce at Giunti Psychometrics, in Madrid. Along the way I did product, supported it and taught it, across banking, utilities, telecommunications and transport.",
+    "viewProjects": "See my projects"
   },
-  "proof": {
-    "note": "Companies, schools and bodies I have worked with."
+  "dial": {
+    "title": "Turn the dial and move through my career",
+    "label": "Move through my career by date",
+    "previous": "Previous stage",
+    "next": "Next stage"
   },
-  "projects": {
+  "about": {
+    "title": "From cables to product",
+    "from": "from {value} to"
+  },
+  "apps": {
+    "title": "Apps I designed and shipped",
+    "lead": "Pick one and try it. It opens right here, inside the page.",
+    "list": "My apps",
+    "problem": "The problem",
+    "decision": "The decision",
     "role": "My role",
-    "stack": "Stack",
-    "live": "View online",
-    "repo": "Repository",
-    "sourceAcademic": "Academic",
-    "sourcePersonal": "Personal",
-    "thumbAlt": "Screenshot of {name}"
+    "stack": "Built with",
+    "use": "Use it here",
+    "close": "Close the app",
+    "open": "Open in a new tab",
+    "openNamed": "Open {name}",
+    "repo": "See the code",
+    "thumbAlt": "{name} screen",
+    "frameTitle": "{name}, running"
+  },
+  "capabilities": {
+    "before": "A Product Manager who knows",
+    "legend": "Change the word and see where I did it.",
+    "builtWith": "I built it in",
+    "livedAt": "I lived it at"
+  },
+  "method": {
+    "title": "How I work",
+    "quote": "When something fails there is a cause, and finding it is worth more than patching the symptom.",
+    "gameTitle": "Try it: the screen lost its signal",
+    "gameLead": "Check the parts and find where the cause is.",
+    "check": "Check",
+    "fine": "Working",
+    "starved": "No signal",
+    "root": "The cause",
+    "back": "Signal back",
+    "sayFine": "{name}: working. It passes on what it receives.",
+    "sayStarved": "{name}: the signal never arrives. The problem comes from further back.",
+    "sayRoot": "Found it: {name}. It receives well and delivers badly.",
+    "steps": "Checks you needed: {count}.",
+    "again": "Break another part"
+  },
+  "system": {
+    "title": "My work, turned into a system",
+    "lead": "I have a dozen skills of my own: instructions that teach AI to do the tasks I repeat most, with my judgement built in.",
+    "note": "Example made up for this page.",
+    "before": "What comes in",
+    "after": "What comes out",
+    "run": "Run the skill",
+    "reset": "Back to the original",
+    "empty": "The result shows up here."
   },
   "timeline": {
-    "filterByKind": "Filter by type",
-    "filterByTag": "Filter by capability",
-    "kindAll": "All",
-    "kindWork": "Work",
-    "kindEducation": "Education",
-    "kindCertification": "Certifications",
-    "showing": "{visible} of {total} entries",
-    "recentOnly": "From 2018",
-    "showEverything": "Show everything",
-    "emptyTitle": "No entry matches these filters.",
-    "clearFilters": "Clear filters",
-    "present": "Present",
-    "expand": "Show detail",
-    "collapse": "Hide detail",
-    "roles": "Roles"
+    "title": "Full track record",
+    "work": "Experience",
+    "education": "Education",
+    "certification": "Certifications",
+    "present": "today"
   },
-  "cta": {
-    "email": "Email me",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
+  "faq": {
+    "title": "Questions I usually get"
+  },
+  "contact": {
+    "title": "Tell me what is failing",
+    "lead": "We look for the cause and see what can be built.",
+    "write": "Write to me",
+    "copy": "Copy the email",
+    "copied": "Email copied",
+    "copyFailed": "Copy the email by hand",
     "cv": "Download CV"
   },
-  "pending": {
-    "label": "To be defined"
-  },
   "tags": {
-    "discovery": "Discovery",
-    "strategy": "Strategy",
-    "delivery": "Delivery",
-    "data": "Data",
-    "ai": "Applied AI",
-    "agile": "Agile",
-    "stakeholders": "Stakeholders"
-  },
-  "sidebar": {
-    "role": "Product Manager · Madrid",
-    "availability": "Open to a conversation",
-    "groupProfile": "Profile",
-    "groupApps": "Apps",
-    "groupAi": "AI system",
-    "overview": "Overview",
-    "nav": "Main navigation",
-    "timeline": "Track record",
-    "method": "Method",
-    "capabilities": "Capabilities",
-    "faq": "FAQ",
-    "appsTitle": "Seven applications, built and published",
-    "appsLead": "Each opens with its card on top and the application below, usable without leaving this page."
-  },
-  "panel": {
-    "kindApp": "App",
-    "kindAi": "AI system",
-    "problem": "The problem",
-    "myRole": "My part",
-    "decision": "The call",
-    "stack": "Stack",
-    "openNewTab": "Open in a new tab",
-    "repo": "Repository",
-    "related": "Reads best alongside",
-    "tools": "Tools"
-  },
-  "embed": {
-    "load": "Load application",
-    "note": "It does not load on its own, to keep the page fast.",
-    "mobileOpen": "Open full screen",
-    "mobileNote": "On mobile the application opens in another tab.",
-    "frameTitle": "Embedded application",
-    "openExternal": "Open outside the site"
-  },
-  "mobile": {
-    "more": "More",
-    "close": "Close",
-    "menu": "Open the menu"
+    "discovery": "discovery",
+    "strategy": "strategy",
+    "delivery": "delivery",
+    "data": "data",
+    "ai": "applied AI",
+    "agile": "agile",
+    "stakeholders": "stakeholders"
   }
 }

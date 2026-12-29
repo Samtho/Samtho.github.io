@@ -6,8 +6,8 @@ export const method: MethodStep[] = z.array(methodStepSchema).parse([
   {
     id: "cause",
     title: {
-      es: "Buscar la causa, no el síntoma.",
-      en: "Look for the cause, not the symptom.",
+      es: "Buscar la causa.",
+      en: "Look for the cause.",
     },
     description: {
       es: "Los sistemas tienen lógica. Cuando algo falla hay un motivo, y encontrarlo vale más que tapar el problema.",

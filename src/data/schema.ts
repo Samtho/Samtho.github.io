@@ -214,12 +214,12 @@ export type Embed = z.infer<typeof embedSchema>;
 export const projectSchema = z
   .object({
     id: z.string().min(1),
-    /** Grupo de la barra lateral en el que aparece el panel. */
+    /** Seccion en la que aparece: apps o sistema de IA. */
     group: z.enum(["apps", "ai"]),
     name: z.string().min(1),
     /**
      * Titular del panel, cuando no basta con el nombre. El nombre sigue
-     * mandando en la barra lateral y en la tarjeta del catalogo, que son
+     * mandando en la lista de apps y en las tarjetas, que son
      * sitios donde una frase larga no cabe.
      */
     headline: bilingualSchema.optional(),
@@ -309,8 +309,6 @@ export const capabilitySchema = z.object({
   id: z.string().min(1),
   /** Ata cada competencia destacada al mismo enum que filtra la timeline. */
   tag: competencyTagSchema,
-  /** Nombre del icono de lucide, resuelto con un mapa explicito en la UI. */
-  icon: z.string().min(1),
   title: bilingualSchema,
   description: bilingualSchema,
 });
@@ -343,3 +341,27 @@ export const methodStepSchema = z.object({
   description: bilingualSchema,
 });
 export type MethodStep = z.infer<typeof methodStepSchema>;
+
+/** Una pieza del sistema de ejemplo de la seccion de metodo. */
+export const faultNodeSchema = z.object({
+  id: z.string().min(1),
+  name: bilingualSchema,
+  /** Posicion en el plano, en porcentaje. */
+  x: z.number().min(0).max(100),
+  y: z.number().min(0).max(100),
+  /** Piezas de las que recibe. */
+  from: z.array(z.string()),
+});
+export type FaultNode = z.infer<typeof faultNodeSchema>;
+
+/** Un antes y despues de una skill, con material inventado para la pagina. */
+export const demoSchema = z.object({
+  id: z.string().min(1),
+  tab: bilingualSchema,
+  before: z.array(bilingualSchema).min(1),
+  resultTitle: bilingualSchema,
+  result: z
+    .array(z.object({ label: bilingualSchema, items: z.array(bilingualSchema) }))
+    .min(1),
+});
+export type Demo = z.infer<typeof demoSchema>;

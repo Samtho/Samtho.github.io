@@ -1,241 +1,199 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const entries = (page: Page) =>
-  page.getByTestId("timeline-entry").filter({ visible: true });
+const dial = (page: Page) => page.getByRole("slider");
+const calm = { reducedMotion: "reduce" } as const;
 
-/** Lee el contador "N de M entradas". */
-async function counts(page: Page) {
-  const text = (await page.getByTestId("timeline-count").textContent()) ?? "";
-  const [visible, total] = text.match(/\d+/g)?.map(Number) ?? [];
-  return { visible: visible ?? 0, total: total ?? 0 };
-}
-
-test.describe("timeline", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/#timeline");
+test.describe("portada", () => {
+  test("dice quien es y que hace nada mas abrir", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Soy Samuel Ortega, Product Manager que construye apps con IA",
+    );
   });
 
-  test("el contador cuadra con las entradas visibles", async ({ page }) => {
-    const { visible } = await counts(page);
-    await expect(entries(page)).toHaveCount(visible);
+  test("el dial recorre la trayectoria con el teclado", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await expect(dial(page)).toHaveAttribute("aria-valuetext", /Giunti Psychometrics/);
+    await dial(page).focus();
+    await page.keyboard.press("Home");
+    await expect(dial(page)).toHaveAttribute("aria-valuetext", /Banco Central de Venezuela/);
   });
 
-  test("filtrar por un tag reduce las entradas y el contador cuadra", async ({
-    page,
-  }) => {
-    const before = await counts(page);
-
-    await page.getByRole("button", { name: "Datos", exact: true }).click();
-
-    const after = await counts(page);
-    expect(after.visible).toBeLessThan(before.visible);
-    await expect(entries(page)).toHaveCount(after.visible);
-  });
-
-  test("combinar dos tags muestra la union", async ({ page }) => {
-    await page.getByRole("button", { name: "Datos", exact: true }).click();
-    const onlyData = (await counts(page)).visible;
-
-    await page.getByRole("button", { name: "Agilidad", exact: true }).click();
-    const both = (await counts(page)).visible;
-
-    // Union, no interseccion: anadir un tag nunca puede mostrar menos.
-    expect(both).toBeGreaterThanOrEqual(onlyData);
-    await expect(entries(page)).toHaveCount(both);
-  });
-
-  test("limpiar filtros restaura el total", async ({ page }) => {
-    await page.getByRole("button", { name: "Datos", exact: true }).click();
-    await page.getByRole("button", { name: "Ver todo" }).click();
-
-    const { visible, total } = await counts(page);
-    expect(visible).toBe(total);
-    await expect(entries(page)).toHaveCount(total);
-  });
-
-  test("el estado vacio aparece y su boton restaura el total", async ({
-    page,
-  }) => {
-    // Certificaciones cruzado con Datos no da ninguna entrada.
-    await page
-      .getByRole("button", { name: "Certificaciones", exact: true })
-      .click();
-    await page.getByRole("button", { name: "Datos", exact: true }).click();
-
-    const empty = page.getByTestId("timeline-empty");
-    await expect(empty).toBeVisible();
-    expect((await counts(page)).visible).toBe(0);
-
-    await empty.getByRole("button", { name: "Limpiar filtros" }).click();
-    const { visible, total } = await counts(page);
-    expect(visible).toBe(total);
-  });
-
-  test("todos los filtros se alcanzan con el tabulador", async ({
-    page,
-    browserName,
-  }) => {
-    // En Safari el tabulador no se posa en los botones salvo que el sistema
-    // tenga activado el acceso completo por teclado. Es comportamiento del
-    // navegador, no del sitio, y no hay nada que comprobar aqui.
-    test.skip(browserName === "webkit", "Safari no tabula botones por defecto");
-
-    const first = page.getByRole("button", { name: "Todo", exact: true });
-    await first.focus();
-    await expect(first).toBeFocused();
-
-    // Primero el tipo, luego las competencias, y el rango al final:
-    // es otro eje de filtrado y va en su propio grupo.
-    const labels = [
-      "Trabajo",
-      "Formación",
-      "Certificaciones",
-      "Discovery",
-      "Estrategia",
-      "Delivery",
-      "Datos",
-      "IA aplicada",
-      "Agilidad",
-      "Stakeholders",
-      "Desde 2018",
-    ];
-
-    // Tabulando desde el primer filtro se recorren todos, en orden y sin saltos.
-    for (const label of labels) {
-      await page.keyboard.press("Tab");
-      await expect(
-        page.getByRole("button", { name: label, exact: true }),
-        `no se llega a ${label} tabulando`,
-      ).toBeFocused();
+  test("los botones pasan por todas las etapas, sin saltarse ninguna", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const previous = page.getByRole("button", { name: "Etapa anterior" });
+    const heard = new Set([await dial(page).getAttribute("aria-valuetext")]);
+    while (await previous.isEnabled()) {
+      await previous.click();
+      heard.add(await dial(page).getAttribute("aria-valuetext"));
     }
+    // Ocho empleos y el master.
+    expect(heard.size).toBe(9);
   });
 
-  test("una entrada se despliega con aria-expanded", async ({ page }) => {
-    const toggle = page
-      .getByRole("button", { name: "Ver detalle" })
-      .first();
-
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await toggle.click();
-    await expect(
-      page.getByRole("button", { name: "Ocultar detalle" }).first(),
-    ).toHaveAttribute("aria-expanded", "true");
+  test("solo se lee una etapa a la vez", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await expect(page.locator(".dial__station:visible")).toHaveCount(1);
   });
 });
 
-test.describe("shell", () => {
-  test("el toggle de idioma lleva a /en y cambia el contenido", async ({
-    page,
-  }) => {
+test.describe("proyectos", () => {
+  // La regla que sostiene el rendimiento de la pagina.
+  test("no hay ningun iframe hasta pulsar Usar aqui", async ({ page, isMobile }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Ver esta página en inglés" }).click();
-    await expect(page).toHaveURL(/\/en\/?$/);
-    await expect(page.getByText("I create clarity")).toBeVisible();
-  });
-
-  test("el toggle de idioma conserva el ancla", async ({ page }) => {
-    await page.goto("/#projects");
-    await page.getByRole("link", { name: "Ver esta página en inglés" }).click();
-    await expect(page).toHaveURL(/\/en\/#projects$/);
-  });
-
-  test("el enlace del CV apunta a un PDF que existe", async ({
-    page,
-    request,
-  }) => {
-    await page.goto("/");
-
-    // En movil la barra lateral se pliega dentro de la hoja "Mas".
-    const more = page.getByRole("button", { name: "Más", exact: true });
-    if (await more.isVisible()) await more.click();
-
-    const cv = page.locator('a[href$=".pdf"]').first();
-
-    if ((await cv.count()) === 0) {
-      // Todavia no hay PDF: la pagina no puede ofrecer un enlace roto,
-      // asi que muestra el hueco marcado en su lugar.
-      // La barra lateral de escritorio sigue en el DOM en movil, oculta por
-      // CSS, asi que hay que quedarse con el marcador que se ve de verdad.
-      await expect(
-        page.getByText("[por definir]").filter({ visible: true }).first(),
-      ).toBeVisible();
-      return;
-    }
-
-    const href = await cv.getAttribute("href");
-    const response = await request.get(href ?? "");
-    expect(response.status()).toBe(200);
-  });
-});
-
-test.describe("paneles", () => {
-  test("solo hay un panel visible a la vez", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("[data-panel]:visible")).toHaveCount(1);
-    await expect(page.locator("[data-panel]:visible")).toHaveAttribute(
-      "data-panel",
-      "overview",
-    );
-  });
-
-  test("un enlace directo abre su panel, sin pasar por overview", async ({
-    page,
-  }) => {
-    await page.goto("/#jano");
-    const visible = page.locator("[data-panel]:visible");
-    await expect(visible).toHaveCount(1);
-    await expect(visible).toHaveAttribute("data-panel", "jano");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Jano");
-  });
-
-  test("el enlace de la barra marca el panel activo", async ({ page }) => {
-    await page.goto("/#umbral");
-    await expect(page.locator('[data-nav="umbral"]').first()).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-  });
-
-  test("cambiar de idioma no te saca del panel", async ({ page }) => {
-    await page.goto("/#jano");
-    await page.getByRole("link", { name: "Ver esta página en inglés" }).click();
-    await expect(page).toHaveURL(/\/en\/#jano$/);
-    await expect(page.locator("[data-panel]:visible")).toHaveAttribute(
-      "data-panel",
-      "jano",
-    );
-  });
-
-  // La regla que sostiene los 97 de Lighthouse.
-  test("el iframe no existe hasta pulsar el boton", async ({
-    page,
-    isMobile,
-  }) => {
-    await page.goto("/#jano");
     await expect(page.locator("iframe")).toHaveCount(0);
+    const use = page.getByRole("button", { name: "Usar aquí", exact: true });
 
     if (isMobile) {
-      // En movil no hay iframe en ningun momento: la app se abre fuera.
-      await expect(
-        page.getByRole("link", { name: "Abrir a pantalla completa" }),
-      ).toBeVisible();
+      await expect(use).toBeHidden();
+      await expect(page.getByRole("link", { name: "Abrir en otra pestaña" })).toBeVisible();
       return;
     }
-
-    await page.getByRole("button", { name: "Cargar aplicación" }).click();
-    await expect(page.locator("iframe")).toHaveCount(1);
-    await expect(page.locator("iframe")).toHaveAttribute(
-      "src",
-      "https://samtho.github.io/jano-web/",
-    );
+    await use.click();
+    await expect(page.locator("iframe")).toHaveAttribute("src", "https://samtho.github.io/jano-web/");
+    await page.getByRole("button", { name: "Cerrar la app" }).click();
+    await expect(page.locator("iframe")).toHaveCount(0);
   });
 
-  test("Jano y Umbral se enlazan entre si", async ({ page }) => {
-    await page.goto("/#jano");
-    await page.getByRole("link", { name: "Umbral", exact: true }).first().click();
-    await expect(page.locator("[data-panel]:visible")).toHaveAttribute(
-      "data-panel",
-      "umbral",
+  test("Umbral solo se abre fuera", async ({ page }) => {
+    await page.goto("/#umbral");
+    const panel = page.getByRole("tabpanel");
+    await expect(panel).toHaveAttribute("id", "umbral");
+    await expect(panel.getByRole("button")).toHaveCount(0);
+  });
+
+  test("las flechas cambian de app", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Jano" }).focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("tab", { name: "Umbral" })).toBeFocused();
+    await expect(page.getByRole("tabpanel")).toHaveAttribute("id", "umbral");
+  });
+});
+
+test.describe("competencias", () => {
+  test("cambiar la palabra cambia la frase y las pruebas", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await page.getByRole("radio", { name: "datos" }).check();
+    await expect(page.getByRole("heading", { name: "Un Product Manager que sabe de datos" })).toBeVisible();
+    await page.locator(".proof").getByRole("link", { name: /Panoplia/ }).click();
+    await expect(page.getByRole("tabpanel")).toHaveAttribute("id", "panoplia");
+    await expect(page).toHaveURL(/#panoplia$/);
+  });
+});
+
+test.describe("la falla", () => {
+  test("se resuelve en la causa y al repetir cambia de sitio", async ({ page }) => {
+    await page.goto("/");
+    const map = page.locator(".fault");
+    await map.getByRole("button", { name: /^Antena/ }).click();
+    await expect(map).toContainText("Antena: funciona");
+    await map.getByRole("button", { name: /^Pantalla/ }).click();
+    await expect(map).toContainText("El problema viene de antes");
+    await map.getByRole("button", { name: /^Router/ }).click();
+    await expect(map).toContainText("Revisiones que necesitaste: 3");
+
+    await map.getByRole("button", { name: "Romper otra pieza" }).click();
+    await map.getByRole("button", { name: /^Router/ }).click();
+    await expect(map).toContainText("Router: no le llega la señal");
+  });
+});
+
+test.describe("skills", () => {
+  test("convierte la peticion y vuelve al original", async ({ page }) => {
+    await page.goto("/");
+    const result = page.getByText("Criterios de aceptación");
+    await expect(result).toBeHidden();
+    await page.getByRole("button", { name: "Pasar por la skill" }).click();
+    await expect(result).toBeVisible();
+    await page.getByRole("button", { name: "Volver al original" }).click();
+    await expect(result).toBeHidden();
+  });
+});
+
+test.describe("idioma", () => {
+  test("cambia a ingles y conserva la seccion", async ({ page }) => {
+    await page.goto("/#method");
+    await page.getByRole("link", { name: "Ver esta página en inglés" }).click();
+    await expect(page).toHaveURL(/\/en\/#method$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("builds apps with AI");
+  });
+});
+
+test.describe("reglas de diseno", () => {
+  for (const path of ["/", "/en/"]) {
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      test(`${path} a ${width}: nada se sale y ningun boton se parte`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        const report = await page.evaluate(() => {
+          const wide = document.documentElement.clientWidth;
+          const inside = [...document.querySelectorAll("main *, header *")].filter((node) => {
+            const box = node.getBoundingClientRect();
+            return box.width > 0 && !node.closest("svg") && (box.right > wide + 1 || box.left < -1);
+          });
+          const broken = [
+            ...document.querySelectorAll(".btn, .chip, .words span, .apps__tabs button, .nav a"),
+          ].filter((node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            // Una etiqueta anidada mueve la caja un pixel; un salto de linea, media letra o mas.
+            const tops = [...range.getClientRects()].map((box) => box.top);
+            return Math.max(...tops) - Math.min(...tops) > 8;
+          });
+          return {
+            scroll: document.documentElement.scrollWidth - wide,
+            outside: inside.map((node) => node.className || node.tagName),
+            broken: broken.map((node) => node.textContent),
+          };
+        });
+        expect(report).toEqual({ scroll: 0, outside: [], broken: [] });
+      });
+    }
+  }
+
+  test("todo lo que se enfoca ensenia su anillo", async ({ page, isMobile }) => {
+    test.skip(isMobile, "sin teclado en movil");
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const missing: string[] = [];
+    for (let step = 0; step < 60; step += 1) {
+      await page.keyboard.press("Tab");
+      const bare = await page.evaluate(() => {
+        const node = document.activeElement;
+        if (!node || node === document.body) return null;
+        // El radio es transparente: su anillo lo pinta la etiqueta de al lado.
+        const shown = node.matches(".words input") ? node.nextElementSibling : node;
+        const style = getComputedStyle(shown ?? node);
+        return style.outlineStyle === "solid" && parseFloat(style.outlineWidth) >= 3
+          ? null
+          : node.outerHTML.slice(0, 90);
+      });
+      if (bare) missing.push(bare);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  test("la vista previa apunta al sitio publicado", async ({ page, request }) => {
+    await page.goto("/");
+    const image = page.locator('meta[property="og:image"]').first();
+    await expect(image).toHaveAttribute("content", "https://samtho.github.io/og.png");
+    const response = await request.get("/og.png");
+    expect(response.headers()["content-type"]).toBe("image/png");
+  });
+
+  test("no queda ningun enlace interno roto", async ({ page }) => {
+    await page.goto("/");
+    const lost = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href^="#"]')]
+        .map((link) => link.getAttribute("href") ?? "")
+        .filter((href) => !document.getElementById(href.slice(1))),
     );
+    expect(lost).toEqual([]);
   });
 });

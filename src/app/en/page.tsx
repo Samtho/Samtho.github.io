@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AppShell } from "@/components/AppShell";
+import { Portfolio } from "@/components/Portfolio";
 import { buildMetadata } from "@/lib/metadata";
 
 export function generateMetadata(): Metadata {
@@ -7,5 +7,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function EnglishHome() {
-  return <AppShell locale="en" />;
+  return <Portfolio locale="en" />;
 }
