@@ -160,7 +160,7 @@ más reciente primero. La ficha JSON-LD (`metadata.ts`) sale de los datos. Un te
 ### El carnet (`src/components/Badge.tsx`)
 
 Cuelga de una cinta en V, como la de un cuello, con el nombre: el texto baja por un lado y sube por el otro. Corre sin parar salvo con el puntero encima o con
-movimiento reducido. Sam lo pidió, igual que la cinta casi negra con el cargo en rojo y la franja azul muy oscura. Las mayúsculas y las cifras del carnet imitan
+movimiento reducido. Sam lo pidió, igual que la cinta casi negra con el cargo en rojo y la franja del carnet en ese mismo tono. Las mayúsculas y las cifras del carnet imitan
 el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
 que no se ve queda `inert`. Se inclina hacia el puntero y el brillo y el sello lo siguen. La experiencia y el número salen del primer trabajo de
 `timeline.ts`. El código de barras es Code 39 de verdad (`lib/barcode.ts`). Nunca lleva

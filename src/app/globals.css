@@ -475,8 +475,8 @@ p { text-wrap: pretty; }
  * con el puntero encima y con movimiento reducido.
  */
 /* El recorte de arriba no gira con el balanceo: la cinta siempre sale de la raya. */
-/* La cinta es casi negra, con el cargo en rojo, y la franja del carnet un azul muy oscuro (--night). Lo pidio Sam. */
-.badge { --night: oklch(0.245 0.088 262); --strap-ink: oklch(0.19 0.045 262); --strap-back: oklch(0.145 0.035 262); --strap-red: oklch(0.68 0.21 25); --strap: 26px; --drop: clamp(120px, 13vw, 176px); display: grid; justify-items: center; margin-top: -44px; clip-path: inset(0 -120px -120px); }
+/* La cinta es casi negra, con el cargo en rojo, y la franja del carnet lleva ese mismo tono (--strap-ink). Lo pidio Sam. */
+.badge { --strap-ink: oklch(0.19 0.045 262); --strap-back: oklch(0.145 0.035 262); --strap-red: oklch(0.68 0.21 25); --strap: 26px; --drop: clamp(120px, 13vw, 176px); display: grid; justify-items: center; margin-top: -44px; clip-path: inset(0 -120px -120px); }
 .badge__hang { display: grid; justify-items: center; width: 100%; max-width: 320px; transform-origin: 50% 0; }
 .badge__strap { position: relative; width: 100%; height: var(--drop); }
 /* Dos tramos que salen del enganche y se abren hacia el cuello. */
@@ -551,7 +551,7 @@ p { text-wrap: pretty; }
   justify-content: space-between;
   gap: 12px;
   padding: 44px 22px 13px;
-  background: var(--night);
+  background: var(--strap-ink);
   color: #fff;
   font: 500 max(0.8125rem, 12px)/1.3 var(--font-jetbrains), ui-monospace, monospace;
   letter-spacing: 0.08em;
