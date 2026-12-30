@@ -67,11 +67,39 @@ test.describe("proyectos", () => {
   });
 });
 
+test.describe("tareas automatizadas", () => {
+  test("se cambia de tarea y el dibujo se puede parar", async ({ page }) => {
+    await page.goto("/");
+    const block = page.locator("#automations");
+    await block.getByRole("button", { name: "Los reportes" }).click();
+    await expect(block.getByRole("heading", { name: /que pido por chat/ })).toBeVisible();
+    await expect(block.getByRole("heading", { name: /De hojas sueltas/ })).toBeHidden();
+
+    const wire = block.locator(".scene__wire:visible").first();
+    const state = () => wire.evaluate((node) => getComputedStyle(node).animationPlayState);
+    expect(await state()).toBe("running");
+    await block.getByRole("button", { name: "Pausar" }).click();
+    expect(await state()).toBe("paused");
+    await expect(block.getByRole("button", { name: "Reanudar" })).toBeVisible();
+  });
+
+  test("sin movimiento se ve el final, con todo en su sitio", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const block = page.locator("#automations");
+    await block.getByRole("button", { name: "Los reportes" }).click();
+    const opacity = (name: string) => block.locator(name).evaluate((node) => getComputedStyle(node).opacity);
+    expect(await opacity(".scene__status--done")).toBe("1");
+    expect(await opacity(".scene__status--missing")).toBe("0");
+    await expect(block.getByRole("button", { name: "Pausar" })).toHaveCount(0);
+  });
+});
+
 test.describe("lo que lee una IA", () => {
   // El HTML tal cual, sin ejecutar nada: es lo que recibe un filtro o un asistente.
   test("el HTML trae todas las habilidades, los usos y lo mas reciente primero", async ({ request }) => {
     const html = (await (await request.get("/")).text()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
-    for (const text of ["Entender el problema antes de construir", "Convertir datos en decisiones", "Usar IA dentro del sistema", "Llevar producto a producción", "Un caso: la nueva tienda", "Lo uso a diario"]) {
+    for (const text of ["Entender el problema antes de construir", "Convertir datos en decisiones", "Decidir qué hace la IA", "De hojas sueltas", "De archivos dispersos", "Llevar producto a producción", "Un caso: la nueva tienda", "Lo uso a diario"]) {
       expect(html).toContain(text);
     }
     expect(html.indexOf("feb 2026 a hoy")).toBeLessThan(html.indexOf("jul 2013 a sept 2013"));

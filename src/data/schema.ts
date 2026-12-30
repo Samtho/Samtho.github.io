@@ -430,6 +430,16 @@ export const caseSchema = z.object({
 });
 export type Case = z.infer<typeof caseSchema>;
 
+/** Una tarea automatizada con IA en el trabajo. `tools` son ids de tools.ts. */
+export const automationSchema = z.object({
+  id: z.enum(["catalogue", "report"]),
+  tab: bilingualSchema,
+  title: bilingualSchema,
+  steps: z.array(methodStepSchema).length(4),
+  tools: z.array(z.string().min(1)).min(1),
+});
+export type Automation = z.infer<typeof automationSchema>;
+
 /** Una parte del mapa de un Product Manager. */
 export const mapNodeSchema = z.object({
   id: z.string().min(1),

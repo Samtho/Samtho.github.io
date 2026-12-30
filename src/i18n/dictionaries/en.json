@@ -122,6 +122,37 @@
     "ai": "With AI",
     "next": "Next part"
   },
+  "automation": {
+    "title": "Two tasks I automated with AI",
+    "lead": "AI does the repetitive part. The rules and the final check are mine.",
+    "pick": "Choose a task",
+    "tools": "Built with",
+    "pause": "Pause",
+    "play": "Resume",
+    "note": "Illustration. It contains no real data.",
+    "scene": {
+      "ai": "AI",
+      "reads": "recognises",
+      "sorts": "sorts",
+      "sheets": "Loose sheets",
+      "tables": [
+        "Tests",
+        "Manuals",
+        "Courses"
+      ],
+      "files": "Files",
+      "sources": [
+        "Team A",
+        "Team B",
+        "Team C"
+      ],
+      "rules": "Rules",
+      "counts": "calculate",
+      "report": "The report",
+      "missing": "A file is missing",
+      "done": "It all adds up"
+    }
+  },
   "system": {
     "title": "My work, turned into a system",
     "lead": "I have a dozen skills of my own: instructions that teach AI to do the tasks I repeat most, with my judgement built in. Try four of them, with your own material too.",

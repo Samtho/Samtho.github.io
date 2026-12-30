@@ -144,6 +144,13 @@ la actual sale de un original de 200 px.
 Un caso de producto en Giunti, dentro de "Cómo trabajo". Cuenta el problema, la decisión, la prueba y el resultado solo con
 lo que se ve en internet: ni cifras, ni nombres, ni sistemas internos (hay test). Sam aprueba el texto antes de publicarlo.
 
+### Las tareas automatizadas (`src/data/automations.ts`)
+
+Dos, debajo del caso y con la misma regla: ni cifras, ni nombres, ni sistemas internos. Cada una dice qué hace la IA, qué hacen
+las reglas y qué revisa una persona. Del catálogo no se dice que la herramienta se usara para la carga final: esa carga se
+preparó directamente con IA. Los dibujos (`AutomationScene.tsx`) son SVG con CSS, parten del final para que se entiendan sin
+movimiento, se pueden parar y llevan la nota de que no contienen datos reales.
+
 ### Lo que lee una IA
 
 Lo que se descubre al tocar va también en el HTML: las siete habilidades, el uso de cada herramienta y la trayectoria con lo
@@ -152,7 +159,7 @@ más reciente primero. La ficha JSON-LD (`metadata.ts`) sale de los datos. Un te
 ### El carnet (`src/components/Badge.tsx`)
 
 Cuelga de una cinta en V, como la de un cuello, con el nombre: el texto baja por un lado y sube por el otro. Corre sin parar salvo con el puntero encima o con
-movimiento reducido. Sam lo pidió. Las mayúsculas y las cifras del carnet imitan
+movimiento reducido. Sam lo pidió, igual que la cinta casi negra con el cargo en rojo y la franja azul muy oscura. Las mayúsculas y las cifras del carnet imitan
 el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
 que no se ve queda `inert`. Se inclina hacia el puntero y el brillo y el sello lo siguen. La experiencia y el número salen del primer trabajo de
 `timeline.ts`. El código de barras es Code 39 de verdad (`lib/barcode.ts`). Nunca lleva

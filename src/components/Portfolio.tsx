@@ -17,9 +17,10 @@ import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
-import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, toolboxView, worldView } from "@/lib/view";
+import { achievementViews, appViews, automationViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, toolboxView, worldView } from "@/lib/view";
 import { Achievements } from "./Achievements";
 import { JumpArrow, LinkedInIcon, OutArrow } from "./Arrow";
+import { Automations } from "./Automations";
 import { Badge } from "./Badge";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
@@ -147,6 +148,7 @@ export function Portfolio({ locale }: Props) {
               <OutArrow />
             </a>
           </div>
+          <Automations items={automationViews(locale)} dictionary={t.automation} />
           <ProductMap nodes={mapViews(locale)} dictionary={t.method} />
           <ol className="steps">
             {method.map((step) => (

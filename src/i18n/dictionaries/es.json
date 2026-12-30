@@ -122,6 +122,37 @@
     "ai": "Con IA",
     "next": "Siguiente parte"
   },
+  "automation": {
+    "title": "Dos tareas que automaticé con IA",
+    "lead": "La IA hace lo repetitivo. Las reglas y la revisión final son mías.",
+    "pick": "Elige una tarea",
+    "tools": "Hecho con",
+    "pause": "Pausar",
+    "play": "Reanudar",
+    "note": "Ilustración. No contiene datos reales.",
+    "scene": {
+      "ai": "La IA",
+      "reads": "reconoce",
+      "sorts": "ordena",
+      "sheets": "Hojas sueltas",
+      "tables": [
+        "Tests",
+        "Manuales",
+        "Cursos"
+      ],
+      "files": "Archivos",
+      "sources": [
+        "Equipo A",
+        "Equipo B",
+        "Equipo C"
+      ],
+      "rules": "Las reglas",
+      "counts": "calculan",
+      "report": "El reporte",
+      "missing": "Falta un archivo",
+      "done": "Todo cuadra"
+    }
+  },
   "system": {
     "title": "Mi trabajo, convertido en sistema",
     "lead": "Tengo una docena de skills propias: instrucciones que le enseñan a la IA a hacer las tareas que más repito, con mi criterio dentro. Prueba cuatro, también con tu propio material.",

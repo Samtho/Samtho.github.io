@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { achievements } from "@/data/achievements";
+import { automations } from "@/data/automations";
+import { toolGroups } from "@/data/tools";
 import { productCase } from "@/data/case";
 import { capabilities } from "@/data/capabilities";
 import { faq } from "@/data/faq";
@@ -119,15 +121,23 @@ describe("logros", () => {
   });
 });
 
-describe("caso de producto", () => {
+describe("lo que se cuenta del trabajo actual", () => {
   // Es trabajo de un empleador: solo lo que se ve en internet y como se decidio.
   it("no lleva cifras internas ni nombra sistemas", () => {
-    const { title, steps } = productCase;
-    for (const text of [title, ...steps.flatMap((step) => [step.title, step.description])]) {
+    const texts = [productCase, ...automations].flatMap(({ title, steps }) => [
+      title,
+      ...steps.flatMap((step) => [step.title, step.description]),
+    ]);
+    for (const text of texts) {
       const both = `${text.es} ${text.en}`;
       expect(both).not.toMatch(/galileo|magento/i);
       expect(both.replaceAll("2026", "")).not.toMatch(/\d|%/);
     }
+  });
+
+  it("cada automatizacion usa herramientas que estan en la caja", () => {
+    const known = toolGroups.flatMap((group) => group.tools.map((tool) => tool.id));
+    for (const item of automations) expect(known, item.id).toEqual(expect.arrayContaining(item.tools));
   });
 });
 

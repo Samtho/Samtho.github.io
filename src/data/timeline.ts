@@ -35,8 +35,12 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
         es: "Coordino las validaciones y los despliegues entre negocio y desarrollo, en tres países.",
         en: "I coordinate validation and deployments between business and engineering, across three countries.",
       },
+      {
+        es: "Automaticé con IA la preparación del catálogo y un reporte mensual.",
+        en: "Automated the catalogue preparation and a monthly report with AI.",
+      },
     ],
-    tags: ["strategy", "stakeholders", "delivery"],
+    tags: ["strategy", "stakeholders", "delivery", "ai"],
   },
   {
     id: "ntt-data-agile-lead",

@@ -51,8 +51,8 @@ export const capabilities: Capability[] = z.array(capabilitySchema).parse([
     tag: "ai",
     title: { es: "IA aplicada", en: "Applied AI" },
     description: {
-      es: "Usar IA dentro del sistema de trabajo diario, en flujos que cierran el hueco entre una reunión y una acción, con integraciones MCP en Power BI y Miro.",
-      en: "Use AI inside the daily working system, in flows that close the gap between a meeting and an action, with MCP integrations in Power BI and Miro.",
+      es: "Decidir qué hace la IA, qué hacen las reglas y qué revisa una persona. La uso en mi trabajo diario y mido lo que acierta antes de confiar en ella.",
+      en: "Decide what AI does, what rules do and what a person checks. I use it in my daily work and measure how often it is right before trusting it.",
     },
   },
   {

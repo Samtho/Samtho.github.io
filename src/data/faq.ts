@@ -21,6 +21,17 @@ export const faq: FaqItem[] = z.array(faqItemSchema).parse([
     },
   },
   {
+    id: "ai-products",
+    question: {
+      es: "¿Qué experiencia tienes con productos de IA?",
+      en: "What is your experience with AI products?",
+    },
+    answer: {
+      es: "Diseño y publico mis propias apps con IA, automaticé tareas en mi trabajo y medí cuánto acierta un modelo antes de usarlo. Debajo hay más de diez años entre producto y agilidad: entender el problema, decidir qué entra y llevarlo a producción con un equipo.",
+      en: "I design and publish my own AI apps, I automated tasks at work and I measured how often a model is right before using it. Underneath there are more than ten years between product and agile: understanding the problem, deciding what goes in and shipping it with a team.",
+    },
+  },
+  {
     id: "work-mode",
     question: {
       es: "¿En qué modalidad trabajas?",
