@@ -122,14 +122,12 @@
     "ai": "With AI",
     "next": "Next part"
   },
-  "automation": {
-    "title": "Two tasks I automated with AI",
-    "lead": "AI does the repetitive part. The rules and the final check are mine.",
-    "pick": "Choose a task",
+  "cases": {
+    "title": "Cases from my work at Giunti Psychometrics",
     "tools": "Built with",
-    "pause": "Pause",
-    "play": "Resume",
-    "note": "Illustration. It contains no real data.",
+    "pause": "Pause the motion",
+    "play": "Resume the motion",
+    "note": "The drawings are an illustration, with no real data.",
     "scene": {
       "ai": "AI",
       "reads": "recognises",
@@ -150,7 +148,14 @@
       "counts": "calculate",
       "report": "The report",
       "missing": "A file is missing",
-      "done": "It all adds up"
+      "done": "It all adds up",
+      "findings": "Findings",
+      "ask": [
+        "Does it affect",
+        "the launch?"
+      ],
+      "now": "Fix it now",
+      "later": "For later"
     }
   },
   "system": {

@@ -139,17 +139,18 @@ El anillo es la misma señal del dial. Sin movimiento deja de pintar. Usa
 `profile.photo`, que debe ser un retrato recortado con fondo transparente;
 la actual sale de un original de 200 px.
 
-### El caso (`src/data/case.ts`)
+### Los casos (`src/data/cases.ts`)
 
-Un caso de producto en Giunti, dentro de "Cómo trabajo". Cuenta el problema, la decisión, la prueba y el resultado solo con
-lo que se ve en internet: ni cifras, ni nombres, ni sistemas internos (hay test). Sam aprueba el texto antes de publicarlo.
+Trabajos de Sam en Giunti, dentro de "Cómo trabajo": un panel abierto y los demás plegados al lado (`Cases.tsx`). Es a propósito
+distinto de las pestañas de las apps. Sam lo quiere compacto y con poco texto: dos frases, un resultado y un dibujo. Irá sumando
+casos; con cinco o más hay que estrechar los plegados.
 
-### Las tareas automatizadas (`src/data/automations.ts`)
+Ni nombres, ni sistemas internos, ni cifras de negocio. Un test solo deja pasar las cifras que Sam aprobó: más de 200 carpetas
+(son productos públicos) y menos de una hora frente a cerca de un día (lo cuenta él, sin medición). Del catálogo no se dice que
+la herramienta se usara para la carga final: esa carga se preparó directamente con IA.
 
-Dos, debajo del caso y con la misma regla: ni cifras, ni nombres, ni sistemas internos. Cada una dice qué hace la IA, qué hacen
-las reglas y qué revisa una persona. Del catálogo no se dice que la herramienta se usara para la carga final: esa carga se
-preparó directamente con IA. Los dibujos (`AutomationScene.tsx`) son SVG con CSS, parten del final para que se entiendan sin
-movimiento, se pueden parar y llevan la nota de que no contienen datos reales.
+Los dibujos (`CaseScene.tsx`) son SVG con CSS, parten del final para que se entiendan sin movimiento, se pueden parar y llevan la
+nota de que no contienen datos reales.
 
 ### Lo que lee una IA
 

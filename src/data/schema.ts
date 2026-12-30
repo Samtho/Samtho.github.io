@@ -424,21 +424,16 @@ export type MethodStep = z.infer<typeof methodStepSchema>;
 
 /** Un caso contado en pasos, con un enlace a lo que se puede ver. */
 export const caseSchema = z.object({
-  title: bilingualSchema,
-  steps: z.array(methodStepSchema).length(4),
-  link: z.object({ label: bilingualSchema, url: z.url() }),
+  id: z.enum(["store", "catalogue", "report"]),
+  name: bilingualSchema,
+  problem: bilingualSchema,
+  work: bilingualSchema,
+  result: z.object({ value: bilingualSchema, label: bilingualSchema }),
+  /** Ids de tools.ts. */
+  tools: z.array(z.string().min(1)),
+  link: z.object({ label: bilingualSchema, url: z.url() }).optional(),
 });
 export type Case = z.infer<typeof caseSchema>;
-
-/** Una tarea automatizada con IA en el trabajo. `tools` son ids de tools.ts. */
-export const automationSchema = z.object({
-  id: z.enum(["catalogue", "report"]),
-  tab: bilingualSchema,
-  title: bilingualSchema,
-  steps: z.array(methodStepSchema).length(4),
-  tools: z.array(z.string().min(1)).min(1),
-});
-export type Automation = z.infer<typeof automationSchema>;
 
 /** Una parte del mapa de un Product Manager. */
 export const mapNodeSchema = z.object({

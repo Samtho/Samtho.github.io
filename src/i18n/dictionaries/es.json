@@ -122,14 +122,12 @@
     "ai": "Con IA",
     "next": "Siguiente parte"
   },
-  "automation": {
-    "title": "Dos tareas que automaticé con IA",
-    "lead": "La IA hace lo repetitivo. Las reglas y la revisión final son mías.",
-    "pick": "Elige una tarea",
+  "cases": {
+    "title": "Casos de mi trabajo en Giunti Psychometrics",
     "tools": "Hecho con",
-    "pause": "Pausar",
-    "play": "Reanudar",
-    "note": "Ilustración. No contiene datos reales.",
+    "pause": "Pausar el movimiento",
+    "play": "Reanudar el movimiento",
+    "note": "Los dibujos son una ilustración, sin datos reales.",
     "scene": {
       "ai": "La IA",
       "reads": "reconoce",
@@ -150,7 +148,14 @@
       "counts": "calculan",
       "report": "El reporte",
       "missing": "Falta un archivo",
-      "done": "Todo cuadra"
+      "done": "Todo cuadra",
+      "findings": "Hallazgos",
+      "ask": [
+        "¿Afecta a",
+        "la salida?"
+      ],
+      "now": "Se resuelve",
+      "later": "Para después"
     }
   },
   "system": {

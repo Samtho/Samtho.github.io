@@ -1,14 +1,14 @@
 import { achievements } from "@/data/achievements";
 import { badge } from "@/data/badge";
-import { automations } from "@/data/automations";
 import { capabilities } from "@/data/capabilities";
+import { cases } from "@/data/cases";
 import { countries } from "@/data/countries";
 import world from "@/data/countryShapes.json";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
 import { profile } from "@/data/profile";
 import { projectsByGroup, publicProjects } from "@/data/projects";
-import { COMPETENCY_TAGS, type Achievement, type Automation, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
+import { COMPETENCY_TAGS, type Achievement, type Case, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { requests } from "@/data/sprint";
 import { tics, ticSample } from "@/data/tics";
@@ -349,29 +349,29 @@ export function badgeView(locale: Locale, labels: Dictionary["badge"], now: numb
   };
 }
 
-export type AutomationView = {
-  id: Automation["id"];
-  tab: string;
-  title: string;
-  steps: Array<{ id: string; title: string; description: string }>;
+export type CaseView = {
+  id: Case["id"];
+  name: string;
+  problem: string;
+  work: string;
+  result: { value: string; label: string };
   tools: Array<{ id: string; name: string }>;
+  link?: { label: string; url: string };
 };
 
-export function automationViews(locale: Locale): AutomationView[] {
+export function caseViews(locale: Locale): CaseView[] {
   const known = toolGroups.flatMap((group) => group.tools);
-  return automations.map((item) => ({
+  return cases.map((item) => ({
     id: item.id,
-    tab: item.tab[locale],
-    title: item.title[locale],
-    steps: item.steps.map((step) => ({
-      id: step.id,
-      title: step.title[locale],
-      description: step.description[locale],
-    })),
+    name: item.name[locale],
+    problem: item.problem[locale],
+    work: item.work[locale],
+    result: { value: item.result.value[locale], label: item.result.label[locale] },
     tools: item.tools.map((id) => {
       const tool = known.find((candidate) => candidate.id === id);
       if (!tool) throw new Error(`Herramienta sin definir en tools.ts: ${id}`);
       return { id, name: tool.name };
     }),
+    link: item.link ? { label: item.link.label[locale], url: item.link.url } : undefined,
   }));
 }

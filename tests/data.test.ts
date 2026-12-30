@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { achievements } from "@/data/achievements";
-import { automations } from "@/data/automations";
 import { toolGroups } from "@/data/tools";
-import { productCase } from "@/data/case";
+import { cases } from "@/data/cases";
 import { capabilities } from "@/data/capabilities";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
@@ -123,21 +122,20 @@ describe("logros", () => {
 
 describe("lo que se cuenta del trabajo actual", () => {
   // Es trabajo de un empleador: solo lo que se ve en internet y como se decidio.
-  it("no lleva cifras internas ni nombra sistemas", () => {
-    const texts = [productCase, ...automations].flatMap(({ title, steps }) => [
-      title,
-      ...steps.flatMap((step) => [step.title, step.description]),
-    ]);
-    for (const text of texts) {
-      const both = `${text.es} ${text.en}`;
-      expect(both).not.toMatch(/galileo|magento/i);
-      expect(both.replaceAll("2026", "")).not.toMatch(/\d|%/);
+  it("solo lleva las cifras que Sam aprobo y no nombra sistemas", () => {
+    // Las que Sam reviso una a una. Cualquier otra tiene que pasar por el.
+    const approved = [/\b2026\b/g, /\b200 (carpetas|folders)/g, /\b1 (hora|hour)\b/g];
+    for (const item of cases) {
+      const texts = [item.name, item.problem, item.work, item.result.value, item.result.label];
+      const all = texts.flatMap((text) => [text.es, text.en]).join(" ");
+      expect(all).not.toMatch(/galileo|magento/i);
+      expect(approved.reduce((text, figure) => text.replace(figure, ""), all), item.id).not.toMatch(/\d|%/);
     }
   });
 
-  it("cada automatizacion usa herramientas que estan en la caja", () => {
+  it("cada caso usa herramientas que estan en la caja", () => {
     const known = toolGroups.flatMap((group) => group.tools.map((tool) => tool.id));
-    for (const item of automations) expect(known, item.id).toEqual(expect.arrayContaining(item.tools));
+    for (const item of cases) expect(known, item.id).toEqual(expect.arrayContaining(item.tools));
   });
 });
 

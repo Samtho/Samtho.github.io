@@ -67,31 +67,53 @@ test.describe("proyectos", () => {
   });
 });
 
-test.describe("tareas automatizadas", () => {
-  test("se cambia de tarea y el dibujo se puede parar", async ({ page }) => {
+test.describe("casos", () => {
+  test("se abre uno y los demas quedan plegados", async ({ page }) => {
     await page.goto("/");
-    const block = page.locator("#automations");
-    await block.getByRole("button", { name: "Los reportes" }).click();
-    await expect(block.getByRole("heading", { name: /que pido por chat/ })).toBeVisible();
-    await expect(block.getByRole("heading", { name: /De hojas sueltas/ })).toBeHidden();
+    const block = page.locator("#cases");
+    const store = block.getByRole("button", { name: "La tienda de Italia" });
+    const report = block.getByRole("button", { name: "El reporte mensual" });
+    await expect(store).toHaveAttribute("aria-expanded", "true");
+    await report.click();
+    await expect(report).toHaveAttribute("aria-expanded", "true");
+    await expect(store).toHaveAttribute("aria-expanded", "false");
+    await expect(block.getByText("Menos de 1 hora")).toBeVisible();
+    await expect(block.getByText("Octubre de 2026")).toBeHidden();
+    await expect(block.locator(".case__body:visible")).toHaveCount(1);
+  });
 
+  test("apilados, el caso que se toca no se mueve de su sitio", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const report = page.locator("#cases").getByRole("button", { name: "El reporte mensual" });
+    await report.scrollIntoViewIfNeeded();
+    const top = () => report.evaluate((node) => node.getBoundingClientRect().top);
+    const before = await top();
+    await report.click();
+    await page.waitForTimeout(400);
+    expect(Math.abs((await top()) - before)).toBeLessThan(3);
+  });
+
+  test("el movimiento se puede parar", async ({ page }) => {
+    await page.goto("/");
+    const block = page.locator("#cases");
     const wire = block.locator(".scene__wire:visible").first();
     const state = () => wire.evaluate((node) => getComputedStyle(node).animationPlayState);
     expect(await state()).toBe("running");
-    await block.getByRole("button", { name: "Pausar" }).click();
+    await block.getByRole("button", { name: "Pausar el movimiento" }).click();
     expect(await state()).toBe("paused");
-    await expect(block.getByRole("button", { name: "Reanudar" })).toBeVisible();
+    await expect(block.getByRole("button", { name: "Reanudar el movimiento" })).toBeVisible();
   });
 
   test("sin movimiento se ve el final, con todo en su sitio", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const block = page.locator("#automations");
-    await block.getByRole("button", { name: "Los reportes" }).click();
+    const block = page.locator("#cases");
+    await block.getByRole("button", { name: "El reporte mensual" }).click();
     const opacity = (name: string) => block.locator(name).evaluate((node) => getComputedStyle(node).opacity);
     expect(await opacity(".scene__status--done")).toBe("1");
     expect(await opacity(".scene__status--missing")).toBe("0");
-    await expect(block.getByRole("button", { name: "Pausar" })).toHaveCount(0);
+    await expect(block.getByRole("button", { name: /Pausar/ })).toHaveCount(0);
   });
 });
 
@@ -99,7 +121,7 @@ test.describe("lo que lee una IA", () => {
   // El HTML tal cual, sin ejecutar nada: es lo que recibe un filtro o un asistente.
   test("el HTML trae todas las habilidades, los usos y lo mas reciente primero", async ({ request }) => {
     const html = (await (await request.get("/")).text()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
-    for (const text of ["Entender el problema antes de construir", "Convertir datos en decisiones", "Decidir qué hace la IA", "De hojas sueltas", "De archivos dispersos", "Llevar producto a producción", "Un caso: la nueva tienda", "Lo uso a diario"]) {
+    for (const text of ["Entender el problema antes de construir", "Convertir datos en decisiones", "Decidir qué hace la IA", "Más de 200 carpetas", "Menos de 1 hora", "Llevar producto a producción", "La tienda de Italia", "Lo uso a diario"]) {
       expect(html).toContain(text);
     }
     expect(html.indexOf("feb 2026 a hoy")).toBeLessThan(html.indexOf("jul 2013 a sept 2013"));

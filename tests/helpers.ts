@@ -1,7 +1,6 @@
 import { achievements } from "@/data/achievements";
-import { automations } from "@/data/automations";
 import { badge } from "@/data/badge";
-import { productCase } from "@/data/case";
+import { cases } from "@/data/cases";
 import { capabilities } from "@/data/capabilities";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { countries } from "@/data/countries";
@@ -28,8 +27,7 @@ export const dataModules = [
   { file: "src/data/metrics.ts", value: metrics as unknown },
   { file: "src/data/countries.ts", value: countries as unknown },
   { file: "src/data/tools.ts", value: { toolGroups, toolWorks } as unknown },
-  { file: "src/data/case.ts", value: productCase as unknown },
-  { file: "src/data/automations.ts", value: automations as unknown },
+  { file: "src/data/cases.ts", value: cases as unknown },
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },
   { file: "src/data/demos.ts", value: demos as unknown },
