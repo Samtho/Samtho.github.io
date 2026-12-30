@@ -356,6 +356,14 @@ export const metricSchema = z.object({
 });
 export type Metric = z.infer<typeof metricSchema>;
 
+/** `orgs` usa los mismos nombres que timeline.ts: hay test. */
+export const countrySchema = z.object({
+  id: z.enum(["ve", "cl", "in", "pe", "mx", "ar", "br", "co", "es", "it"]),
+  name: bilingualSchema,
+  orgs: z.array(z.string().min(1)).min(1),
+});
+export type Country = z.infer<typeof countrySchema>;
+
 /** Un logro: `title` dice que consiguio, `figure` lo mide y `how` cuenta que hizo. */
 export const achievementSchema = z.object({
   id: z.string().min(1),

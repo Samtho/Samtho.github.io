@@ -9,13 +9,14 @@ import { useSection } from "./useSection";
 type Props = {
   locale: Locale;
   name: string;
+  role: string;
   photo: string;
   dictionary: Dictionary;
 };
 
 const LINKS = ["about", "achievements", "apps", "method", "timeline"] as const;
 
-export function Nav({ locale, name, photo, dictionary }: Props) {
+export function Nav({ locale, name, role, photo, dictionary }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLElement>(null);
   const section = useSection();
@@ -50,7 +51,8 @@ export function Nav({ locale, name, photo, dictionary }: Props) {
       <Companion photo={photo} dictionary={dictionary.companion} />
       <div className="wrap nav__bar">
         <a className="nav__name" href="#overview">
-          {name}
+          <strong>{name}</strong>{" "}
+          <span>{role}</span>
         </a>
         <nav className="nav__links" ref={linksRef} aria-label={nav.label}>
           {links}

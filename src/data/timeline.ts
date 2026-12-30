@@ -324,6 +324,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "kaplan-english",
     kind: "education",
     org: "Kaplan International College London",
+    orgLogo: { src: "/logos/kaplan.webp", width: 224, height: 41 },
     start: "2024-04",
     end: "2024-07",
     role: { es: "Programa de inglés, nivel C1", en: "English programme, C1 level" },
@@ -338,6 +339,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "iebs-mba-transformacion-digital",
     kind: "education",
     org: "IEBS Business School",
+    orgLogo: { src: "/logos/iebs.webp", width: 224, height: 33 },
     start: "2021-10",
     end: "2023-02",
     role: {
@@ -356,6 +358,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "ucab-ingenieria-telecomunicaciones",
     kind: "education",
     org: "Universidad Católica Andrés Bello",
+    orgLogo: { src: "/logos/ucab.webp", width: 224, height: 37 },
     // Solo consta el anio, no el mes.
     start: "2007",
     end: "2013",
@@ -374,6 +377,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "ai-product-management",
     kind: "certification",
     org: "Pendo",
+    orgLogo: { src: "/logos/pendo.webp", width: 224, height: 52 },
     start: "2025",
     end: null,
     role: {
@@ -390,6 +394,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "safe-release-train-engineer",
     kind: "certification",
     org: "Scaled Agile, Inc.",
+    orgLogo: { src: "/logos/scaled.webp", width: 211, height: 60 },
     start: "2025",
     end: "2026",
     role: {
@@ -404,6 +409,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "speakercoach-executive",
     kind: "certification",
     org: "SpeakerCoach",
+    orgLogo: { src: "/logos/speakercoach.webp", width: 68, height: 68 },
     start: "2025",
     end: null,
     role: {
@@ -418,6 +424,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "safe-lean-portfolio-manager",
     kind: "certification",
     org: "Scaled Agile, Inc.",
+    orgLogo: { src: "/logos/scaled.webp", width: 211, height: 60 },
     start: "2023",
     end: "2025",
     role: {
@@ -433,6 +440,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "unfix-foundation",
     kind: "certification",
     org: "unFIX",
+    orgLogo: { src: "/logos/unfix.webp", width: 198, height: 60 },
     start: "2023",
     end: null,
     // El documento acredita asistencia, por eso se presenta como taller.
@@ -448,6 +456,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "kanban-system-design",
     kind: "certification",
     org: "Kanban University",
+    orgLogo: { src: "/logos/kanban-university.webp", width: 199, height: 60 },
     start: "2023",
     end: null,
     role: {
@@ -462,6 +471,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "okr-foundation",
     kind: "certification",
     org: "OKR Institute",
+    orgLogo: { src: "/logos/okr-institute.webp", width: 161, height: 20 },
     start: "2022",
     end: null,
     role: {
@@ -476,6 +486,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "professional-scrum-master",
     kind: "certification",
     org: "Scrum.org",
+    orgLogo: { src: "/logos/scrum-org.webp", width: 224, height: 57 },
     start: "2020",
     end: null,
     role: {
@@ -490,6 +501,7 @@ export const timeline: TimelineEntry[] = z.array(timelineEntrySchema).parse([
     id: "software-product-management",
     kind: "certification",
     org: "University of Alberta, Coursera",
+    orgLogo: { src: "/logos/alberta.webp", width: 220, height: 60 },
     start: "2018",
     end: null,
     role: {

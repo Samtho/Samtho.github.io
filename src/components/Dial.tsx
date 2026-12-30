@@ -193,7 +193,7 @@ export function Dial({ stations, segments, dictionary }: Props) {
           </div>
           {peeked && hinted ? (
             <p
-              className="dial__peek"
+              className="peek dial__peek"
               aria-hidden="true"
               style={{ "--at": place((peeked.from + peeked.to) / 2) } as CSSProperties}
             >

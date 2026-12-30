@@ -1,6 +1,8 @@
 import { achievements } from "@/data/achievements";
 import { badge } from "@/data/badge";
 import { capabilities } from "@/data/capabilities";
+import { countries } from "@/data/countries";
+import world from "@/data/countryShapes.json";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
 import { profile } from "@/data/profile";
@@ -241,6 +243,25 @@ export function clueViews(locale: Locale): ClueViews {
       open: meetingClues.open[locale],
       date: meetingClues.date[locale],
     },
+  };
+}
+
+export type WorldView = {
+  width: number;
+  height: number;
+  countries: Array<{ id: string; name: string; orgs: string; d: string; x: number; y: number }>;
+};
+
+export function worldView(locale: Locale): WorldView {
+  return {
+    width: world.width,
+    height: world.height,
+    countries: countries.map(({ id, name, orgs }) => ({
+      id,
+      name: name[locale],
+      orgs: orgs.join(", "),
+      ...world.shapes[id],
+    })),
   };
 }
 

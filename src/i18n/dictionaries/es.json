@@ -67,7 +67,8 @@
   },
   "about": {
     "title": "Cómo llegué a producto",
-    "from": "de {value} a"
+    "from": "de {value} a",
+    "countries": "Países con cuya gente he trabajado"
   },
   "badge": {
     "front": "Product Manager ID",

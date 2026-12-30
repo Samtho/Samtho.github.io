@@ -99,7 +99,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | Ancla | Sección | Qué se toca |
 |---|---|---|
 | `#overview` | Portada | El dial que recorre la trayectoria |
-| `#about` | Cómo llegué a producto | Girar el carnet |
+| `#about` | Cómo llegué a producto | Girar el carnet, recorrer el mapa |
 | `#achievements` | Mis logros, en números | Pasar las tarjetas de lado |
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
@@ -132,7 +132,8 @@ distintos. Las fechas y cargos del resto salen de su LinkedIn.
 ### La foto que acompaña (`src/components/Companion.tsx`)
 
 Baja por el margen izquierdo con la lectura y dice qué se puede tocar en cada
-sección. Desde 1100px `.wrap` le reserva el margen; por debajo va en la cabecera.
+sección. Desde 1100px `.wrap` le reserva el margen (`--rail`); por debajo va en la cabecera.
+Foto y contenido se centran juntos: `--edge` es el mismo aire a los dos lados.
 El anillo es la misma señal del dial. Sin movimiento deja de pintar. Usa
 `profile.photo`, que debe ser un retrato recortado con fondo transparente;
 la actual sale de un original de 200 px.
@@ -153,6 +154,16 @@ Cada etapa abre un hueco en el centro de la señal y ahí aparece su logo
 Wikimedia Commons y el de Inelectra de LinkedIn. Van en su color: es la única
 excepción al tono único, junto a la foto y las capturas de las apps. Antes de
 añadir uno hay que mirarlo: LinkedIn mostraba el de otra empresa en el BCV.
+
+Los de estudios y certificaciones aparecen al pasar por su fila. Salen de la web de cada institución, salvo UCAB, Kaplan
+y Alberta (Wikipedia) y OKR Institute (del propio certificado). Kaplan cambió de marca: se usa la de cuando Sam estudió.
+Toda entrada de `timeline.ts` lleva logo: hay test.
+
+### El mapamundi (`src/components/WorldMap.tsx`)
+
+Países con cuya gente ha trabajado Sam, contados por él (`data/countries.ts`). No es la lista de mercados de ningún
+empleador. La lista de nombres dice lo mismo que el mapa, para teclado y teléfono. Las siluetas las genera
+`scripts/world.mjs`; un país nuevo se añade en los dos sitios.
 
 ### Los logros (`src/data/achievements.ts`)
 

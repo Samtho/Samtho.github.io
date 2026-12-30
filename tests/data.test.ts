@@ -3,6 +3,7 @@ import { achievements } from "@/data/achievements";
 import { capabilities } from "@/data/capabilities";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
+import { countries } from "@/data/countries";
 import { metrics } from "@/data/metrics";
 import { profile } from "@/data/profile";
 import { projects, projectsByGroup } from "@/data/projects";
@@ -61,6 +62,7 @@ describe("identificadores", () => {
     ["projects", projects],
     ["capabilities", capabilities],
     ["metrics", metrics],
+    ["countries", countries],
     ["achievements", achievements],
     ["faq", faq],
     ["method", method],
@@ -69,6 +71,11 @@ describe("identificadores", () => {
   it.each(collections)("%s no repite ningun id", (_name, items) => {
     const ids = items.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("cada pais del mapa apunta a empresas de la trayectoria", () => {
+    const orgs = new Set(timeline.map((entry) => entry.org));
+    expect(countries.flatMap((country) => country.orgs).filter((org) => !orgs.has(org))).toEqual([]);
   });
 
   it("cada competencia destacada apunta a un tag distinto", () => {

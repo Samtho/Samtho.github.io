@@ -2,6 +2,7 @@ import { achievements } from "@/data/achievements";
 import { badge } from "@/data/badge";
 import { capabilities } from "@/data/capabilities";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
+import { countries } from "@/data/countries";
 import { demos } from "@/data/demos";
 import { faq } from "@/data/faq";
 import { mapNodes } from "@/data/map";
@@ -22,6 +23,7 @@ export const dataModules = [
   { file: "src/data/achievements.ts", value: achievements as unknown },
   { file: "src/data/badge.ts", value: badge as unknown },
   { file: "src/data/metrics.ts", value: metrics as unknown },
+  { file: "src/data/countries.ts", value: countries as unknown },
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },
   { file: "src/data/demos.ts", value: demos as unknown },

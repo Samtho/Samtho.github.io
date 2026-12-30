@@ -511,6 +511,39 @@ test.describe("detalles", () => {
     await expect(row.locator("img")).toHaveCSS("opacity", "0");
     await row.hover();
     await expect(row.locator("img")).toHaveCSS("opacity", "1");
+    // Tambien en las certificaciones, que no se despliegan.
+    const still = page.locator("#timeline .fold--still").first();
+    await still.hover();
+    await expect(still.locator(".cv__org img")).toHaveCSS("opacity", "1");
+  });
+
+  test("el mapa dice de donde es la gente, con la lista o con el raton", async ({ page, isMobile }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const world = page.locator(".world");
+    await expect(world.getByRole("button")).toHaveCount(10);
+    await expect(world.locator("path")).toHaveCount(10);
+    const peru = world.getByRole("button", { name: "Perú: Chattigo, NTT DATA" });
+    if (isMobile) await peru.tap();
+    else await peru.focus();
+    await expect(world.locator(".peek")).toContainText("Perú");
+    await expect(world.locator('[data-country="pe"]')).toHaveAttribute("data-on", "true");
+    if (isMobile) return;
+    await world.locator('[data-country="in"]').hover();
+    await expect(world.locator(".peek")).toHaveText("India Kupos.cl");
+  });
+
+  test("el contenido deja el mismo aire a los dos lados", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en movil la foto va en la cabecera");
+    await page.emulateMedia(calm);
+    for (const width of [1181, 1470, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const photo = await page.locator(".companion").boundingBox();
+      const mark = await page.locator(".about .mark").boundingBox();
+      if (!photo || !mark) throw new Error("falta la foto o la raya");
+      expect(Math.abs(photo.x - (width - mark.x - mark.width))).toBeLessThanOrEqual(10);
+    }
   });
 
   test("el pie da la hora de Madrid", async ({ page }) => {
@@ -534,7 +567,9 @@ test.describe("reglas de diseno", () => {
             return box.width > 0 && !node.closest("svg, .deck__track") && (box.right > wide + 1 || box.left < -1);
           });
           const broken = [
-            ...document.querySelectorAll(".btn, .chip, .words span, .apps__tabs button, .nav a:not(.companion__face)"),
+            ...document.querySelectorAll(// El nombre lleva el cargo debajo: cada una de sus dos lineas se mira por separado.
+              ".btn, .chip, .words span, .apps__tabs button, .world button, .nav a:not(.companion__face, .nav__name), .nav__name > *",
+            ),
           ].filter((node) => {
             const range = document.createRange();
             range.selectNodeContents(node);

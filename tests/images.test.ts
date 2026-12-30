@@ -9,8 +9,8 @@ describe("foto y logos", () => {
     expect(files.filter((file) => !existsSync(`public${file}`))).toEqual([]);
   });
 
-  it("ningun trabajo se queda sin logo", () => {
-    const missing = timeline.filter((entry) => entry.kind === "work" && !entry.orgLogo);
+  it("ninguna etapa, titulo ni certificado se queda sin logo", () => {
+    const missing = timeline.filter((entry) => !entry.orgLogo);
     expect(missing.map((entry) => entry.id)).toEqual([]);
   });
 });

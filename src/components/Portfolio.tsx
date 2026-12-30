@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
+import { badge } from "@/data/badge";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
@@ -15,7 +16,7 @@ import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
-import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
+import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, worldView } from "@/lib/view";
 import { Achievements } from "./Achievements";
 import { JumpArrow } from "./Arrow";
 import { Badge } from "./Badge";
@@ -29,6 +30,7 @@ import { ProductMap } from "./ProductMap";
 import { Projects } from "./Projects";
 import { SectionMark } from "./SectionMark";
 import { SkillDemo } from "./SkillDemo";
+import { WorldMap } from "./WorldMap";
 
 type Props = { locale: Locale };
 
@@ -54,7 +56,7 @@ export function Portfolio({ locale }: Props) {
       <a href="#main" className="skip">
         {t.nav.skipToContent}
       </a>
-      <Nav locale={locale} name={profile.name} photo={profile.photo} dictionary={t} />
+      <Nav locale={locale} name={profile.name} role={badge.role} photo={profile.photo} dictionary={t} />
 
       <main id="main">
         <div id="overview" className="wrap hero">
@@ -93,23 +95,26 @@ export function Portfolio({ locale }: Props) {
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
           </div>
-          <ul className="facts">
-            {metrics.map((metric) => (
-              <li key={metric.id}>
-                <p>
-                  {metric.baseline !== undefined
-                    ? `${fill(t.about.from, { value: decimal(metric.baseline, locale) })} `
-                    : null}
-                  <strong className="num">
-                    {decimal(metric.value, locale)}
-                    {metric.suffix}
-                  </strong>{" "}
-                  {metric.label[locale]}
-                </p>
-                {metric.source ? <small>{metric.source[locale]}</small> : null}
-              </li>
-            ))}
-          </ul>
+          <div className="reach">
+            <ul className="facts">
+              {metrics.map((metric) => (
+                <li key={metric.id}>
+                  <p>
+                    {metric.baseline !== undefined
+                      ? `${fill(t.about.from, { value: decimal(metric.baseline, locale) })} `
+                      : null}
+                    <strong className="num">
+                      {decimal(metric.value, locale)}
+                      {metric.suffix}
+                    </strong>{" "}
+                    {metric.label[locale]}
+                  </p>
+                  {metric.source ? <small>{metric.source[locale]}</small> : null}
+                </li>
+              ))}
+            </ul>
+            <WorldMap {...worldView(locale)} label={t.about.countries} />
+          </div>
         </section>
 
         <Achievements items={achievementViews(locale)} dictionary={t.achievements} mark={mark("achievements")} />

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { countries } from "./countries";
 import { metricSchema, type Metric } from "./schema";
 
 /**
@@ -17,19 +18,19 @@ export const metrics: Metric[] = z.array(metricSchema).parse([
     },
   },
   {
-    id: "reach",
-    value: 4,
+    id: "masters",
+    value: 2,
     label: {
-      es: "regiones y 3 países coordinados",
-      en: "regions and 3 countries coordinated",
+      es: "másteres: uno en Business Analytics e IA y un MBA en Transformación Digital",
+      en: "master's degrees: one in Business Analytics and AI and an MBA in Digital Transformation",
     },
   },
   {
-    id: "certifications",
-    value: 5,
+    id: "countries",
+    value: countries.length,
     label: {
-      es: "certificaciones en marcos de producto y agilidad",
-      en: "certifications in product and agile frameworks",
+      es: "países con cuya gente he trabajado",
+      en: "countries whose people I have worked with",
     },
   },
 ]);
