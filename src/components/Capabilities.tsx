@@ -31,7 +31,7 @@ export function Capabilities({ items, dictionary, mark }: Props) {
     <section id="capabilities" className="wrap block" aria-labelledby="cap-title">
       {mark}
       <h2 id="cap-title" className="phrase">
-        {dictionary.before} <span className="hl">{current.label}</span>
+        {dictionary.before} <span className="phrase__word">{current.label}</span>
       </h2>
       <fieldset className="words">
         <legend>{dictionary.legend}</legend>

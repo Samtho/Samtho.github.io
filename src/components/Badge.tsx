@@ -69,12 +69,17 @@ export function Badge({ badge, dictionary }: Props) {
   return (
     <div className="badge">
       <div className="badge__hang" ref={hangRef}>
-        {/* Dos mitades iguales: al llegar a la segunda, la vuelta no se nota. */}
+        {/* Una sola cinta alrededor del cuello: el texto baja por un lado y sube por el otro. */}
         <div className="badge__strap" aria-hidden="true">
-          <div>
-            <span>{strap}</span>
-            <span>{strap}</span>
-          </div>
+          {["up", "down"].map((way) => (
+            <div key={way} className="badge__cord" data-way={way}>
+              {/* Dos mitades iguales: al llegar a la segunda, la vuelta no se nota. */}
+              <div>
+                <span>{strap}</span>
+                <span>{strap}</span>
+              </div>
+            </div>
+          ))}
         </div>
         <div className="badge__clip" aria-hidden="true" />
         <div className="badge__stage" onPointerMove={onPointerMove} onPointerLeave={() => tilt(0, 0)}>

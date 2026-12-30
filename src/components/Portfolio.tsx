@@ -62,7 +62,7 @@ export function Portfolio({ locale }: Props) {
       <main id="main">
         <div id="overview" className="wrap hero">
           <h1>
-            {t.hero.before} <span className="hl">{t.hero.mark}</span>
+            {t.hero.title}
           </h1>
           <div className="hero__side">
             <p>{t.hero.lead}</p>

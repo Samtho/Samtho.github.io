@@ -55,8 +55,7 @@
     }
   },
   "hero": {
-    "before": "Soy Samuel Ortega, Product Manager que construye apps",
-    "mark": "con IA",
+    "title": "Soy Samuel Ortega, Product Manager que construye apps con IA",
     "lead": "Hoy llevo el producto del ecommerce global de Giunti Psychometrics, en Madrid. Antes hice producto, lo acompañé y lo enseñé en banca, energía, telecomunicaciones y transporte, en Chile.",
     "viewProjects": "Ver mis proyectos"
   },
@@ -211,7 +210,7 @@
     "close": "Cerrar"
   },
   "tools": {
-    "title": "Mi caja de herramientas",
+    "title": "Con qué trabajo",
     "lead": "Toca una y te cuento para qué la uso.",
     "leadWork": "O elige un trabajo y se encienden las que usé.",
     "pick": "Elige un trabajo",

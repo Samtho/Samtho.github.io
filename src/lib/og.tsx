@@ -21,7 +21,7 @@ function wave(shift: number): string {
 
 /** Imagen de vista previa al compartir el enlace. */
 export function ogImage(locale: Locale): ImageResponse {
-  const { hero, meta } = getDictionary(locale);
+  const { meta } = getDictionary(locale);
   const [name, role, apps] = meta.previewLines;
 
   return new ImageResponse(
@@ -50,10 +50,7 @@ export function ogImage(locale: Locale): ImageResponse {
         >
           <div style={{ display: "flex" }}>{name}</div>
           <div style={{ display: "flex" }}>{role}</div>
-          <div style={{ display: "flex", gap: 20 }}>
-            <span>{apps}</span>
-            <span style={{ color: COLOR.blue }}>{hero.mark}</span>
-          </div>
+          <div style={{ display: "flex" }}>{apps}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", backgroundColor: COLOR.mist, padding: "18px 0 34px" }}>
           <svg width="1200" height="170" viewBox="0 0 1200 170">

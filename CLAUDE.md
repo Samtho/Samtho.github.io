@@ -106,7 +106,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | `#method` | Cómo trabajo | El mapa de un Product Manager |
 | `#mis-skills` | Sistema de IA | Escribir un texto, armar un sprint, convertir una petición o una reunión |
 | `#timeline` | Trayectoria completa | Desplegar cada puesto, ver certificados |
-| `#tools` | Mi caja de herramientas | Tocar una, o elegir un trabajo y ver con qué se hizo |
+| `#tools` | Con qué trabajo | Tocar una, o elegir un trabajo y ver con qué se hizo |
 | `#faq`, `#contact` | Preguntas y contacto | Desplegar, enviar el formulario, copiar el correo |
 
 Las anclas son las de la versión anterior, para no romper enlaces ya compartidos.
@@ -141,7 +141,7 @@ la actual sale de un original de 200 px.
 
 ### El carnet (`src/components/Badge.tsx`)
 
-Cuelga de una cinta con el nombre, que corre sin parar salvo con el puntero encima o con
+Cuelga de una cinta en V, como la de un cuello, con el nombre: el texto baja por un lado y sube por el otro. Corre sin parar salvo con el puntero encima o con
 movimiento reducido. Sam lo pidió. Las mayúsculas y las cifras del carnet imitan
 el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
 que no se ve queda `inert`. Se inclina hacia el puntero y el brillo y el sello lo siguen. La experiencia y el número salen del primer trabajo de
@@ -169,7 +169,7 @@ empleador. La lista de nombres dice lo mismo que el mapa, para teclado y teléfo
 ### La caja de herramientas (`src/data/tools.ts`)
 
 Solo entra lo que tiene fuente: CV, programa del máster, posts de Sam, el código de la app o lo que él confirma. `works` dice en qué trabajos
-se usó cada una y un test lo cruza con el `stack` de `projects.ts`. En reposo todos los logos van en el azul de la página;
+se usó cada una (Sam las revisó una a una el 30 de diciembre de 2026) y un test lo cruza con el `stack` de `projects.ts`. En reposo todos los logos van en el azul de la página;
 el color aparece al tocarlos. Vienen de SVG Logos y Simple Icons (CC0) y Devicon (MIT), y el de Excel de VSCode Icons (MIT), en `public/tools/<id>.svg`.
 Sin barras ni niveles de dominio: no se pueden defender en una entrevista. Sam la quiere corta: en escritorio cabe
 entera en una pantalla, con el nombre siempre a la vista. Tableau quedó fuera porque casi no lo usó.
@@ -301,7 +301,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
   las listas. Una línea separa, nunca decora.
 - El nivel se nota en los detalles: algo que aparece al detenerse, un icono que se mueve, una flecha que avanza. Nada
   importante depende de pasar el ratón: en un teléfono se entiende igual.
-- El resaltado sobresale del texto y va detrás de las letras. Las comillas cuelgan.
+- Nada de palabras con fondo de color en los titulares: Sam lo ve típico de IA y lo quitó. Las comillas cuelgan.
 - El texto de un botón nunca se parte. La página nunca se desplaza de lado, desde 320px. Solo lo hace la pista de los logros.
 - El anillo de foco no se quita nunca. Los estados se dicen con palabras.
 - Degradados con curva. Lo que se solapa se funde como un grupo.

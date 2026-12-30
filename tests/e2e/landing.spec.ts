@@ -109,13 +109,29 @@ test.describe("carnet", () => {
     await expect(page.locator(".badge__card")).toHaveAttribute("data-flipped", "true");
   });
 
+  test("la cinta forma una V que sale de la raya y se junta en el enganche", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const sides = await page.locator(".badge__cord").evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).rotate));
+    expect(sides).toHaveLength(2);
+    expect(Number.parseFloat(sides[0]!)).toBe(-Number.parseFloat(sides[1]!));
+  });
+
   test("la cinta corre y se queda quieta con movimiento reducido", async ({ page }) => {
     await page.goto("/");
-    const name = () => page.locator(".badge__strap > div").evaluate((node) => getComputedStyle(node).animationName);
+    const name = () => page.locator(".badge__cord > div").first().evaluate((node) => getComputedStyle(node).animationName);
     expect(await name()).toBe("strap");
     await page.emulateMedia(calm);
     expect(await name()).toBe("none");
   });
+});
+
+test("ninguna palabra de un titular lleva fondo de color", async ({ page }) => {
+  await page.goto("/");
+  const painted = await page.locator(":is(h1, h2) *").evaluateAll(
+    (nodes) => nodes.filter((node) => getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)").length,
+  );
+  expect(painted).toBe(0);
 });
 
 test.describe("logros", () => {
@@ -620,7 +636,8 @@ test.describe("reglas de diseno", () => {
           const inside = [...document.querySelectorAll("main *, header *, footer *")].filter((node) => {
             const box = node.getBoundingClientRect();
             // Las tarjetas de logros se salen a proposito: se recorren de lado en su pista.
-            return box.width > 0 && !node.closest("svg, .deck__track") && (box.right > wide + 1 || box.left < -1);
+            // El texto de la cinta es mas largo que ella, que lo recorta. La cinta si se mide.
+            return box.width > 0 && !node.closest("svg, .deck__track, .badge__cord > div") && (box.right > wide + 1 || box.left < -1);
           });
           const broken = [
             ...document.querySelectorAll(// El nombre lleva el cargo debajo: cada una de sus dos lineas se mira por separado.
