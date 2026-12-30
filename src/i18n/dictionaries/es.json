@@ -25,7 +25,7 @@
     "label": "Foto de Samuel Ortega. Escríbeme",
     "hints": {
       "overview": "Mueve el dial",
-      "about": "Así empecé",
+      "about": "Gira mi carnet",
       "achievements": "Toca una cifra",
       "apps": "Pruébalas aquí",
       "capabilities": "Cambia la palabra",
@@ -57,6 +57,19 @@
   "about": {
     "title": "Cómo llegué a producto",
     "from": "de {value} a"
+  },
+  "badge": {
+    "front": "Product Manager ID",
+    "back": "En pocas palabras",
+    "number": "Número",
+    "area": "Área",
+    "experience": "Experiencia",
+    "years": "{value} años",
+    "base": "Base",
+    "found": "¿Encontraste este carnet?",
+    "write": "Escríbeme",
+    "toBack": "Dale la vuelta",
+    "toFront": "Volver al frente"
   },
   "achievements": {
     "title": "Mis logros, en números",

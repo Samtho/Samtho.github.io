@@ -13,8 +13,9 @@ import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { fill } from "@/lib/text";
-import { achievementViews, appViews, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
+import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
 import { Achievements } from "./Achievements";
+import { Badge } from "./Badge";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
 import { Contact } from "./Contact";
@@ -30,10 +31,8 @@ export function Portfolio({ locale }: Props) {
   const t = getDictionary(locale);
   // El mes se fija al construir el sitio: es el extremo derecho del dial.
   const today = new Date();
-  const segments = buildSegments(
-    timeline,
-    today.getFullYear() * 12 + today.getMonth(),
-  );
+  const month = today.getFullYear() * 12 + today.getMonth();
+  const segments = buildSegments(timeline, month);
   const [skills, integrations] = projectsByGroup("ai");
 
   return (
@@ -76,31 +75,30 @@ export function Portfolio({ locale }: Props) {
         </div>
 
         <section id="about" className="wrap block about" aria-labelledby="about-title">
-          <div className="about__side">
-            <h2 id="about-title">{t.about.title}</h2>
-            <ul className="facts">
-              {metrics.map((metric) => (
-                <li key={metric.id}>
-                  <p>
-                    {metric.baseline !== undefined
-                      ? `${fill(t.about.from, { value: decimal(metric.baseline, locale) })} `
-                      : null}
-                    <strong className="num">
-                      {decimal(metric.value, locale)}
-                      {metric.suffix}
-                    </strong>{" "}
-                    {metric.label[locale]}
-                  </p>
-                  {metric.source ? <small>{metric.source[locale]}</small> : null}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h2 id="about-title">{t.about.title}</h2>
+          <Badge badge={badgeView(locale, t.badge, month)} dictionary={t.badge} />
           <div className="about__bio">
             {profile.bio[locale].split("\n\n").map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
           </div>
+          <ul className="facts">
+            {metrics.map((metric) => (
+              <li key={metric.id}>
+                <p>
+                  {metric.baseline !== undefined
+                    ? `${fill(t.about.from, { value: decimal(metric.baseline, locale) })} `
+                    : null}
+                  <strong className="num">
+                    {decimal(metric.value, locale)}
+                    {metric.suffix}
+                  </strong>{" "}
+                  {metric.label[locale]}
+                </p>
+                {metric.source ? <small>{metric.source[locale]}</small> : null}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <Achievements items={achievementViews(locale)} dictionary={t.achievements} />

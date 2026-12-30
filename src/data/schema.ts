@@ -83,6 +83,17 @@ export const profileSchema = z.object({
 });
 export type Profile = z.infer<typeof profileSchema>;
 
+/** El carnet de "Sobre mi". El numero y la experiencia salen de la trayectoria. */
+export const badgeSchema = z.object({
+  photo: z.string().startsWith("/"),
+  initials: z.string().min(1),
+  role: z.string().min(1),
+  area: bilingualSchema,
+  /** El reverso: quien es, en pocas lineas. */
+  facts: z.array(bilingualSchema).min(3).max(6),
+});
+export type Badge = z.infer<typeof badgeSchema>;
+
 /** Un rol dentro de una misma organizacion, para mostrar la progresion. */
 export const timelineRoleSchema = z.object({
   role: bilingualSchema,

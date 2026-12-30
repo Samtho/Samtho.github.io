@@ -99,7 +99,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | Ancla | Sección | Qué se toca |
 |---|---|---|
 | `#overview` | Portada | El dial que recorre la trayectoria |
-| `#about` | Cómo llegué a producto | Bio y cifras |
+| `#about` | Cómo llegué a producto | Girar el carnet |
 | `#achievements` | Mis logros, en números | Tocar una cifra y ver cómo se consiguió |
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
@@ -136,6 +136,15 @@ sección. Desde 1100px `.wrap` le reserva el margen; por debajo va en la cabecer
 El anillo es la misma señal del dial. Sin movimiento deja de pintar. Usa
 `profile.photo`, que debe ser un retrato recortado con fondo transparente;
 la actual sale de un original de 200 px.
+
+### El carnet (`src/components/Badge.tsx`)
+
+Cuelga de una cinta con el nombre, que corre sin parar salvo con el puntero encima o con
+movimiento reducido. Sam lo pidió. Las mayúsculas y las cifras del carnet imitan
+el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
+que no se ve queda `inert`. La experiencia y el número salen del primer trabajo de
+`timeline.ts`. El código de barras es Code 39 de verdad (`lib/barcode.ts`). Nunca lleva
+nada que sugiera búsqueda de empleo, ni teléfono.
 
 ### Los logos del dial (`public/logos/`)
 

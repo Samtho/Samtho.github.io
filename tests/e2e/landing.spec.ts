@@ -74,6 +74,47 @@ test.describe("proyectos", () => {
   });
 });
 
+test.describe("carnet", () => {
+  test("se da la vuelta con el boton, al tocarlo y con el teclado", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const card = page.locator(".badge__card");
+    const front = page.locator(".badge__face").first();
+    const back = page.locator(".badge__back");
+    await expect(front).toContainText("13 años");
+    await expect(back).toHaveAttribute("inert", "");
+
+    await page.getByRole("button", { name: "Dale la vuelta" }).click();
+    await expect(card).toHaveAttribute("data-flipped", "true");
+    await expect(back).not.toHaveAttribute("inert", "");
+    await expect(front).toHaveAttribute("inert", "");
+
+    // Safari no enfoca un boton al tocarlo: aqui se llega con el teclado.
+    await page.getByRole("button", { name: "Volver al frente" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(card).toHaveAttribute("data-flipped", "false");
+    await card.click();
+    await expect(card).toHaveAttribute("data-flipped", "true");
+  });
+
+  test("el enlace del reverso lleva al contacto sin girarlo", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Dale la vuelta" }).click();
+    await page.locator(".badge__back a").click();
+    await expect(page).toHaveURL(/#contact-title$/);
+    await expect(page.locator(".badge__card")).toHaveAttribute("data-flipped", "true");
+  });
+
+  test("la cinta corre y se queda quieta con movimiento reducido", async ({ page }) => {
+    await page.goto("/");
+    const name = () => page.locator(".badge__strap > div").evaluate((node) => getComputedStyle(node).animationName);
+    expect(await name()).toBe("strap");
+    await page.emulateMedia(calm);
+    expect(await name()).toBe("none");
+  });
+});
+
 test.describe("logros", () => {
   test("todas las cifras a la vista y un solo logro abierto", async ({ page }) => {
     await page.emulateMedia(calm);

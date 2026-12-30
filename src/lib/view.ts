@@ -1,7 +1,9 @@
 import { achievements } from "@/data/achievements";
+import { badge } from "@/data/badge";
 import { capabilities } from "@/data/capabilities";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
+import { profile } from "@/data/profile";
 import { projectsByGroup, publicProjects } from "@/data/projects";
 import { COMPETENCY_TAGS, type Achievement, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
@@ -10,9 +12,11 @@ import { tics, ticSample } from "@/data/tics";
 import { timeline } from "@/data/timeline";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { barcode, type Barcode } from "./barcode";
 import { entryRange, formatRange } from "./date";
 import { toMonth, type Segment } from "./dial";
 import type { Check, MeetingClues } from "./basic";
+import { fill } from "./text";
 import type { TicRule } from "./tics";
 
 /**
@@ -289,4 +293,36 @@ function achievementVisual(visual: Achievement["visual"], locale: Locale): Achie
     default:
       return { kind: visual.kind, caption, count: visual.count };
   }
+}
+
+export type BadgeView = {
+  name: string;
+  role: string;
+  initials: string;
+  photo: string;
+  rows: Array<{ label: string; value: string }>;
+  facts: string[];
+  barcode: Barcode;
+};
+
+/** `now` en meses absolutos: el mes en que se construye el sitio, como en el dial. */
+export function badgeView(locale: Locale, labels: Dictionary["badge"], now: number): BadgeView {
+  const first = Math.min(
+    ...timeline.filter((entry) => entry.kind === "work").map((entry) => toMonth(entry.start)),
+  );
+  const number = `${badge.initials}-${Math.floor(first / 12)}`;
+  return {
+    name: profile.name,
+    role: badge.role,
+    initials: badge.initials,
+    photo: badge.photo,
+    rows: [
+      { label: labels.number, value: number },
+      { label: labels.area, value: badge.area[locale] },
+      { label: labels.experience, value: fill(labels.years, { value: Math.floor((now - first) / 12) }) },
+      { label: labels.base, value: profile.location[locale].split(",")[0] ?? "" },
+    ],
+    facts: badge.facts.map((fact) => fact[locale]),
+    barcode: barcode(number),
+  };
 }

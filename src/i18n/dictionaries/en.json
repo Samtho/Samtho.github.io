@@ -25,7 +25,7 @@
     "label": "Photo of Samuel Ortega. Write to me",
     "hints": {
       "overview": "Move the dial",
-      "about": "How I started",
+      "about": "Flip my badge",
       "achievements": "Tap a figure",
       "apps": "Try them here",
       "capabilities": "Change the word",
@@ -57,6 +57,19 @@
   "about": {
     "title": "How I got into product",
     "from": "from {value} to"
+  },
+  "badge": {
+    "front": "Product Manager ID",
+    "back": "In a few words",
+    "number": "ID no.",
+    "area": "Area",
+    "experience": "Experience",
+    "years": "{value} years",
+    "base": "Based in",
+    "found": "Found this badge?",
+    "write": "Write to me",
+    "toBack": "Flip it over",
+    "toFront": "Back to the front"
   },
   "achievements": {
     "title": "My achievements, in numbers",
