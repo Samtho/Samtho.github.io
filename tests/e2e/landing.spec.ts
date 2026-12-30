@@ -58,19 +58,23 @@ test.describe("proyectos", () => {
     await expect(page.locator("iframe")).toHaveCount(0);
   });
 
-  test("Umbral solo se abre fuera", async ({ page }) => {
-    await page.goto("/#umbral");
-    const panel = page.locator("#apps").getByRole("tabpanel");
-    await expect(panel).toHaveAttribute("id", "umbral");
-    await expect(panel.getByRole("button")).toHaveCount(0);
-  });
-
   test("las flechas cambian de app", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("tab", { name: "Jano" }).focus();
     await page.keyboard.press("ArrowDown");
-    await expect(page.getByRole("tab", { name: "Umbral" })).toBeFocused();
-    await expect(page.locator("#apps").getByRole("tabpanel")).toHaveAttribute("id", "umbral");
+    await expect(page.getByRole("tab", { name: "Aura Closet" })).toBeFocused();
+    await expect(page.locator("#apps").getByRole("tabpanel")).toHaveAttribute("id", "aura-closet");
+  });
+});
+
+test.describe("lo que lee una IA", () => {
+  // El HTML tal cual, sin ejecutar nada: es lo que recibe un filtro o un asistente.
+  test("el HTML trae todas las habilidades, los usos y lo mas reciente primero", async ({ request }) => {
+    const html = (await (await request.get("/")).text()).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+    for (const text of ["Entender el problema antes de construir", "Convertir datos en decisiones", "Usar IA dentro del sistema", "Llevar producto a producción", "Un caso: la nueva tienda", "Lo uso a diario"]) {
+      expect(html).toContain(text);
+    }
+    expect(html.indexOf("feb 2026 a hoy")).toBeLessThan(html.indexOf("jul 2013 a sept 2013"));
   });
 });
 

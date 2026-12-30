@@ -125,6 +125,10 @@ export function Achievements({ items, dictionary, mark }: Props) {
                 <span className="deck__icon">
                   <AchievementIcon icon={item.icon} />
                 </span>
+                <p className="deck__figure">
+                  {item.figure}
+                  {item.unit ? <span>{item.unit}</span> : null}
+                </p>
                 <div className="deck__text">
                   <h3>{item.title}</h3>
                   <p className="deck__place">{item.place}</p>
@@ -136,10 +140,6 @@ export function Achievements({ items, dictionary, mark }: Props) {
                     </a>
                   ) : null}
                 </div>
-                <p className="deck__figure">
-                  {item.figure}
-                  {item.unit ? <span>{item.unit}</span> : null}
-                </p>
               </li>
             ))}
           </ul>

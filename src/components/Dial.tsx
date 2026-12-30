@@ -103,6 +103,7 @@ export function Dial({ stations, segments, dictionary }: Props) {
         ))}
       </div>
 
+      {/* Se apilan en el mismo sitio, asi que el orden solo lo nota quien lee el HTML: lo mas reciente primero. */}
       <div className="dial__stations">
         {stations.map((station, position) => (
           <div
@@ -125,7 +126,7 @@ export function Dial({ stations, segments, dictionary }: Props) {
               ) : null}
             </div>
           </div>
-        ))}
+        )).reverse()}
       </div>
 
       <div className="dial__control">

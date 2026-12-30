@@ -174,9 +174,9 @@ describe("pruebas de cada competencia", () => {
 });
 
 describe("apps", () => {
-  it("Umbral no se incrusta: su demo nombra un sistema de un empleador", () => {
-    const umbral = appViews("es").find((app) => app.id === "umbral");
-    expect(umbral?.embeds).toEqual([]);
+  // Sam retiro Umbral: Jano cuenta lo mismo y esta mas completo.
+  it("Umbral ya no sale", () => {
+    expect(appViews("es").map((app) => app.id)).not.toContain("umbral");
   });
 });
 
@@ -230,6 +230,9 @@ describe("vista previa y buscadores", () => {
     expect(images[0]?.url).toBe(locale === "es" ? "/og.png" : "/en/og.png");
     // La vista previa jamas puede apuntar a la maquina de desarrollo.
     expect(String(meta.metadataBase)).toBe("https://samtho.github.io/");
-    expect(JSON.parse(personJsonLd(locale)).name).toBe("Samuel Ortega");
+    const person = JSON.parse(personJsonLd(locale));
+    expect(person).toMatchObject({ name: "Samuel Ortega", worksFor: { name: "Giunti Psychometrics" } });
+    expect(person.knowsAbout).toHaveLength(COMPETENCY_TAGS.length);
+    expect(person.hasCredential.length).toBeGreaterThan(5);
   });
 });

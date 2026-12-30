@@ -92,8 +92,8 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
                   <button
                     type="button"
                     className="tool"
-                    data-on={work ? tool.works.includes(work) : undefined}
                     aria-label={`${tool.name}: ${tool.use}`}
+                    data-on={work ? tool.works.includes(work) : undefined}
                     onPointerEnter={(event) => {
                       if (event.pointerType === "mouse") open(tool.id, event.currentTarget);
                     }}
@@ -109,6 +109,7 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
                       <img className="tool__colour" src={`/tools/${tool.id}.svg`} alt="" width={24} height={24} loading="lazy" />
                     </span>
                     {tool.name}
+                    <span className="sr">: {tool.use}</span>
                   </button>
                 </li>
               ))}

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 import { badge } from "@/data/badge";
+import { productCase } from "@/data/case";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
@@ -18,7 +19,7 @@ import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
 import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, toolboxView, worldView } from "@/lib/view";
 import { Achievements } from "./Achievements";
-import { JumpArrow, LinkedInIcon } from "./Arrow";
+import { JumpArrow, LinkedInIcon, OutArrow } from "./Arrow";
 import { Badge } from "./Badge";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
@@ -131,6 +132,21 @@ export function Portfolio({ locale }: Props) {
           <blockquote>
             <p>“{t.method.quote}”</p>
           </blockquote>
+          <div className="case">
+            <h3>{productCase.title[locale]}</h3>
+            <ol className="steps">
+              {productCase.steps.map((step) => (
+                <li key={step.id}>
+                  <h4>{step.title[locale]}</h4>
+                  <p>{step.description[locale]}</p>
+                </li>
+              ))}
+            </ol>
+            <a className="link" href={productCase.link.url} target="_blank" rel="noreferrer">
+              {productCase.link.label[locale]}
+              <OutArrow />
+            </a>
+          </div>
           <ProductMap nodes={mapViews(locale)} dictionary={t.method} />
           <ol className="steps">
             {method.map((step) => (

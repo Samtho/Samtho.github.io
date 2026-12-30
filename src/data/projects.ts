@@ -40,41 +40,6 @@ export const projects: Project[] = z.array(projectSchema).parse([
         url: "https://samtho.github.io/jano-web/",
       },
     ],
-    related: "umbral",
-    confidential: false,
-    source: "personal",
-  },
-  {
-    id: "umbral",
-    group: "apps",
-    name: "Umbral",
-    tagline: {
-      es: "No postules a ciegas.",
-      en: "Do not apply blind.",
-    },
-    year: "2026",
-    problem: {
-      es: "Todos los productos del mercado te optimizan a ti para la oferta. Nadie evalúa si la oferta merece tu tiempo.",
-      en: "Every product out there optimises you for the job ad. Nobody evaluates whether the ad deserves your time.",
-    },
-    role: {
-      es: "Producto de principio a fin.",
-      en: "Product end to end.",
-    },
-    decision: {
-      es: "Invertir el espejo. Veredicto de tres estados sobre la oferta. El CV deja de ser un PDF para ser un enlace verificable.",
-      en: "Flip the mirror. A three-state verdict on the job ad, and the CV stops being a PDF and becomes a verifiable link.",
-    },
-    stack: ["Next.js 16", "Procesamiento en navegador", "Sin registro"],
-    tags: ["ai", "strategy", "discovery"],
-    liveUrl: "https://samtho.github.io/umbral/",
-    repoUrl: "https://github.com/Samtho/umbral",
-    // Sin embed a proposito. La portada publicada de Umbral usa como ejemplo
-    // de demo una linea del CV de Sam que nombra un sistema interno de su
-    // empleador, y embeberla lo traeria dentro de este sitio. Se activa en
-    // cuanto esa linea del repo umbral se escriba en generico.
-    embeds: [],
-    related: "jano",
     confidential: false,
     source: "personal",
   },

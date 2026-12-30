@@ -63,7 +63,6 @@ const PI_EPICS = 12;
  */
 export const SHOTS = [
   { slug: "jano", project: "jano", url: "https://samtho.github.io/jano-web/" },
-  { slug: "umbral", project: "umbral", url: "https://samtho.github.io/umbral/" },
   {
     slug: "aura-closet",
     project: "aura-closet",

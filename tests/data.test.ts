@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { achievements } from "@/data/achievements";
+import { productCase } from "@/data/case";
 import { capabilities } from "@/data/capabilities";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
@@ -118,6 +119,18 @@ describe("logros", () => {
   });
 });
 
+describe("caso de producto", () => {
+  // Es trabajo de un empleador: solo lo que se ve en internet y como se decidio.
+  it("no lleva cifras internas ni nombra sistemas", () => {
+    const { title, steps } = productCase;
+    for (const text of [title, ...steps.flatMap((step) => [step.title, step.description])]) {
+      const both = `${text.es} ${text.en}`;
+      expect(both).not.toMatch(/galileo|magento/i);
+      expect(both.replaceAll("2026", "")).not.toMatch(/\d|%/);
+    }
+  });
+});
+
 describe("fechas de la timeline", () => {
   const isDate = (value: unknown) => dateSchema.safeParse(value).success;
 
@@ -217,8 +230,8 @@ describe("las apps publicadas", () => {
   );
 
   // Siete apps. Panoplia publica dos URLs.
-  it("suman ocho direcciones publicadas", () => {
-    expect([...publishedUrls].sort()).toHaveLength(8);
+  it("suman siete direcciones publicadas", () => {
+    expect([...publishedUrls].sort()).toHaveLength(7);
   });
 
   it("todas apuntan a un sitio propio de Sam", () => {

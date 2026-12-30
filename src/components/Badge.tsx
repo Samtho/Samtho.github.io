@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { BadgeView } from "@/lib/view";
 import { OutArrow } from "./Arrow";
@@ -65,7 +65,11 @@ export function Badge({ badge, dictionary }: Props) {
     );
   }
 
-  const strap = `${badge.name} · ${badge.role} · `.repeat(2);
+  const strap = [0, 1].map((turn) => (
+    <Fragment key={turn}>
+      {badge.name} · <b>{badge.role}</b> ·{" "}
+    </Fragment>
+  ));
 
   return (
     <div className="badge">

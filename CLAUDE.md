@@ -139,6 +139,16 @@ El anillo es la misma señal del dial. Sin movimiento deja de pintar. Usa
 `profile.photo`, que debe ser un retrato recortado con fondo transparente;
 la actual sale de un original de 200 px.
 
+### El caso (`src/data/case.ts`)
+
+Un caso de producto en Giunti, dentro de "Cómo trabajo". Cuenta el problema, la decisión, la prueba y el resultado solo con
+lo que se ve en internet: ni cifras, ni nombres, ni sistemas internos (hay test). Sam aprueba el texto antes de publicarlo.
+
+### Lo que lee una IA
+
+Lo que se descubre al tocar va también en el HTML: las siete habilidades, el uso de cada herramienta y la trayectoria con lo
+más reciente primero. La ficha JSON-LD (`metadata.ts`) sale de los datos. Un test e2e lee el HTML sin ejecutar nada.
+
 ### El carnet (`src/components/Badge.tsx`)
 
 Cuelga de una cinta en V, como la de un cuello, con el nombre: el texto baja por un lado y sube por el otro. Corre sin parar salvo con el puntero encima o con
@@ -224,7 +234,7 @@ certificación caducada lleva `end` y se publica con su periodo de vigencia.
 
 **El iframe no existe hasta pulsar "Usar aquí".** Sin esto se cae Lighthouse. Hay
 un test e2e que lo comprueba. Por debajo de 900px no hay iframe: la app se abre en
-otra pestaña. Umbral no se incrusta (ver el comentario en `projects.ts`).
+otra pestaña.
 
 ### Antes de embeber una app
 

@@ -55,6 +55,8 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, blockquote, fieldset {
 ul, ol { list-style: none; }
 button, input, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
+/* Texto que se lee pero no se ve. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 img, canvas, svg, iframe { display: block; }
 img { max-width: 100%; height: auto; }
 strong { font-weight: 600; }
@@ -473,7 +475,8 @@ p { text-wrap: pretty; }
  * con el puntero encima y con movimiento reducido.
  */
 /* El recorte de arriba no gira con el balanceo: la cinta siempre sale de la raya. */
-.badge { --strap: 26px; --drop: clamp(120px, 13vw, 176px); display: grid; justify-items: center; margin-top: -44px; clip-path: inset(0 -120px -120px); }
+/* La cinta es casi negra, con el cargo en rojo: la pidio Sam y es la unica excepcion al azul en el carnet. */
+.badge { --strap-ink: oklch(0.19 0.045 262); --strap-back: oklch(0.145 0.035 262); --strap-red: oklch(0.68 0.21 25); --strap: 26px; --drop: clamp(120px, 13vw, 176px); display: grid; justify-items: center; margin-top: -44px; clip-path: inset(0 -120px -120px); }
 .badge__hang { display: grid; justify-items: center; width: 100%; max-width: 320px; transform-origin: 50% 0; }
 .badge__strap { position: relative; width: 100%; height: var(--drop); }
 /* Dos tramos que salen del enganche y se abren hacia el cuello. */
@@ -484,12 +487,12 @@ p { text-wrap: pretty; }
   width: var(--strap);
   height: calc(var(--drop) * 1.1 + 48px);
   overflow: hidden;
-  background: var(--blue);
+  background: var(--strap-ink);
   color: #fff;
   transform-origin: 50% 100%;
   rotate: -23deg;
 }
-.badge__cord[data-way="up"] { rotate: 23deg; background: var(--deep); }
+.badge__cord[data-way="up"] { rotate: 23deg; background: var(--strap-back); }
 .badge__cord > div { position: absolute; top: 0; width: 100%; animation: strap 18s linear infinite; }
 /* Desplazado un tramo entero: la letra que se va por la izquierda es la que asoma por la derecha. */
 .badge__cord[data-way="up"] > div { top: auto; bottom: -100%; rotate: 180deg; }
@@ -502,6 +505,7 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
   white-space: pre;
 }
+.badge__cord b { font-weight: inherit; color: var(--strap-red); }
 .badge:hover .badge__cord > div { animation-play-state: paused; }
 @keyframes strap { from { transform: translateY(-50%); } }
 .badge__clip {
@@ -639,7 +643,7 @@ p { text-wrap: pretty; }
 .deck__text > p:not(.deck__place) { font-size: 1rem; line-height: 1.5; color: var(--soft); }
 .deck__text .link { display: inline-block; margin-top: 10px; font-size: 1rem; }
 .deck__card[data-on="true"] .deck__figure { color: var(--blue); }
-.deck__figure { align-self: end; font-size: 4.75rem; font-weight: 600; line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; color: var(--mid); transition: color 0.35s var(--ease); }
+.deck__figure { order: 1; align-self: end; font-size: 4.75rem; font-weight: 600; line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; color: var(--mid); transition: color 0.35s var(--ease); }
 .deck__figure span { margin-left: 0.12em; font-size: 0.42em; letter-spacing: -0.04em; color: var(--soft); }
 
 /*
@@ -758,6 +762,7 @@ dd { margin-top: 2px; color: var(--soft); }
 .words input:checked + span, .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .words input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
 .proof { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(24px, 4vw, 56px); margin-top: 40px; align-items: start; }
+.proof[hidden] { display: none; }
 .proof__said { grid-column: 1 / -1; max-width: 48ch; font-size: clamp(1.1875rem, 1.8vw, 1.4375rem); line-height: 1.45; }
 .proof__built ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .proof__built a { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; height: 100%; padding: 12px; border-radius: 18px; background: var(--mist); text-decoration: none; transition: background 0.2s var(--ease); }
@@ -799,6 +804,11 @@ blockquote p { text-indent: -0.44em; color: var(--deep); }
 .node:focus-visible { border-radius: 16px; }
 .node[data-ring="core"] { min-height: 48px; background: var(--wash-deep); color: var(--deep); box-shadow: none; }
 .node[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.case { margin-top: clamp(32px, 4vw, 52px); }
+.case h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+.case .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px clamp(20px, 2.6vw, 36px); margin-top: 24px; }
+.case h4 { font-size: 1.0625rem; font-weight: 600; }
+.case > .link { display: inline-block; margin-top: 22px; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin-top: clamp(32px, 4vw, 52px); }
 .steps li, .families li { padding-top: 16px; border-top: 1px solid var(--line); }
 .steps p, .families p { margin-top: 6px; color: var(--soft); }

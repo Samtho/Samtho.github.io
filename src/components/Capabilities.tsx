@@ -49,45 +49,50 @@ export function Capabilities({ items, dictionary, mark }: Props) {
         ))}
       </fieldset>
 
-      <div className="proof" aria-live="polite">
-        <p className="proof__said">{current.description}</p>
-        {current.built.length > 0 ? (
-          <div className="proof__built">
-            <h3>{dictionary.builtWith}</h3>
-            <ul>
-              {current.built.map((item) => (
-                <li key={item.id} style={{ viewTransitionName: `built-${item.id}` }}>
-                  <a href={`#${item.id}`} data-plain={!item.thumb}>
-                    {item.thumb ? (
-                      <img
-                        src={`/thumbs/${item.thumb}-480.webp`}
-                        width={480}
-                        height={300}
-                        loading="lazy"
-                        alt=""
-                      />
-                    ) : null}
-                    <span>
-                      <strong>{item.name}</strong>
-                      <span>{item.tagline}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+      {/* Las siete van en el HTML, aunque se vea una: asi las lee tambien quien no toca nada, como un buscador o una IA. */}
+      <div aria-live="polite">
+        {items.map((item) => (
+          <div key={item.tag} className="proof" hidden={item.tag !== current.tag}>
+            <p className="proof__said">{item.description}</p>
+            {item.built.length > 0 ? (
+              <div className="proof__built">
+                <h3>{dictionary.builtWith}</h3>
+                <ul>
+                  {item.built.map((proof) => (
+                    <li key={proof.id} style={{ viewTransitionName: `built-${proof.id}` }}>
+                      <a href={`#${proof.id}`} data-plain={!proof.thumb}>
+                        {proof.thumb ? (
+                          <img
+                            src={`/thumbs/${proof.thumb}-480.webp`}
+                            width={480}
+                            height={300}
+                            loading="lazy"
+                            alt=""
+                          />
+                        ) : null}
+                        <span>
+                          <strong>{proof.name}</strong>
+                          <span>{proof.tagline}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div className="proof__lived" data-wide={item.built.length === 0}>
+              <h3>{dictionary.livedAt}</h3>
+              <ul>
+                {item.lived.map((proof) => (
+                  <li key={proof.id}>
+                    <strong>{proof.title}</strong>
+                    <span>{proof.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        ) : null}
-        <div className="proof__lived" data-wide={current.built.length === 0}>
-          <h3>{dictionary.livedAt}</h3>
-          <ul>
-            {current.lived.map((item) => (
-              <li key={item.id}>
-                <strong>{item.title}</strong>
-                <span>{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        ))}
       </div>
     </section>
   );

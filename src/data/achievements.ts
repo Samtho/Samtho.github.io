@@ -11,18 +11,19 @@ import { achievementSchema, type Achievement } from "./schema";
  */
 export const achievements: Achievement[] = z.array(achievementSchema).parse([
   {
-    id: "miroverse",
-    icon: "board",
-    figure: { es: "+4.600", en: "+4,600" },
-    title: { es: "Usos de mis plantillas", en: "Uses of my templates" },
-    place: { es: "Miro", en: "Miro" },
+    id: "ai-accuracy",
+    icon: "target",
+    figure: { es: "79", en: "79" },
+    unit: "%",
+    title: { es: "Acierto de una IA que clasifica productos", en: "Accuracy of an AI that classifies products" },
+    place: { es: "Prueba propia", en: "My own test" },
     how: {
-      es: "Publiqué cinco retrospectivas, con temas como Los Simpson. Suman más de 37.000 vistas.",
-      en: "I published five retrospectives, with themes such as The Simpsons. They add up to more than 37,000 views.",
+      es: "Contestar siempre lo mismo, sin pensar, ya acierta el 54%. La IA empezó en 68% y subió al darle ejemplos. Usé casi 300 fichas reales: la mitad para los ejemplos y la otra mitad para medir.",
+      en: "Always giving the same answer, without thinking, already gets 54% right. The AI started at 68% and rose when I gave it examples. I used almost 300 real pages: half for the examples and the other half for measuring.",
     },
     proof: {
-      label: { es: "Ver las plantillas", en: "See the templates" },
-      url: "https://miro.com/templates/profile/SamuelOrtega/",
+      label: { es: "Leer la prueba", en: "Read the test" },
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7507813810976595969/",
     },
   },
   {
@@ -37,19 +38,18 @@ export const achievements: Achievement[] = z.array(achievementSchema).parse([
     },
   },
   {
-    id: "ai-accuracy",
-    icon: "target",
-    figure: { es: "79", en: "79" },
-    unit: "%",
-    title: { es: "Acierto de una IA que clasifica productos", en: "Accuracy of an AI that classifies products" },
-    place: { es: "Prueba propia", en: "My own test" },
+    id: "miroverse",
+    icon: "board",
+    figure: { es: "+4.600", en: "+4,600" },
+    title: { es: "Usos de mis plantillas", en: "Uses of my templates" },
+    place: { es: "Miro", en: "Miro" },
     how: {
-      es: "Antes acertaba el 68%. Subió al agregar ejemplos de cada categoría, con un catálogo real de casi 300 fichas.",
-      en: "It used to get 68% right. It rose when I added examples of each category, with a real catalogue of almost 300 pages.",
+      es: "Publiqué cinco retrospectivas, con temas como Los Simpson. Suman más de 37.000 vistas.",
+      en: "I published five retrospectives, with themes such as The Simpsons. They add up to more than 37,000 views.",
     },
     proof: {
-      label: { es: "Leer la prueba", en: "Read the test" },
-      url: "https://www.linkedin.com/feed/update/urn:li:activity:7507813810976595969/",
+      label: { es: "Ver las plantillas", en: "See the templates" },
+      url: "https://miro.com/templates/profile/SamuelOrtega/",
     },
   },
   {
