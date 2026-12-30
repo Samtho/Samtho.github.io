@@ -180,14 +180,14 @@ describe("las apps publicadas", () => {
     ]),
   );
 
-  // Seis apps, y Panoplia publica dos URLs.
-  it("suman siete direcciones publicadas", () => {
-    expect([...publishedUrls].sort()).toHaveLength(7);
+  // Siete apps. Panoplia publica dos URLs.
+  it("suman ocho direcciones publicadas", () => {
+    expect([...publishedUrls].sort()).toHaveLength(8);
   });
 
   it("todas apuntan a un sitio propio de Sam", () => {
     for (const url of publishedUrls) {
-      expect(url, url).toMatch(/^https:\/\/samtho\.github\.io\//);
+      expect(url, url).toMatch(/^https:\/\/(samtho\.github\.io|map-posters-five\.vercel\.app)\//);
     }
   });
 });

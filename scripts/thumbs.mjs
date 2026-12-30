@@ -1,7 +1,7 @@
 /**
  * Genera las miniaturas del catalogo de apps.
  *
- *   npm run thumbs               # las siete
+ *   npm run thumbs               # todas
  *   npm run thumbs -- jano       # solo las que coincidan con el filtro
  *
  * Abre cada app publicada con Chromium, espera a que termine de pintar y
@@ -73,6 +73,21 @@ export const SHOTS = [
     async verify(page) {
       // Sin la foto, la app cae a un estado vacio que no vale como miniatura.
       await page.locator('#srStage[data-state="exact"] #frAiResult:not([hidden])').waitFor({ timeout: 5_000 });
+    },
+  },
+  {
+    slug: "map-posters",
+    project: "map-posters",
+    url: "https://map-posters-five.vercel.app/editor",
+    // El mapa se dibuja con teselas que llegan despues de la carga.
+    settleMs: 7_000,
+    async verify(page) {
+      // Un mapa que no cargo es un rectangulo casi liso.
+      const map = await page.locator("canvas").first().screenshot();
+      const { channels } = await sharp(map).stats();
+      if (Math.max(...channels.map((channel) => channel.stdev)) < 12) {
+        throw new Error("el mapa salio vacio");
+      }
     },
   },
   {

@@ -115,6 +115,41 @@ export const projects: Project[] = z.array(projectSchema).parse([
     source: "academic",
   },
   {
+    id: "map-posters",
+    group: "apps",
+    name: "Map Posters",
+    tagline: {
+      es: "El mapa de tu ciudad, convertido en un poster listo para imprimir.",
+      en: "The map of your city, turned into a poster ready to print.",
+    },
+    description: {
+      es: "Un producto llevado de principio a fin. Buscas una ciudad, eliges estilo, silueta y formato, escribes tus propias palabras y descargas el archivo en alta resolución, sin cuenta. Es un proyecto para aprender a integrar pagos con Stripe: la versión publicada no cobra nada.",
+      en: "A product taken from start to finish. Search for a city, pick a style, shape and format, add your own words and download the file in high resolution, with no account. It is a project for learning how to integrate payments with Stripe: the published version charges nothing.",
+    },
+    year: "2026",
+    problem: {
+      es: "Quería entender un producto con pagos completo, del editor al cobro y la entrega. Leer la documentación de Stripe no enseña lo que pasa cuando un aviso de pago llega tarde o llega dos veces.",
+      en: "I wanted to understand a complete product with payments, from the editor to the charge and the delivery. Reading the Stripe docs does not teach you what happens when a payment notice arrives late or arrives twice.",
+    },
+    role: { es: "Producto y desarrollo", en: "Product and development" },
+    decision: {
+      es: "Pasar de cobrar cada poster a dejar la descarga gratis con un aporte voluntario. El flujo de compra sigue en el código: verifica la firma de cada aviso de Stripe, no procesa dos veces el mismo pago y entrega un enlace de descarga que caduca.",
+      en: "Move from charging for each poster to a free download with a voluntary contribution. The purchase flow is still in the code: it verifies the signature of every Stripe notice, never processes the same payment twice and delivers a download link that expires.",
+    },
+    stack: ["Next.js 16", "Stripe", "Supabase", "MapLibre", "OpenStreetMap"],
+    tags: ["discovery", "delivery"],
+    // El repositorio es privado: sin enlace al codigo.
+    liveUrl: "https://map-posters-five.vercel.app/editor",
+    embeds: [
+      {
+        label: { es: "Aplicación", en: "Application" },
+        url: "https://map-posters-five.vercel.app/editor",
+      },
+    ],
+    confidential: false,
+    source: "personal",
+  },
+  {
     id: "pi-planning-lite",
     group: "apps",
     name: "PI Planning Lite",
