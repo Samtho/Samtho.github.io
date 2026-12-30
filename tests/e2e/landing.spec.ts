@@ -693,6 +693,20 @@ test.describe("reglas de diseno", () => {
     }
   }
 
+  test("en el portatil de Sam se ve como al 90 %, y en un monitor a tamano completo", async ({ page, isMobile }) => {
+    test.skip(isMobile, "solo escritorio");
+    const look = async (width: number) => {
+      await page.setViewportSize({ width, height: 853 });
+      await page.goto("/");
+      return page.evaluate(() => ({
+        air: Math.round(document.documentElement.clientWidth - document.querySelector(".dial")!.getBoundingClientRect().right),
+        root: Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * 10) / 10,
+      }));
+    };
+    expect(await look(1512)).toEqual({ air: 108, root: 14.4 });
+    expect(await look(1680)).toEqual({ air: 120, root: 16 });
+  });
+
   test("todo lo que se enfoca ensenia su anillo", async ({ page, isMobile }) => {
     test.skip(isMobile, "sin teclado en movil");
     await page.emulateMedia(calm);

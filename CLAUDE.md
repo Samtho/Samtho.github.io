@@ -298,6 +298,8 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
   Nada por debajo de peso 400.
 - El acento es el azul marino del carnet (`--blue`). `--mid` es para lo secundario. Sam prefiere la calma: nada de
   colores estruendosos.
+- En un portátil (1100 a 1680px) la letra va al 90 % y el margen crece con el ancho: Sam la revisó así en su pantalla de
+  1512px. Todo lo que sea texto va en `rem` para que siga esa escala.
 - Líneas finas (`--line`) para separar: la raya numerada que abre cada sección (`SectionMark.tsx`), las filas del carnet y
   las listas. Una línea separa, nunca decora.
 - El nivel se nota en los detalles: algo que aparece al detenerse, un icono que se mueve, una flecha que avanza. Nada

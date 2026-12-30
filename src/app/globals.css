@@ -232,7 +232,15 @@ p { text-wrap: pretty; }
 
 @media (min-width: 1100px) {
   /* Foto y contenido se centran juntos: queda el mismo aire a la izquierda que a la derecha. */
-  :root { --edge: max(3vw, (100vw - 1440px) / 2); --rail: 120px; }
+  /*
+   * En un portatil la pagina se ve como al 90 % de zoom: es como Sam la quiere. La letra
+   * vuelve a su tamano completo al llegar a 1680 y el margen crece con el ancho.
+   */
+  html { font-size: clamp(90%, 0.9524vw, 100%); }
+  :root {
+    --edge: max((100vw - 1440px) / 2, min(7.15vw, 33px + (100vw - 1100px) * 0.182));
+    --rail: 120px;
+  }
   .wrap { padding-left: calc(var(--edge) + var(--rail)); }
   .companion {
     --size: 88px;
@@ -418,7 +426,7 @@ p { text-wrap: pretty; }
 .dial__control:has(.dial__segments span:nth-last-child(-n + 2)[data-near="true"]) .dial__steps { opacity: 0; }
 .dial__peek { position: absolute; bottom: calc(100% + 2px); left: clamp(110px, var(--at) * 100%, 100% - 110px); translate: -50% 0; }
 .peek { z-index: 2; width: max-content; padding: 8px 14px; border-radius: 12px; background: var(--blue); color: #fff; font-size: 0.9375rem; line-height: 1.35; text-align: center; pointer-events: none; animation: peek 0.2s var(--ease); }
-.dial__peek .num { display: block; font-size: 0.8125rem; }
+.dial__peek .num { display: block; font-size: max(0.8125rem, 12px); }
 
 /* Sobre mi */
 .about {
@@ -541,7 +549,7 @@ p { text-wrap: pretty; }
   padding: 44px 22px 13px;
   background: var(--blue);
   color: #fff;
-  font: 500 0.8125rem/1.3 var(--font-jetbrains), ui-monospace, monospace;
+  font: 500 max(0.8125rem, 12px)/1.3 var(--font-jetbrains), ui-monospace, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
