@@ -125,9 +125,8 @@
   "cases": {
     "title": "Cases from my work at Giunti Psychometrics",
     "tools": "Built with",
-    "pause": "Pause the motion",
-    "play": "Resume the motion",
-    "note": "The drawings are an illustration, with no real data.",
+    "pause": "Pause",
+    "play": "Resume",
     "scene": {
       "ai": "AI",
       "reads": "recognises",

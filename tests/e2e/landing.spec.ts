@@ -100,9 +100,9 @@ test.describe("casos", () => {
     const wire = block.locator(".scene__wire:visible").first();
     const state = () => wire.evaluate((node) => getComputedStyle(node).animationPlayState);
     expect(await state()).toBe("running");
-    await block.getByRole("button", { name: "Pausar el movimiento" }).click();
+    await block.getByRole("button", { name: "Pausar" }).click();
     expect(await state()).toBe("paused");
-    await expect(block.getByRole("button", { name: "Reanudar el movimiento" })).toBeVisible();
+    await expect(block.getByRole("button", { name: "Reanudar" })).toBeVisible();
   });
 
   test("sin movimiento se ve el final, con todo en su sitio", async ({ page }) => {

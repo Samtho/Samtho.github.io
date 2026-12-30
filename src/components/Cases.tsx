@@ -66,17 +66,14 @@ export function Cases({ items, dictionary }: Props) {
               </div>
               <div className="case__scene" data-paused={paused}>
                 <CaseScene id={item.id} labels={dictionary.scene} />
+                <button type="button" onClick={() => setPaused((value) => !value)}>
+                  {paused ? dictionary.play : dictionary.pause}
+                </button>
               </div>
             </div>
           </li>
         ))}
       </ul>
-      <p className="cases__note">
-        {dictionary.note}
-        <button type="button" onClick={() => setPaused((value) => !value)}>
-          {paused ? dictionary.play : dictionary.pause}
-        </button>
-      </p>
     </div>
   );
 }

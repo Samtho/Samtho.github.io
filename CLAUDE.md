@@ -149,8 +149,8 @@ Ni nombres, ni sistemas internos, ni cifras de negocio. Un test solo deja pasar 
 (son productos públicos) y menos de una hora frente a cerca de un día (lo cuenta él, sin medición). Del catálogo no se dice que
 la herramienta se usara para la carga final: esa carga se preparó directamente con IA.
 
-Los dibujos (`CaseScene.tsx`) son SVG con CSS, parten del final para que se entiendan sin movimiento, se pueden parar y llevan la
-nota de que no contienen datos reales.
+Los dibujos (`CaseScene.tsx`) son SVG con CSS, parten del final para que se entiendan sin movimiento, se pueden parar. Sin
+notas que aclaren que son ilustraciones: Sam no las quiere.
 
 ### Lo que lee una IA
 

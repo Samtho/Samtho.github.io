@@ -839,9 +839,8 @@ blockquote p { text-indent: -0.44em; color: var(--deep); }
 .case__tools li { display: flex; align-items: center; gap: 7px; }
 .case__tools img { width: 18px; height: 18px; object-fit: contain; }
 .case__scene { margin-top: -48px; }
-.cases__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 6px; margin-top: 8px; font-size: 0.875rem; color: var(--soft); }
-.cases__note button { min-height: 36px; padding: 4px 10px; border: 0; border-radius: 999px; background: none; color: var(--deep); font-weight: 500; cursor: pointer; }
-.cases__note button:hover { background: var(--mist); }
+.case__scene button { display: block; margin: 6px 0 0 auto; min-height: 36px; font-size: 0.875rem; padding: 4px 10px; border: 0; border-radius: 999px; background: none; color: var(--deep); font-weight: 500; cursor: pointer; }
+.case__scene button:hover { background: var(--mist); }
 /* El dibujo parte del final y la animacion cuenta como se llega: sin movimiento no hay nada que ocultar. */
 .scene { --t: 9s; width: 100%; height: auto; padding: 10px; border-radius: 20px; background: var(--mist); }
 .scene text { fill: var(--ink); font-size: 16px; font-weight: 600; }
@@ -1238,7 +1237,6 @@ details.fold > .cert .cert__peek { right: auto; left: calc(100% + 18px); }
   .dial__signal { --logo: 0.6; }
   .case__body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 14px; }
   .case__scene { margin-inline: -8px; }
-  .cases__note { justify-content: flex-start; }
   .app__facts, .steps, .families, .proof__built ul { grid-template-columns: minmax(0, 1fr); }
   .proof__built a { grid-template-columns: 96px minmax(0, 1fr); }
   .map__plane { min-height: 420px; margin-inline: -8px; }
@@ -1270,5 +1268,5 @@ details.fold > .cert .cert__peek { right: auto; left: calc(100% + 18px); }
   }
   /* Una animacion sin fin no se puede acortar: parpadearia. */
   .badge__cord > div, .scene * { animation: none !important; }
-  .cases__note button { display: none; }
+  .case__scene button { display: block; margin: 6px 0 0 auto; display: none; }
 }
