@@ -29,6 +29,7 @@
     "method": "Method",
     "mis-skills": "AI skills",
     "timeline": "Career",
+    "tools": "Tools",
     "faq": "Questions",
     "contact": "Contact"
   },
@@ -42,6 +43,7 @@
       "capabilities": "Change the word",
       "method": "Tap the map",
       "timeline": "Open a job",
+      "tools": "Pick a project",
       "faq": "Any questions?",
       "contact": "Shall we talk?"
     },
@@ -207,6 +209,13 @@
     "viewCertificate": "View the certificate: {name}",
     "certificateAlt": "Certificate: {name}",
     "close": "Close"
+  },
+  "tools": {
+    "title": "My toolbox",
+    "lead": "Tap one and I will tell you what I use it for. Or pick a project and the ones I used light up.",
+    "pick": "Pick a project",
+    "all": "{n} tools",
+    "some": "{n} of {total}"
   },
   "faq": {
     "title": "Questions I usually get"

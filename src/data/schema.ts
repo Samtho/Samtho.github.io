@@ -356,6 +356,35 @@ export const metricSchema = z.object({
 });
 export type Metric = z.infer<typeof metricSchema>;
 
+export const toolWorkSchema = z.enum([
+  "jano",
+  "map-posters",
+  "panoplia",
+  "the-movies-database",
+  "aura-closet",
+  "pi-planning-lite",
+  "master",
+  "site",
+]);
+export type ToolWork = z.infer<typeof toolWorkSchema>;
+
+export const toolGroupSchema = z.object({
+  id: z.string().min(1),
+  label: bilingualSchema,
+  tools: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        name: z.string().min(1),
+        /** Para que la usa, en una linea. */
+        use: bilingualSchema,
+        works: z.array(toolWorkSchema),
+      }),
+    )
+    .min(1),
+});
+export type ToolGroup = z.infer<typeof toolGroupSchema>;
+
 /** `orgs` usa los mismos nombres que timeline.ts: hay test. */
 export const countrySchema = z.object({
   id: z.enum(["ve", "cl", "in", "pe", "mx", "ar", "br", "co", "es", "it"]),

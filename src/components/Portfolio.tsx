@@ -16,7 +16,7 @@ import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
-import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, worldView } from "@/lib/view";
+import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, toolboxView, worldView } from "@/lib/view";
 import { Achievements } from "./Achievements";
 import { JumpArrow } from "./Arrow";
 import { Badge } from "./Badge";
@@ -30,6 +30,7 @@ import { ProductMap } from "./ProductMap";
 import { Projects } from "./Projects";
 import { SectionMark } from "./SectionMark";
 import { SkillDemo } from "./SkillDemo";
+import { Toolbox } from "./Toolbox";
 import { WorldMap } from "./WorldMap";
 
 type Props = { locale: Locale };
@@ -187,6 +188,8 @@ export function Portfolio({ locale }: Props) {
             </div>
           ))}
         </section>
+
+        <Toolbox {...toolboxView(locale)} dictionary={t.tools} mark={mark("tools")} />
 
         <section id="faq" className="wrap block faq" aria-labelledby="faq-title">
           {mark("faq")}

@@ -13,6 +13,7 @@ import { projects } from "@/data/projects";
 import { requests } from "@/data/sprint";
 import { tics, ticSample } from "@/data/tics";
 import { timeline } from "@/data/timeline";
+import { toolGroups, toolWorks } from "@/data/tools";
 
 /** Todos los archivos de contenido, para los tests que recorren el conjunto. */
 export const dataModules = [
@@ -24,6 +25,7 @@ export const dataModules = [
   { file: "src/data/badge.ts", value: badge as unknown },
   { file: "src/data/metrics.ts", value: metrics as unknown },
   { file: "src/data/countries.ts", value: countries as unknown },
+  { file: "src/data/tools.ts", value: { toolGroups, toolWorks } as unknown },
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },
   { file: "src/data/demos.ts", value: demos as unknown },

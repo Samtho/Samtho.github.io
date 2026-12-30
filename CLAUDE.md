@@ -106,6 +106,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 | `#method` | Cómo trabajo | El mapa de un Product Manager |
 | `#mis-skills` | Sistema de IA | Escribir un texto, armar un sprint, convertir una petición o una reunión |
 | `#timeline` | Trayectoria completa | Desplegar cada puesto, ver certificados |
+| `#tools` | Mi caja de herramientas | Tocar una, o elegir un trabajo y ver con qué se hizo |
 | `#faq`, `#contact` | Preguntas y contacto | Desplegar, enviar el formulario, copiar el correo |
 
 Las anclas son las de la versión anterior, para no romper enlaces ya compartidos.
@@ -164,6 +165,13 @@ Toda entrada de `timeline.ts` lleva logo: hay test.
 Países con cuya gente ha trabajado Sam, contados por él (`data/countries.ts`). No es la lista de mercados de ningún
 empleador. La lista de nombres dice lo mismo que el mapa, para teclado y teléfono. Las siluetas las genera
 `scripts/world.mjs`; un país nuevo se añade en los dos sitios.
+
+### La caja de herramientas (`src/data/tools.ts`)
+
+Solo entra lo que tiene fuente: CV, programa del máster, posts de Sam o el código de la app. `works` dice en qué trabajos
+se usó cada una y un test lo cruza con el `stack` de `projects.ts`. En reposo todos los logos van en el azul de la página;
+el color aparece al tocarlos. Vienen de SVG Logos y Simple Icons (CC0) y Devicon (MIT), en `public/tools/<id>.svg`.
+Sin barras ni niveles de dominio: no se pueden defender en una entrevista.
 
 ### Los logros (`src/data/achievements.ts`)
 

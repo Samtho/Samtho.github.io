@@ -12,6 +12,7 @@ import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { requests } from "@/data/sprint";
 import { tics, ticSample } from "@/data/tics";
 import { timeline } from "@/data/timeline";
+import { toolGroups, toolWorks } from "@/data/tools";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { barcode, type Barcode } from "./barcode";
@@ -262,6 +263,26 @@ export function worldView(locale: Locale): WorldView {
       orgs: orgs.join(", "),
       ...world.shapes[id],
     })),
+  };
+}
+
+export type ToolboxView = {
+  groups: Array<{
+    id: string;
+    label: string;
+    tools: Array<{ id: string; name: string; use: string; works: string[] }>;
+  }>;
+  works: Array<{ id: string; name: string }>;
+};
+
+export function toolboxView(locale: Locale): ToolboxView {
+  return {
+    groups: toolGroups.map((group) => ({
+      id: group.id,
+      label: group.label[locale],
+      tools: group.tools.map((tool) => ({ ...tool, use: tool.use[locale] })),
+    })),
+    works: toolWorks.map((work) => ({ id: work.id, name: work.name[locale] })),
   };
 }
 

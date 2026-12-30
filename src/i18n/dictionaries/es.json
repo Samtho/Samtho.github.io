@@ -29,6 +29,7 @@
     "method": "Método",
     "mis-skills": "Skills de IA",
     "timeline": "Trayectoria",
+    "tools": "Herramientas",
     "faq": "Preguntas",
     "contact": "Contacto"
   },
@@ -42,6 +43,7 @@
       "capabilities": "Cambia la palabra",
       "method": "Toca el mapa",
       "timeline": "Abre un puesto",
+      "tools": "Elige un trabajo",
       "faq": "¿Alguna duda?",
       "contact": "¿Hablamos?"
     },
@@ -207,6 +209,13 @@
     "viewCertificate": "Ver el certificado: {name}",
     "certificateAlt": "Certificado: {name}",
     "close": "Cerrar"
+  },
+  "tools": {
+    "title": "Mi caja de herramientas",
+    "lead": "Toca una y te cuento para qué la uso. O elige un trabajo y se encienden las que usé.",
+    "pick": "Elige un trabajo",
+    "all": "{n} herramientas",
+    "some": "{n} de {total}"
   },
   "faq": {
     "title": "Preguntas que suelen hacerme"

@@ -471,7 +471,7 @@ test.describe("detalles", () => {
   test("cada seccion abre con su raya, numerada en orden", async ({ page }) => {
     await page.goto("/");
     const marks = await page.locator(".mark .num").allTextContents();
-    expect(marks).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+    expect(marks).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]);
     await expect(page.locator("#timeline .mark")).toHaveText("07Trayectoria");
   });
 
@@ -531,6 +531,26 @@ test.describe("detalles", () => {
     if (isMobile) return;
     await world.locator('[data-country="in"]').hover();
     await expect(world.locator(".peek")).toHaveText("India Kupos.cl");
+  });
+
+  test("las herramientas dicen para que se usan y se encienden por trabajo", async ({ page, isMobile }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const box = page.locator("#tools");
+    const all = await box.locator(".tool").count();
+    await expect(box.getByRole("status")).toHaveText(`${all} herramientas`);
+    const stripe = box.getByRole("button", { name: /^Stripe:/ });
+    if (isMobile) await stripe.tap();
+    else await stripe.hover();
+    await expect(box.locator(".peek")).toContainText("Map Posters");
+    const work = box.getByRole("button", { name: "Map Posters", exact: true });
+    await work.click();
+    await expect(work).toHaveAttribute("aria-pressed", "true");
+    await expect(stripe).toHaveAttribute("data-on", "true");
+    await expect(box.getByRole("button", { name: /^Tableau:/ })).toHaveAttribute("data-on", "false");
+    await expect(box.getByRole("status")).toHaveText(`${await box.locator('.tool[data-on="true"]').count()} de ${all}`);
+    await work.click();
+    await expect(box.getByRole("status")).toHaveText(`${all} herramientas`);
   });
 
   test("el contenido deja el mismo aire a los dos lados", async ({ page, isMobile }) => {

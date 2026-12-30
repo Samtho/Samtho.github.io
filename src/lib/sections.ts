@@ -8,6 +8,7 @@ export const SECTIONS = [
   "method",
   "mis-skills",
   "timeline",
+  "tools",
   "faq",
   "contact",
 ] as const;
