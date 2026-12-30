@@ -317,6 +317,7 @@ export type BadgeView = {
   number: string;
   photo: string;
   rows: Array<{ label: string; value: string }>;
+  linkedin: { url: string; handle: string };
   facts: string[];
   barcode: Barcode;
 };
@@ -339,6 +340,10 @@ export function badgeView(locale: Locale, labels: Dictionary["badge"], now: numb
       { label: labels.experience, value: fill(labels.years, { value: Math.floor((now - first) / 12) }) },
       { label: labels.base, value: profile.location[locale].split(",")[0] ?? "" },
     ],
+    linkedin: {
+      url: profile.linkedin,
+      handle: new URL(profile.linkedin).pathname.split("/").filter(Boolean).at(-1) ?? "",
+    },
     facts: badge.facts.map((fact) => fact[locale]),
     barcode: barcode(number),
   };

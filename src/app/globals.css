@@ -154,6 +154,8 @@ p { text-wrap: pretty; }
 :is(.btn, .link):hover .out { transform: translate(2px, -2px); }
 :is(.btn, .link):hover .jump { transform: translateY(3px); }
 :is(.btn, .link):hover .jump--up { transform: translateY(-3px); }
+.btn--icon { width: 48px; padding-inline: 0; justify-content: center; }
+.btn--icon svg { width: 19px; margin: 0; fill: currentColor; stroke: none; }
 .btn:hover { background: var(--deep); }
 .btn:active { transform: scale(0.97); }
 .btn.alt { background: var(--wash); color: var(--deep); }
@@ -900,6 +902,8 @@ blockquote p { text-indent: -0.44em; color: var(--deep); }
 .faq .fold { position: relative; }
 .cv__org { display: grid; align-items: center; }
 .cv__org > * { grid-area: 1 / 1; transition: opacity 0.25s var(--ease), translate 0.35s var(--ease); }
+/* Con un simbolo el nombre se corre 40px: ese hueco se guarda siempre, para no pisar la fecha. */
+.cv__org:has(img[data-symbol="true"]) > span { max-width: calc(100% - 40px); }
 .cv__org img { width: auto; max-width: 132px; height: 28px; object-fit: contain; object-position: 0 50%; opacity: 0; translate: 0 8px; }
 @media (hover: hover) {
   .fold:hover .cv__org:has(img) > span { opacity: 0; translate: 0 -8px; }

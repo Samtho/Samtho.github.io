@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { BadgeView } from "@/lib/view";
+import { OutArrow } from "./Arrow";
 
 type Props = { badge: BadgeView; dictionary: Dictionary["badge"] };
 
@@ -43,7 +44,7 @@ export function Badge({ badge, dictionary }: Props) {
   }
 
   function onCardClick(event: MouseEvent) {
-    // El enlace del reverso va a su sitio, no gira el carnet.
+    // Los enlaces van a su sitio, no giran el carnet.
     if (event.target instanceof Element && event.target.closest("a")) return;
     flip();
   }
@@ -103,6 +104,15 @@ export function Badge({ badge, dictionary }: Props) {
                       <dd className="num">{row.value}</dd>
                     </div>
                   ))}
+                  <div>
+                    <dt>LinkedIn</dt>
+                    <dd className="num">
+                      <a className="link" href={badge.linkedin.url} target="_blank" rel="noreferrer">
+                        {badge.linkedin.handle}
+                        <OutArrow />
+                      </a>
+                    </dd>
+                  </div>
                 </dl>
                 <div className="badge__foot" aria-hidden="true">
                   <div>

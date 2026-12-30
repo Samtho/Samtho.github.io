@@ -18,7 +18,7 @@ import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
 import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews, toolboxView, worldView } from "@/lib/view";
 import { Achievements } from "./Achievements";
-import { JumpArrow } from "./Arrow";
+import { JumpArrow, LinkedInIcon } from "./Arrow";
 import { Badge } from "./Badge";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
@@ -73,6 +73,9 @@ export function Portfolio({ locale }: Props) {
               <a className="btn alt" href="#apps">
                 {t.hero.viewProjects}
                 <JumpArrow />
+              </a>
+              <a className="btn alt btn--icon" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedInIcon />
               </a>
             </div>
           </div>

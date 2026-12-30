@@ -146,7 +146,8 @@ movimiento reducido. Sam lo pidió. Las mayúsculas y las cifras del carnet imit
 el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
 que no se ve queda `inert`. Se inclina hacia el puntero y el brillo y el sello lo siguen. La experiencia y el número salen del primer trabajo de
 `timeline.ts`. El código de barras es Code 39 de verdad (`lib/barcode.ts`). Nunca lleva
-nada que sugiera búsqueda de empleo, ni teléfono.
+nada que sugiera búsqueda de empleo, ni teléfono. Lleva el enlace a LinkedIn, que también está en la portada. Sam quiere sus
+esquinas así de redondas, aunque una tarjeta real las tenga menos.
 
 ### Los logos del dial (`public/logos/`)
 

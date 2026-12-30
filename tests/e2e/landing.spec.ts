@@ -100,6 +100,38 @@ test.describe("carnet", () => {
     await expect(card).toHaveAttribute("data-flipped", "true");
   });
 
+  test("LinkedIn esta en la portada y en el carnet, y abrirlo no gira el carnet", async ({ page, context }) => {
+    await context.route("https://www.linkedin.com/**", (route) => route.fulfill({ body: "ok" }));
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const url = "https://www.linkedin.com/in/ortegasamuel";
+    await expect(page.locator("#overview").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", url);
+    const link = page.locator(".badge__face").first().getByRole("link", { name: "ortegasamuel" });
+    await expect(link).toHaveAttribute("href", url);
+    const [popup] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    await popup.close();
+    await expect(page.locator(".badge__card")).toHaveAttribute("data-flipped", "false");
+  });
+
+  test("al pasar por un puesto, el nombre de la empresa no pisa la fecha", async ({ page, isMobile }) => {
+    test.skip(isMobile, "sin raton en movil");
+    await page.emulateMedia(calm);
+    for (const width of [1470, 1280, 1024]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const rows = page.locator("#timeline .fold:has(img[data-symbol='true'])");
+      expect(await rows.count()).toBeGreaterThan(0);
+      for (const row of await rows.all()) {
+        await row.locator(".cv__row").hover();
+        const name = row.locator(".cv__org > span");
+        await expect(name).toHaveCSS("translate", "40px");
+        const org = await name.boundingBox();
+        const date = await row.locator(".cv__row > .num").boundingBox();
+        expect(org && date && org.x + org.width <= date.x, `${width}: ${await name.textContent()}`).toBe(true);
+      }
+    }
+  });
+
   test("el enlace del reverso lleva al contacto sin girarlo", async ({ page }) => {
     await page.emulateMedia(calm);
     await page.goto("/");
