@@ -8,7 +8,7 @@ import type { ToolboxView } from "@/lib/view";
 
 type Props = ToolboxView & { dictionary: Dictionary["tools"]; mark: ReactNode };
 
-type Peek = { id: string; x: number; y: number };
+type Peek = { id: string; x: number; y: number; end: boolean };
 
 /**
  * Las herramientas, agrupadas por lo que Sam hace con ellas. En reposo todos los
@@ -40,12 +40,18 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
   const shown = tools.find((tool) => tool.id === peek?.id);
   const lit = work ? tools.filter((tool) => tool.works.includes(work)).length : tools.length;
 
-  /** Coloca la etiqueta sobre el centro del logo, medida desde el tablero. */
+  /** La etiqueta nace en el borde de la herramienta: el izquierdo o, en la mitad derecha, el derecho. */
   function open(id: string, node: HTMLElement) {
     const board = boardRef.current?.getBoundingClientRect();
     if (!board) return;
     const box = node.getBoundingClientRect();
-    setPeek({ id, x: box.left + box.width / 2 - board.left, y: box.top - board.top });
+    const end = box.left + box.width / 2 > board.left + board.width / 2;
+    setPeek({ id, x: end ? board.right - box.right : box.left - board.left, y: box.top - board.top, end });
+  }
+
+  /** Cada herramienta cierra solo la suya: al bajar con el teclado, el raton quieto no borra la nueva. */
+  function close(id: string) {
+    setPeek((current) => (current?.id === id ? null : current));
   }
 
   return (
@@ -53,7 +59,9 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
       {mark}
       <div className="head">
         <h2 id="tools-title">{dictionary.title}</h2>
-        <p>{dictionary.lead}</p>
+        <p>
+          {dictionary.lead} <span className="works__lead">{dictionary.leadWork}</span>
+        </p>
       </div>
       <div className="works" role="group" aria-label={dictionary.pick}>
         {works.map((item) => (
@@ -90,15 +98,15 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
                       if (event.pointerType === "mouse") open(tool.id, event.currentTarget);
                     }}
                     onPointerLeave={(event) => {
-                      if (event.pointerType === "mouse") setPeek(null);
+                      if (event.pointerType === "mouse") close(tool.id);
                     }}
                     onFocus={(event) => open(tool.id, event.currentTarget)}
-                    onBlur={() => setPeek(null)}
+                    onBlur={() => close(tool.id)}
                     onClick={(event) => open(tool.id, event.currentTarget)}
                   >
                     <span className="tool__logo">
-                      <img src={`/tools/${tool.id}.svg`} alt="" width={44} height={44} loading="lazy" />
-                      <img className="tool__colour" src={`/tools/${tool.id}.svg`} alt="" width={44} height={44} loading="lazy" />
+                      <img src={`/tools/${tool.id}.svg`} alt="" width={24} height={24} loading="lazy" />
+                      <img className="tool__colour" src={`/tools/${tool.id}.svg`} alt="" width={24} height={24} loading="lazy" />
                     </span>
                     {tool.name}
                   </button>
@@ -112,6 +120,7 @@ export function Toolbox({ groups, works, dictionary, mark }: Props) {
             key={shown.id}
             className="peek tools__peek"
             aria-hidden="true"
+            data-end={peek.end}
             style={{ "--x": `${peek.x}px`, "--y": `${peek.y}px` } as CSSProperties}
           >
             {shown.use}

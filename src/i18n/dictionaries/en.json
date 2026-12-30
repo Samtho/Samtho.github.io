@@ -212,7 +212,8 @@
   },
   "tools": {
     "title": "My toolbox",
-    "lead": "Tap one and I will tell you what I use it for. Or pick a project and the ones I used light up.",
+    "lead": "Tap one and I will tell you what I use it for.",
+    "leadWork": "Or pick a project and the ones I used light up.",
     "pick": "Pick a project",
     "all": "{n} tools",
     "some": "{n} of {total}"

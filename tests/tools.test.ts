@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { publicProjects } from "@/data/projects";
 import { toolGroups, toolWorks } from "@/data/tools";
@@ -9,6 +9,10 @@ describe("herramientas", () => {
   it("cada una tiene su logo y no sobra ninguno", () => {
     expect(tools.filter((tool) => !existsSync(`public/tools/${tool.id}.svg`))).toEqual([]);
     expect(readdirSync("public/tools").sort()).toEqual(tools.map((tool) => `${tool.id}.svg`).sort());
+  });
+
+  it("ningun logo pesa mas de 12 KB", () => {
+    expect(readdirSync("public/tools").filter((file) => statSync(`public/tools/${file}`).size > 12_288)).toEqual([]);
   });
 
   it("no se repiten", () => {

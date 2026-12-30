@@ -168,10 +168,12 @@ empleador. La lista de nombres dice lo mismo que el mapa, para teclado y teléfo
 
 ### La caja de herramientas (`src/data/tools.ts`)
 
-Solo entra lo que tiene fuente: CV, programa del máster, posts de Sam o el código de la app. `works` dice en qué trabajos
+Solo entra lo que tiene fuente: CV, programa del máster, posts de Sam, el código de la app o lo que él confirma. `works` dice en qué trabajos
 se usó cada una y un test lo cruza con el `stack` de `projects.ts`. En reposo todos los logos van en el azul de la página;
-el color aparece al tocarlos. Vienen de SVG Logos y Simple Icons (CC0) y Devicon (MIT), en `public/tools/<id>.svg`.
-Sin barras ni niveles de dominio: no se pueden defender en una entrevista.
+el color aparece al tocarlos. Vienen de SVG Logos y Simple Icons (CC0) y Devicon (MIT), y el de Excel de VSCode Icons (MIT), en `public/tools/<id>.svg`.
+Sin barras ni niveles de dominio: no se pueden defender en una entrevista. Sam la quiere corta: en escritorio cabe
+entera en una pantalla, con el nombre siempre a la vista. Tableau quedó fuera porque casi no lo usó.
+En el teléfono no se elige trabajo, porque encendería logos fuera de la vista.
 
 ### Los logros (`src/data/achievements.ts`)
 

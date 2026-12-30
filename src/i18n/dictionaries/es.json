@@ -212,7 +212,8 @@
   },
   "tools": {
     "title": "Mi caja de herramientas",
-    "lead": "Toca una y te cuento para qué la uso. O elige un trabajo y se encienden las que usé.",
+    "lead": "Toca una y te cuento para qué la uso.",
+    "leadWork": "O elige un trabajo y se encienden las que usé.",
     "pick": "Elige un trabajo",
     "all": "{n} herramientas",
     "some": "{n} de {total}"

@@ -533,21 +533,57 @@ test.describe("detalles", () => {
     await expect(world.locator(".peek")).toHaveText("India Kupos.cl");
   });
 
+  test("la caja de herramientas cabe en una pantalla de portatil y ningun logo se aplasta", async ({ page }) => {
+    for (const width of [1440, 1200, 820, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const box = await page.locator("#tools").evaluate((node) => ({
+        height: node.getBoundingClientRect().height,
+        squeezed: [...node.querySelectorAll(".tool__logo")].filter((logo) => logo.clientWidth !== 24).length,
+        outside: [...node.querySelectorAll(".tool")].filter((tool) => tool.getBoundingClientRect().right > innerWidth).length,
+      }));
+      expect(box.squeezed, `${width}`).toBe(0);
+      expect(box.outside, `${width}`).toBe(0);
+      if (width >= 1200) expect(box.height, `${width}`).toBeLessThan(860);
+    }
+  });
+
+  test("ninguna etiqueta de las herramientas se sale de la pantalla", async ({ page }) => {
+    await page.emulateMedia(calm);
+    for (const width of [1280, 820, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const tools = page.locator("#tools .tool");
+      await tools.first().click();
+      // El raton fuera: al desplazarse la pagina entraria en otra herramienta.
+      await page.mouse.move(0, 0);
+      await tools.last().focus();
+      for (let i = 0; i < (await tools.count()); i += 1) {
+        await tools.nth(i).focus();
+        await expect(tools.nth(i)).toBeFocused();
+        const box = await page.locator("#tools .peek").boundingBox();
+        expect(box && box.x >= 0 && box.x + box.width <= width, `${width}, ${i}`).toBe(true);
+      }
+    }
+  });
+
   test("las herramientas dicen para que se usan y se encienden por trabajo", async ({ page, isMobile }) => {
     await page.emulateMedia(calm);
     await page.goto("/");
     const box = page.locator("#tools");
     const all = await box.locator(".tool").count();
-    await expect(box.getByRole("status")).toHaveText(`${all} herramientas`);
+    if (!isMobile) await expect(box.getByRole("status")).toHaveText(`${all} herramientas`);
     const stripe = box.getByRole("button", { name: /^Stripe:/ });
     if (isMobile) await stripe.tap();
     else await stripe.hover();
     await expect(box.locator(".peek")).toContainText("Map Posters");
+    // En el telefono no se elige trabajo: encenderia logos fuera de la vista.
+    if (isMobile) return;
     const work = box.getByRole("button", { name: "Map Posters", exact: true });
     await work.click();
     await expect(work).toHaveAttribute("aria-pressed", "true");
     await expect(stripe).toHaveAttribute("data-on", "true");
-    await expect(box.getByRole("button", { name: /^Tableau:/ })).toHaveAttribute("data-on", "false");
+    await expect(box.getByRole("button", { name: /^Figma:/ })).toHaveAttribute("data-on", "false");
     await expect(box.getByRole("status")).toHaveText(`${await box.locator('.tool[data-on="true"]').count()} de ${all}`);
     await work.click();
     await expect(box.getByRole("status")).toHaveText(`${all} herramientas`);

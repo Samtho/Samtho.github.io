@@ -3,7 +3,7 @@ import { toolGroupSchema, type ToolGroup, type ToolWork } from "./schema";
 
 /**
  * Las herramientas de Sam. Cada una tiene fuente: su CV, el programa del
- * master, sus posts o el codigo de la app donde se usa. `works` dice en cuales
+ * master, sus posts, el codigo de la app donde se usa o lo que el mismo confirmo. `works` dice en cuales
  * de estos trabajos esta; si no se puede probar, se deja vacio.
  * El logo es public/tools/<id>.svg.
  */
@@ -22,6 +22,30 @@ export const toolGroups: ToolGroup[] = z.array(toolGroupSchema).parse([
         id: "confluence",
         name: "Confluence",
         use: { es: "Documentar decisiones y acuerdos", en: "Document decisions and agreements" },
+        works: [],
+      },
+      {
+        id: "notion",
+        name: "Notion",
+        use: { es: "Organizar mis estudios durante el MBA", en: "Organise my studies during the MBA" },
+        works: [],
+      },
+      {
+        id: "figma",
+        name: "Figma",
+        use: { es: "Pantallas y prototipos, sobre todo en Giunti", en: "Screens and prototypes, mostly at Giunti" },
+        works: [],
+      },
+      {
+        id: "excel",
+        name: "Excel",
+        use: { es: "Lo uso a diario", en: "I use it every day" },
+        works: [],
+      },
+      {
+        id: "postman",
+        name: "Postman",
+        use: { es: "Probar APIs, sobre todo en las integraciones de Kupos", en: "Test APIs, mostly for the integrations at Kupos" },
         works: [],
       },
       {
@@ -85,12 +109,6 @@ export const toolGroups: ToolGroup[] = z.array(toolGroupSchema).parse([
         works: ["panoplia", "master"],
       },
       {
-        id: "tableau",
-        name: "Tableau",
-        use: { es: "Visualización, en el máster", en: "Visualisation, during the master's" },
-        works: ["master"],
-      },
-      {
         id: "azure",
         name: "Azure",
         use: { es: "La arquitectura en la nube del proyecto de máster", en: "The cloud architecture of my master's project" },
@@ -112,7 +130,37 @@ export const toolGroups: ToolGroup[] = z.array(toolGroupSchema).parse([
         id: "claude",
         name: "Claude",
         use: { es: "Mi día a día: skills propias y construcción de apps", en: "My daily driver: my own skills and building apps" },
-        works: ["site"],
+        works: ["site", "master"],
+      },
+      {
+        id: "chatgpt",
+        name: "ChatGPT",
+        use: { es: "En el máster. Jano usa un modelo de OpenAI", en: "During the master's. Jano runs on an OpenAI model" },
+        works: ["jano", "master"],
+      },
+      {
+        id: "gemini",
+        name: "Gemini",
+        use: { es: "En el máster y en el probador de Aura Closet", en: "During the master's and in the Aura Closet fitting room" },
+        works: ["aura-closet", "master"],
+      },
+      {
+        id: "notebooklm",
+        name: "NotebookLM",
+        use: { es: "Estudiar muchas fuentes a la vez", en: "Study many sources at once" },
+        works: ["master"],
+      },
+      {
+        id: "kimi",
+        name: "Kimi",
+        use: { es: "Hacer presentaciones", en: "Make presentations" },
+        works: ["master"],
+      },
+      {
+        id: "grok",
+        name: "Grok",
+        use: { es: "Otra de las que usé en el máster", en: "Another one I used during the master's" },
+        works: ["master"],
       },
       {
         id: "mcp",
@@ -121,28 +169,10 @@ export const toolGroups: ToolGroup[] = z.array(toolGroupSchema).parse([
         works: [],
       },
       {
-        id: "openai",
-        name: "OpenAI",
-        use: { es: "ChatGPT y el modelo que usa Jano", en: "ChatGPT and the model Jano runs on" },
-        works: ["jano", "master"],
-      },
-      {
-        id: "gemini",
-        name: "Gemini",
-        use: { es: "El probador de Aura Closet", en: "The fitting room in Aura Closet" },
-        works: ["aura-closet"],
-      },
-      {
         id: "n8n",
         name: "n8n",
         use: { es: "Los flujos que mueven Jano por dentro", en: "The flows that run Jano on the inside" },
         works: ["jano"],
-      },
-      {
-        id: "notebooklm",
-        name: "NotebookLM",
-        use: { es: "Estudiar muchas fuentes a la vez", en: "Study many sources at once" },
-        works: [],
       },
     ],
   },
