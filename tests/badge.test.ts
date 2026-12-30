@@ -7,12 +7,14 @@ const at = (year: number, month: number) => year * 12 + month - 1;
 
 describe("carnet", () => {
   it("cuenta la experiencia desde el primer trabajo", () => {
-    const { rows } = badgeView("es", getDictionary("es").badge, at(2026, 12));
-    expect(rows.map((row) => row.value)).toEqual(["SO-2013", "Producto", "13 años", "Madrid"]);
+    const { rows, number } = badgeView("es", getDictionary("es").badge, at(2026, 12));
+    expect(rows.map((row) => row.value)).toEqual(["Producto", "13 años", "Madrid"]);
+    // El numero solo va bajo el codigo de barras.
+    expect(number).toBe("SO-2013");
   });
 
   it("no suma el anio hasta que se cumple", () => {
-    const years = (now: number) => badgeView("en", getDictionary("en").badge, now).rows[2]?.value;
+    const years = (now: number) => badgeView("en", getDictionary("en").badge, now).rows[1]?.value;
     expect(years(at(2027, 6))).toBe("13 years");
     expect(years(at(2027, 7))).toBe("14 years");
   });
