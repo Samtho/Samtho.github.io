@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { Evidence } from "@/lib/view";
@@ -9,10 +9,11 @@ import type { Evidence } from "@/lib/view";
 type Props = {
   items: Evidence[];
   dictionary: Dictionary["capabilities"];
+  mark: ReactNode;
 };
 
 /** Una frase con una palabra que se cambia. Debajo, las pruebas de esa palabra. */
-export function Capabilities({ items, dictionary }: Props) {
+export function Capabilities({ items, dictionary, mark }: Props) {
   const [tag, setTag] = useState(items[0]?.tag);
   const current = items.find((item) => item.tag === tag) ?? items[0];
   if (!current) return null;
@@ -28,6 +29,7 @@ export function Capabilities({ items, dictionary }: Props) {
 
   return (
     <section id="capabilities" className="wrap block" aria-labelledby="cap-title">
+      {mark}
       <h2 id="cap-title" className="phrase">
         {dictionary.before} <span className="hl">{current.label}</span>
       </h2>

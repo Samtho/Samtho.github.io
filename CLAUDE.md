@@ -142,7 +142,7 @@ la actual sale de un original de 200 px.
 Cuelga de una cinta con el nombre, que corre sin parar salvo con el puntero encima o con
 movimiento reducido. Sam lo pidió. Las mayúsculas y las cifras del carnet imitan
 el objeto: son la excepción a las reglas de diseño. Se gira al tocarlo o con el botón; la cara
-que no se ve queda `inert`. La experiencia y el número salen del primer trabajo de
+que no se ve queda `inert`. Se inclina hacia el puntero y el brillo y el sello lo siguen. La experiencia y el número salen del primer trabajo de
 `timeline.ts`. El código de barras es Code 39 de verdad (`lib/barcode.ts`). Nunca lleva
 nada que sugiera búsqueda de empleo, ni teléfono.
 
@@ -162,6 +162,9 @@ son del 30 de diciembre de 2026.
 
 Son tarjetas en una pista que se recorre de lado, con botones, arrastrando o con el dedo. La
 rueda vertical nunca mueve la pista: Sam lo vio en otra web y le resultó raro.
+
+Los iconos (`AchievementIcon.tsx`) están hechos por piezas: las que llevan `data-move` se animan al pasar por la
+tarjeta, o al activarse donde no hay ratón.
 
 ### El mapa (`src/data/map.ts`)
 
@@ -268,16 +271,22 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 - **Fondo blanco, siempre.** Sin tema oscuro, aunque el sistema lo pida.
 - **Un solo tono, 262.** Texto, fondos, sombras y acento cambian de luminosidad o
   croma, nunca de tono. Las sombras van teñidas.
-- **Onest** para todo y **JetBrains Mono** para cifras y fechas, con cero cruzado.
+- **Onest** para todo y **JetBrains Mono** para cifras y fechas, con cero cruzado. Las cifras grandes de los logros
+  van en Onest: la monoespaciada abre un hueco en "4.600".
   Nada por debajo de peso 400.
-- Pocas líneas: se separa con espacio y fondos, no con filetes ni bordes.
+- El acento es el azul marino del carnet (`--blue`). `--mid` es para lo secundario. Sam prefiere la calma: nada de
+  colores estruendosos.
+- Líneas finas (`--line`) para separar: la raya numerada que abre cada sección (`SectionMark.tsx`), las filas del carnet y
+  las listas. Una línea separa, nunca decora.
+- El nivel se nota en los detalles: algo que aparece al detenerse, un icono que se mueve, una flecha que avanza. Nada
+  importante depende de pasar el ratón: en un teléfono se entiende igual.
 - El resaltado sobresale del texto y va detrás de las letras. Las comillas cuelgan.
 - El texto de un botón nunca se parte. La página nunca se desplaza de lado, desde 320px. Solo lo hace la pista de los logros.
 - El anillo de foco no se quita nunca. Los estados se dicen con palabras.
 - Degradados con curva. Lo que se solapa se funde como un grupo.
 - `svh` para alturas. Animaciones por encima de 24 fps y `prefers-reduced-motion`.
-- Fuera: numeración 01, 02, 03, etiquetas en mayúsculas sobre los títulos y
-  palabras en cursiva en los titulares.
+- Fuera: etiquetas en mayúsculas sobre los títulos y palabras en cursiva en los
+  titulares. La numeración vive solo en la raya de sección y en el reverso del carnet.
 
 ## Huecos pendientes
 

@@ -21,6 +21,17 @@
     "method": "How I work",
     "timeline": "Track record"
   },
+  "marks": {
+    "about": "About me",
+    "achievements": "Achievements",
+    "apps": "Projects",
+    "capabilities": "Expertise",
+    "method": "Method",
+    "mis-skills": "AI skills",
+    "timeline": "Career",
+    "faq": "Questions",
+    "contact": "Contact"
+  },
   "companion": {
     "label": "Photo of Samuel Ortega. Write to me",
     "hints": {
@@ -227,5 +238,9 @@
     "ai": "applied AI",
     "agile": "agile",
     "stakeholders": "stakeholders"
+  },
+  "footer": {
+    "time": "Time in Madrid",
+    "top": "Back to top"
   }
 }

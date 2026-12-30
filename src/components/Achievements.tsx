@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { fill } from "@/lib/text";
 import type { AchievementView } from "@/lib/view";
 import { AchievementIcon } from "./AchievementIcon";
-import { Arrow } from "./Arrow";
+import { Arrow, OutArrow } from "./Arrow";
 
 type Props = {
   items: AchievementView[];
   dictionary: Dictionary["achievements"];
+  mark: ReactNode;
 };
 
 /** Menos de esto es un clic con el pulso temblando, no un arrastre. */
@@ -19,7 +20,7 @@ const DRAG = 6;
  * Tarjetas que se recorren de lado, sin secuestrar el scroll de la pagina: con
  * los botones, arrastrando, con el dedo o tocando la que se quiere ver.
  */
-export function Achievements({ items, dictionary }: Props) {
+export function Achievements({ items, dictionary, mark }: Props) {
   const [index, setIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
@@ -90,6 +91,7 @@ export function Achievements({ items, dictionary }: Props) {
 
   return (
     <section id="achievements" className="wrap block" aria-labelledby="achievements-title">
+      {mark}
       <div className="deck">
         <div className="deck__head">
           <h2 id="achievements-title">{dictionary.title}</h2>
@@ -130,10 +132,11 @@ export function Achievements({ items, dictionary }: Props) {
                   {item.proof ? (
                     <a className="link" href={item.proof.url} target="_blank" rel="noreferrer">
                       {item.proof.label}
+                      <OutArrow />
                     </a>
                   ) : null}
                 </div>
-                <p className="deck__figure num">
+                <p className="deck__figure">
                   {item.figure}
                   {item.unit ? <span>{item.unit}</span> : null}
                 </p>

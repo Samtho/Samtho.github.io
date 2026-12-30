@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
 import { metrics } from "@/data/metrics";
@@ -12,17 +13,21 @@ import { hasCv } from "@/lib/assets";
 import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
+import { SECTIONS, type SectionId } from "@/lib/sections";
 import { fill } from "@/lib/text";
 import { achievementViews, appViews, badgeView, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
 import { Achievements } from "./Achievements";
+import { JumpArrow } from "./Arrow";
 import { Badge } from "./Badge";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
 import { Contact } from "./Contact";
 import { Dial } from "./Dial";
+import { MadridClock } from "./MadridClock";
 import { Nav } from "./Nav";
 import { ProductMap } from "./ProductMap";
 import { Projects } from "./Projects";
+import { SectionMark } from "./SectionMark";
 import { SkillDemo } from "./SkillDemo";
 
 type Props = { locale: Locale };
@@ -34,6 +39,10 @@ export function Portfolio({ locale }: Props) {
   const month = today.getFullYear() * 12 + today.getMonth();
   const segments = buildSegments(timeline, month);
   const [skills, integrations] = projectsByGroup("ai");
+  // La portada no lleva marca: por eso "about" es la 1.
+  const mark = (id: Exclude<SectionId, "overview">) => (
+    <SectionMark number={SECTIONS.indexOf(id)} label={t.marks[id]} />
+  );
 
   return (
     // El lang va aqui ademas de en <html>, porque las dos rutas comparten layout.
@@ -60,6 +69,7 @@ export function Portfolio({ locale }: Props) {
               </a>
               <a className="btn alt" href="#apps">
                 {t.hero.viewProjects}
+                <JumpArrow />
               </a>
             </div>
           </div>
@@ -75,6 +85,7 @@ export function Portfolio({ locale }: Props) {
         </div>
 
         <section id="about" className="wrap block about" aria-labelledby="about-title">
+          {mark("about")}
           <h2 id="about-title">{t.about.title}</h2>
           <Badge badge={badgeView(locale, t.badge, month)} dictionary={t.badge} />
           <div className="about__bio">
@@ -101,11 +112,12 @@ export function Portfolio({ locale }: Props) {
           </ul>
         </section>
 
-        <Achievements items={achievementViews(locale)} dictionary={t.achievements} />
-        <Projects apps={appViews(locale)} dictionary={t.apps} />
-        <Capabilities items={evidence(locale, t)} dictionary={t.capabilities} />
+        <Achievements items={achievementViews(locale)} dictionary={t.achievements} mark={mark("achievements")} />
+        <Projects apps={appViews(locale)} dictionary={t.apps} mark={mark("apps")} />
+        <Capabilities items={evidence(locale, t)} dictionary={t.capabilities} mark={mark("capabilities")} />
 
         <section id="method" className="wrap block" aria-labelledby="method-title">
+          {mark("method")}
           <h2 id="method-title">{t.method.title}</h2>
           <blockquote>
             <p>“{t.method.quote}”</p>
@@ -122,6 +134,7 @@ export function Portfolio({ locale }: Props) {
         </section>
 
         <section id="mis-skills" className="wrap block" aria-labelledby="system-title">
+          {mark("mis-skills")}
           <div className="head">
             <h2 id="system-title">{t.system.title}</h2>
             <p>{t.system.lead}</p>
@@ -152,6 +165,7 @@ export function Portfolio({ locale }: Props) {
         </section>
 
         <section id="timeline" className="wrap block" aria-labelledby="timeline-title">
+          {mark("timeline")}
           <h2 id="timeline-title">{t.timeline.title}</h2>
           {(["work", "education", "certification"] as const).map((kind) => (
             <div key={kind} className="cv">
@@ -170,6 +184,7 @@ export function Portfolio({ locale }: Props) {
         </section>
 
         <section id="faq" className="wrap block faq" aria-labelledby="faq-title">
+          {mark("faq")}
           <h2 id="faq-title">{t.faq.title}</h2>
           <div>
             {faq.map((item) => (
@@ -191,8 +206,20 @@ export function Portfolio({ locale }: Props) {
           formKey={profile.formKey}
           cv={hasCv ? profile.cvPath : undefined}
           dictionary={t.contact}
+          mark={mark("contact")}
         />
       </main>
+
+      <footer className="wrap foot">
+        <p>{profile.name}</p>
+        <p>
+          {t.footer.time} <MadridClock locale={locale} />
+        </p>
+        <a className="link" href="#overview">
+          {t.footer.top}
+          <JumpArrow up />
+        </a>
+      </footer>
     </div>
   );
 }
@@ -231,7 +258,10 @@ function CvEntry({ entry, locale, dictionary }: CvEntryProps) {
   const row = (
     <span className="cv__row">
       <strong>{entry.role[locale]}</strong>
-      <span>{entry.org}</span>
+      <span className="cv__org">
+        <span>{entry.org}</span>
+        {entry.orgLogo ? <img {...entry.orgLogo} data-symbol={entry.orgLogo.width === entry.orgLogo.height} alt="" loading="lazy" /> : null}
+      </span>
       <span className="num">{range}</span>
     </span>
   );

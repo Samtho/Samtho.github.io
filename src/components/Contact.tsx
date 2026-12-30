@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { OutArrow } from "./Arrow";
 import { ContactForm } from "./ContactForm";
 import { Wave } from "./Wave";
 
@@ -13,11 +14,12 @@ type Props = {
   cv?: string;
   formKey?: string;
   dictionary: Dictionary["contact"];
+  mark: ReactNode;
 };
 
 type CopyState = "copy" | "copied" | "copyFailed";
 
-export function Contact({ email, linkedin, github, cv, formKey, dictionary }: Props) {
+export function Contact({ email, linkedin, github, cv, formKey, dictionary, mark }: Props) {
   const [copy, setCopy] = useState<CopyState>("copy");
   const [near, setNear] = useState(false);
   const [open, setOpen] = useState(false);
@@ -59,6 +61,7 @@ export function Contact({ email, linkedin, github, cv, formKey, dictionary }: Pr
 
   return (
     <section id="contact" ref={sectionRef} className="wrap contact" aria-labelledby="contact-title">
+      {mark}
       <div className="contact__card">
         <Wave clarity={near ? 1 : 0} pitch={5} />
         <h2 id="contact-title">{dictionary.title}</h2>
@@ -80,9 +83,11 @@ export function Contact({ email, linkedin, github, cv, formKey, dictionary }: Pr
           </button>
           <a className="btn alt" href={linkedin} target="_blank" rel="noreferrer">
             LinkedIn
+            <OutArrow />
           </a>
           <a className="btn alt" href={github} target="_blank" rel="noreferrer">
             GitHub
+            <OutArrow />
           </a>
           {cv ? (
             <a className="btn alt" href={cv} download>

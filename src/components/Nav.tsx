@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { Companion } from "./Companion";
+import { useSection } from "./useSection";
 
 type Props = {
   locale: Locale;
@@ -16,11 +17,30 @@ const LINKS = ["about", "achievements", "apps", "method", "timeline"] as const;
 
 export function Nav({ locale, name, photo, dictionary }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const linksRef = useRef<HTMLElement>(null);
+  const section = useSection();
   const target = locale === "es" ? localePath.en : localePath.es;
   const { nav, contact } = dictionary;
 
+  // La marca se desliza hasta el enlace de la seccion que se esta leyendo.
+  useEffect(() => {
+    const row = linksRef.current;
+    if (!row) return;
+    function place() {
+      const link = row?.querySelector<HTMLElement>('[aria-current="true"]');
+      row?.style.setProperty("--on", link?.offsetWidth ? "1" : "0");
+      if (!row || !link?.offsetWidth) return;
+      row.style.setProperty("--at", `${link.offsetLeft}px`);
+      row.style.setProperty("--wide", `${link.offsetWidth}px`);
+    }
+    place();
+    const resize = new ResizeObserver(place);
+    resize.observe(row);
+    return () => resize.disconnect();
+  }, [section]);
+
   const links = LINKS.map((id) => (
-    <a key={id} href={`#${id}`} onClick={() => menuRef.current?.hidePopover()}>
+    <a key={id} href={`#${id}`} aria-current={id === section ? "true" : undefined} onClick={() => menuRef.current?.hidePopover()}>
       {nav[id]}
     </a>
   ));
@@ -32,7 +52,7 @@ export function Nav({ locale, name, photo, dictionary }: Props) {
         <a className="nav__name" href="#overview">
           {name}
         </a>
-        <nav className="nav__links" aria-label={nav.label}>
+        <nav className="nav__links" ref={linksRef} aria-label={nav.label}>
           {links}
         </nav>
         <div className="nav__acts">

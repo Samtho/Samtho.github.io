@@ -5,14 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { follow, readProgress, settled, type Spring } from "@/lib/follow";
 import { onSkill, type Skill } from "@/lib/skill";
+import { useSection } from "./useSection";
 
 type Props = {
   /** Retrato recortado, con fondo transparente. */
   photo: string;
   dictionary: Dictionary["companion"];
 };
-
-type Section = keyof Dictionary["companion"]["hints"] | "mis-skills";
 
 /** Lo que se agita la senal: 0 es quieta, 1 es ruido completo. */
 const LOUD = 2600;
@@ -26,29 +25,12 @@ const LOUD = 2600;
 export function Companion({ photo, dictionary }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLCanvasElement>(null);
-  const [section, setSection] = useState<Section>("overview");
+  const section = useSection();
   const [skill, setSkill] = useState<Skill>("detector");
   const hint = section === "mis-skills" ? dictionary.skills[skill] : dictionary.hints[section];
 
   // En las skills el consejo depende de cual este abierta.
   useEffect(() => onSkill(setSkill), []);
-
-  useEffect(() => {
-    // Una linea a media pantalla: manda la seccion que la cruza.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setSection(entry.target.id as Section);
-        }
-      },
-      { rootMargin: "-45% 0px -55% 0px" },
-    );
-    for (const id of [...Object.keys(dictionary.hints), "mis-skills"]) {
-      const node = document.getElementById(id);
-      if (node) observer.observe(node);
-    }
-    return () => observer.disconnect();
-  }, [dictionary.hints]);
 
   useEffect(() => {
     const root = rootRef.current;

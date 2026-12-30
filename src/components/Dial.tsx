@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { centerOf, tune, type Segment } from "@/lib/dial";
 import type { Station } from "@/lib/view";
@@ -17,6 +17,9 @@ type Props = {
 /** Lo que tarda el dial en recorrer la trayectoria al abrir la pagina. */
 const SWEEP_MS = 3200;
 
+/** Medio ancho del mando: en los extremos, su centro no llega al borde. */
+const THUMB = 8;
+
 /** Anios que se rotulan bajo el dial. */
 const YEARS = [2014, 2017, 2020, 2023, 2026];
 
@@ -28,6 +31,7 @@ export function Dial({ stations, segments, dictionary }: Props) {
   const min = segments[0]?.from ?? 0;
   const max = segments.at(-1)?.to ?? 0;
   const [month, setMonth] = useState(max);
+  const [peek, setPeek] = useState<number | null>(null);
   const sweepRef = useRef(0);
 
   const { index, clarity } = tune(month, segments);
@@ -63,6 +67,20 @@ export function Dial({ stations, segments, dictionary }: Props) {
     cancelAnimationFrame(sweepRef.current);
     setMonth(value);
   }
+
+  // Con el raton encima se ve que etapa hay ahi, sin mover el dial.
+  function onPointerMove(event: PointerEvent<HTMLInputElement>) {
+    if (event.pointerType !== "mouse" || event.buttons > 0) return setPeek(null);
+    const box = event.currentTarget.getBoundingClientRect();
+    const share = (event.clientX - box.left - THUMB) / (box.width - THUMB * 2);
+    const near = tune(min + Math.min(1, Math.max(0, share)) * (max - min), segments).index;
+    setPeek(near === index ? null : near);
+  }
+
+  const peeked = peek === null ? undefined : segments[peek];
+  const hinted = peek === null ? undefined : stations[peek];
+  const years: number[] = [];
+  for (let year = Math.ceil(min / 12); year * 12 <= max; year += 1) years.push(year);
 
   return (
     <section className="dial" aria-labelledby="dial-title">
@@ -140,6 +158,7 @@ export function Dial({ stations, segments, dictionary }: Props) {
               <span
                 key={segment.id}
                 data-on={position === index}
+                data-near={position === peek}
                 style={{ flexGrow: segment.to - segment.from + 1 }}
               />
             ))}
@@ -154,21 +173,33 @@ export function Dial({ stations, segments, dictionary }: Props) {
             aria-valuetext={
               active ? `${active.role}, ${active.org}, ${active.range}` : undefined
             }
-            onPointerDown={() => cancelAnimationFrame(sweepRef.current)}
+            onPointerDown={() => {
+              cancelAnimationFrame(sweepRef.current);
+              setPeek(null);
+            }}
+            onPointerMove={onPointerMove}
+            onPointerLeave={() => setPeek(null)}
             onChange={(event) => goTo(Number(event.target.value))}
           />
           <div className="dial__years num" aria-hidden="true">
-            {YEARS.filter((year) => year * 12 >= min && year * 12 <= max).map(
-              (year) => (
+            {years.map((year) => (
                 <span
                   key={year}
                   style={{ "--at": place(year * 12) } as CSSProperties}
                 >
-                  {year}
+                  {YEARS.includes(year) ? year : null}
                 </span>
-              ),
-            )}
+            ))}
           </div>
+          {peeked && hinted ? (
+            <p
+              className="dial__peek"
+              aria-hidden="true"
+              style={{ "--at": place((peeked.from + peeked.to) / 2) } as CSSProperties}
+            >
+              <strong>{hinted.org}</strong> <span className="num">{hinted.range}</span>
+            </p>
+          ) : null}
         </div>
       </div>
     </section>

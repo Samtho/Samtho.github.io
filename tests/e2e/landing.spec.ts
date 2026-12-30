@@ -83,11 +83,14 @@ test.describe("carnet", () => {
     const back = page.locator(".badge__back");
     await expect(front).toContainText("13 años");
     await expect(back).toHaveAttribute("inert", "");
+    await expect(back).toBeHidden();
 
     await page.getByRole("button", { name: "Dale la vuelta" }).click();
     await expect(card).toHaveAttribute("data-flipped", "true");
     await expect(back).not.toHaveAttribute("inert", "");
     await expect(front).toHaveAttribute("inert", "");
+    await expect(front).toBeHidden();
+    await expect(back).toBeVisible();
 
     // Safari no enfoca un boton al tocarlo: aqui se llega con el teclado.
     await page.getByRole("button", { name: "Volver al frente" }).focus();
@@ -464,6 +467,58 @@ test.describe("idioma", () => {
   });
 });
 
+test.describe("detalles", () => {
+  test("cada seccion abre con su raya, numerada en orden", async ({ page }) => {
+    await page.goto("/");
+    const marks = await page.locator(".mark .num").allTextContents();
+    expect(marks).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+    await expect(page.locator("#timeline .mark")).toHaveText("07Trayectoria");
+  });
+
+  test("la cabecera senala la seccion que se lee", async ({ page, isMobile }) => {
+    test.skip(isMobile, "los enlaces estan en el menu");
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const current = page.locator('.nav__links [aria-current="true"]');
+    await expect(current).toHaveCount(0);
+    for (const [id, name] of [["about", "Sobre mí"], ["timeline", "Trayectoria"]] as const) {
+      await page.locator(`#${id}`).evaluate((node) => node.scrollIntoView());
+      await expect(current).toHaveText(name);
+    }
+  });
+
+  test("el dial dice que etapa hay debajo del raton sin moverse", async ({ page, isMobile }) => {
+    test.skip(isMobile, "sin raton en movil");
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const input = page.locator(".dial input");
+    await input.scrollIntoViewIfNeeded();
+    const before = await input.inputValue();
+    const box = await input.boundingBox();
+    if (!box) throw new Error("no se ve el dial");
+    await page.mouse.move(box.x + box.width * 0.45, box.y + box.height / 2);
+    await expect(page.locator(".dial__peek")).toContainText("Chattigo");
+    expect(await input.inputValue()).toBe(before);
+    await page.mouse.move(5, 5);
+    await expect(page.locator(".dial__peek")).toHaveCount(0);
+  });
+
+  test("al pasar por un puesto aparece el logo de la empresa", async ({ page, isMobile }) => {
+    test.skip(isMobile, "sin raton en movil");
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const row = page.locator("#timeline summary").first();
+    await expect(row.locator("img")).toHaveCSS("opacity", "0");
+    await row.hover();
+    await expect(row.locator("img")).toHaveCSS("opacity", "1");
+  });
+
+  test("el pie da la hora de Madrid", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".foot__time")).toHaveText(/^\d{2}:\d{2}$/);
+  });
+});
+
 test.describe("reglas de diseno", () => {
   for (const path of ["/", "/en/"]) {
     // 1181 es el primer ancho con todos los enlaces a la vista.
@@ -473,7 +528,7 @@ test.describe("reglas de diseno", () => {
         await page.goto(path);
         const report = await page.evaluate(() => {
           const wide = document.documentElement.clientWidth;
-          const inside = [...document.querySelectorAll("main *, header *")].filter((node) => {
+          const inside = [...document.querySelectorAll("main *, header *, footer *")].filter((node) => {
             const box = node.getBoundingClientRect();
             // Las tarjetas de logros se salen a proposito: se recorren de lado en su pista.
             return box.width > 0 && !node.closest("svg, .deck__track") && (box.right > wide + 1 || box.left < -1);

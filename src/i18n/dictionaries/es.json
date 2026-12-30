@@ -21,6 +21,17 @@
     "method": "Cómo trabajo",
     "timeline": "Trayectoria"
   },
+  "marks": {
+    "about": "Sobre mí",
+    "achievements": "Logros",
+    "apps": "Proyectos",
+    "capabilities": "Habilidades",
+    "method": "Método",
+    "mis-skills": "Skills de IA",
+    "timeline": "Trayectoria",
+    "faq": "Preguntas",
+    "contact": "Contacto"
+  },
   "companion": {
     "label": "Foto de Samuel Ortega. Escríbeme",
     "hints": {
@@ -227,5 +238,9 @@
     "ai": "IA aplicada",
     "agile": "agilidad",
     "stakeholders": "stakeholders"
+  },
+  "footer": {
+    "time": "Hora en Madrid",
+    "top": "Volver arriba"
   }
 }

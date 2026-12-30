@@ -1,14 +1,16 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { fill } from "@/lib/text";
 import type { AppView } from "@/lib/view";
+import { OutArrow } from "./Arrow";
 
 type Props = {
   apps: AppView[];
   dictionary: Dictionary["apps"];
+  mark: ReactNode;
 };
 
 /** La URL sin protocolo, como la pinta la barra de un navegador. */
@@ -18,7 +20,7 @@ const pretty = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "
  * Lista de apps a un lado y la elegida al otro. El iframe solo existe despues
  * de pulsar "Usar aqui": cargar las apps de golpe hunde el rendimiento.
  */
-export function Projects({ apps, dictionary }: Props) {
+export function Projects({ apps, dictionary, mark }: Props) {
   const [active, setActive] = useState(apps[0]?.id);
   const [running, setRunning] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -73,6 +75,7 @@ export function Projects({ apps, dictionary }: Props) {
 
   return (
     <section id="apps" ref={sectionRef} className="wrap block" aria-labelledby="apps-title">
+      {mark}
       <div className="head">
         <h2 id="apps-title">{dictionary.title}</h2>
         <p className="only-wide">{dictionary.lead}</p>
@@ -153,11 +156,13 @@ export function Projects({ apps, dictionary }: Props) {
                 {url ? (
                   <a className="btn alt app__open" href={url} target="_blank" rel="noreferrer">
                     {dictionary.open}
+                    <OutArrow />
                   </a>
                 ) : null}
                 {app.repoUrl ? (
                   <a className="link" href={app.repoUrl} target="_blank" rel="noreferrer">
                     {dictionary.repo}
+                    <OutArrow />
                   </a>
                 ) : null}
               </div>

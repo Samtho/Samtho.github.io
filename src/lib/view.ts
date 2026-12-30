@@ -272,6 +272,7 @@ export type BadgeView = {
   name: string;
   role: string;
   initials: string;
+  number: string;
   photo: string;
   rows: Array<{ label: string; value: string }>;
   facts: string[];
@@ -288,6 +289,7 @@ export function badgeView(locale: Locale, labels: Dictionary["badge"], now: numb
     name: profile.name,
     role: badge.role,
     initials: badge.initials,
+    number,
     photo: badge.photo,
     rows: [
       { label: labels.number, value: number },

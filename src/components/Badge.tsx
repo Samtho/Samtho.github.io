@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- export estatico: next/image no optimiza nada */
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import type { BadgeView } from "@/lib/view";
 
@@ -14,6 +14,7 @@ const SWING = [0, 5, -3.6, 2.4, -1.4, 0.7, 0].map((angle) => ({ rotate: `${angle
 export function Badge({ badge, dictionary }: Props) {
   const [flipped, setFlipped] = useState(false);
   const hangRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
 
   function swing() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -47,6 +48,22 @@ export function Badge({ badge, dictionary }: Props) {
     flip();
   }
 
+  // Se inclina hacia el puntero y el brillo lo sigue. Va por CSS, sin repintar React.
+  function tilt(x: number, y: number) {
+    tiltRef.current?.style.setProperty("--x", x.toFixed(3));
+    tiltRef.current?.style.setProperty("--y", y.toFixed(3));
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    tilt(
+      ((event.clientX - box.left) / box.width) * 2 - 1,
+      ((event.clientY - box.top) / box.height) * 2 - 1,
+    );
+  }
+
   const strap = `${badge.name} · ${badge.role} · `.repeat(2);
 
   return (
@@ -60,7 +77,8 @@ export function Badge({ badge, dictionary }: Props) {
           </div>
         </div>
         <div className="badge__clip" aria-hidden="true" />
-        <div className="badge__stage">
+        <div className="badge__stage" onPointerMove={onPointerMove} onPointerLeave={() => tilt(0, 0)}>
+          <div className="badge__tilt" ref={tiltRef}>
           <div className="badge__card" data-flipped={flipped} onClick={onCardClick}>
             <div className="badge__face" inert={flipped}>
               <div className="badge__top">
@@ -81,17 +99,24 @@ export function Badge({ badge, dictionary }: Props) {
                     </div>
                   ))}
                 </dl>
+                <div className="badge__foot" aria-hidden="true">
+                  <div>
                 <svg
                   className="badge__bars"
                   viewBox={`0 0 ${badge.barcode.width} 20`}
+                  // Un punto por modulo: mas estrecho o a medias, un lector no lo entiende.
+                  width={badge.barcode.width}
                   preserveAspectRatio="none"
                   shapeRendering="crispEdges"
-                  aria-hidden="true"
                 >
                   {badge.barcode.bars.map((bar) => (
                     <rect key={bar.x} x={bar.x} width={bar.width} height="20" />
                   ))}
                 </svg>
+                    <span className="num">{badge.number}</span>
+                  </div>
+                  <span className="badge__seal">{badge.initials}</span>
+                </div>
               </div>
             </div>
             <div className="badge__face badge__back" inert={!flipped}>
@@ -100,11 +125,16 @@ export function Badge({ badge, dictionary }: Props) {
                 <span>{badge.initials}</span>
               </div>
               <div className="badge__body">
-                <ul>
-                  {badge.facts.map((fact) => (
-                    <li key={fact}>{fact}</li>
+                <ol>
+                  {badge.facts.map((fact, index) => (
+                    <li key={fact}>
+                      <span className="num" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      {fact}
+                    </li>
                   ))}
-                </ul>
+                </ol>
                 <p className="badge__found">
                   {dictionary.found}{" "}
                   <a className="link" href="#contact-title">
@@ -113,6 +143,7 @@ export function Badge({ badge, dictionary }: Props) {
                 </p>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

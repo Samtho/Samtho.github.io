@@ -6,7 +6,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 export const ogSize = { width: 1200, height: 630 };
 
 /** Los tokens de globals.css en hexadecimal: aqui no se puede usar oklch. */
-const COLOR = { ink: "#0f1828", mist: "#f0f4fc", echo: "#bcd2f9", blue: "#1e59cd", deep: "#0e3685" };
+const COLOR = { ink: "#0f1828", mist: "#f0f4fc", echo: "#bcd2f9", blue: "#0e3685", deep: "#0a2560" };
 
 /** La senal de la portada, ya limpia. */
 function wave(shift: number): string {
