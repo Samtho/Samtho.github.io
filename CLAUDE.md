@@ -18,7 +18,8 @@ URL final: https://samtho.github.io
 
 - Next.js 16, App Router, Turbopack
 - TypeScript en modo strict
-- CSS propio en `src/app/globals.css`, sin Tailwind ni librería de componentes
+- CSS propio, sin Tailwind ni librería de componentes: `src/styles/system/` es la copia del design system de Sam y
+  `src/app/globals.css` lleva solo lo del portafolio
 - Zod para validar los datos de contenido
 - Vitest para tests unitarios, Playwright para end to end
 - Deploy: GitHub Pages vía GitHub Actions
@@ -311,6 +312,10 @@ scripts/            og, thumbs, serve (npm run preview)
 ## Diseño
 
 Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
+
+Colores, letra, curvas, botones, campos, rayas y listas vienen del design system (`Side Projects/design-system`, reglas en su
+`DESIGN.md`). `src/styles/system/` no se edita: el cambio se hace allá y se reinstala con su `install.mjs`. Hay test. Lo que
+`globals.css` escribe va fuera de una capa y le gana al sistema.
 
 - **Fondo blanco, siempre.** Sin tema oscuro, aunque el sistema lo pida.
 - **Un solo tono, 262.** Texto, fondos, sombras y acento cambian de luminosidad o

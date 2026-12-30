@@ -33,7 +33,7 @@ export function Capabilities({ items, dictionary, mark }: Props) {
       <h2 id="cap-title" className="phrase">
         {dictionary.before} <span className="phrase__word">{current.label}</span>
       </h2>
-      <fieldset className="words">
+      <fieldset className="choice words">
         <legend>{dictionary.legend}</legend>
         {items.map((item) => (
           <label key={item.tag}>

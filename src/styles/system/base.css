@@ -1,0 +1,67 @@
+/* Design system de Samuel Ortega. Base: lo que ya queda bien sin poner ninguna clase. */
+@layer system {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { overflow-x: clip; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  /*
+   * En un portatil una pagina se ve como al 90 % de zoom: asi la revisa Sam a
+   * 1512px. Vuelve a su tamano al llegar a 1680. Una app no lo necesita.
+   */
+  @media (min-width: 1100px) {
+    html:not([data-density="app"]) { font-size: clamp(90%, 0.9524vw, 100%); }
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--text-body)/1.6 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-density="app"] body { line-height: 1.5; }
+
+  h1, h2, h3, h4, p, ul, ol, dl, dd, blockquote, fieldset, figure { margin: 0; padding: 0; border: 0; }
+  ul, ol { list-style: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+  img, canvas, svg, iframe { display: block; }
+  img { max-width: 100%; height: auto; }
+  strong { font-weight: 600; }
+  dt { font-weight: 600; }
+  dd { margin-top: 2px; color: var(--soft); }
+  [hidden] { display: none !important; }
+
+  h1, h2 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.07; text-wrap: balance; }
+  [data-density="app"] :is(h1, h2) { letter-spacing: -0.025em; line-height: 1.2; }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-lead); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--wash-deep); color: var(--deep); }
+  ::placeholder { color: var(--soft); opacity: 1; }
+
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  /* Lo que no trae curva propia recibe una; un componente con la suya la conserva. */
+  :where(a, summary, [tabindex]):focus-visible { border-radius: var(--r-thumb); }
+
+  /* Cifras y fechas: monoespaciada, con cero cruzado, para que las columnas cuadren. */
+  .num {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-variant-numeric: slashed-zero tabular-nums;
+    font-feature-settings: "zero" 1;
+  }
+  /* Texto que se lee pero no se ve. */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, ::details-content, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+}

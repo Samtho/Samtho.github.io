@@ -43,17 +43,17 @@ export function ContactForm({ formKey, dictionary }: Props) {
 
   return (
     <form className="form" onSubmit={submit}>
-      <label>
+      <label className="field">
         {dictionary.name}
-        <input name="name" type="text" autoComplete="name" maxLength={120} required />
+        <input className="input" name="name" type="text" autoComplete="name" maxLength={120} required />
       </label>
-      <label>
+      <label className="field">
         {dictionary.email}
-        <input name="email" type="email" autoComplete="email" maxLength={200} required />
+        <input className="input" name="email" type="email" autoComplete="email" maxLength={200} required />
       </label>
-      <label className="form__wide">
+      <label className="field form__wide">
         {dictionary.message}
-        <textarea name="message" rows={5} maxLength={4000} required />
+        <textarea className="input" name="message" rows={5} maxLength={4000} required />
       </label>
       <input name="botcheck" type="checkbox" tabIndex={-1} aria-hidden="true" hidden />
       <div className="form__foot form__wide">

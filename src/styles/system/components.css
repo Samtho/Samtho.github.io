@@ -1,0 +1,371 @@
+/*
+ * Design system de Samuel Ortega. Componentes.
+ * Primero lo comun, despues lo de pagina y al final lo de aplicacion.
+ */
+@layer system {
+  /* ---------- Acciones ---------- */
+
+  /* El texto de un boton nunca se parte en dos lineas. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control);
+    padding: 0 var(--control-pad);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--blue);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--quick) var(--ease), transform var(--quick) var(--ease);
+  }
+  .btn:hover { background: var(--deep); }
+  .btn:active { transform: scale(0.97); }
+  .btn.alt { background: var(--wash); color: var(--deep); }
+  .btn.alt:hover { background: var(--wash-deep); }
+  .btn.danger { background: var(--red); }
+  .btn.danger:hover { background: var(--red-deep); }
+  .btn:disabled { background: none; box-shadow: inset 0 0 0 1.5px var(--wash-deep); color: var(--soft); cursor: not-allowed; }
+  .btn--icon { width: var(--control); padding-inline: 0; }
+
+  .btn svg, .link svg { flex: none; width: 1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--steady) var(--ease); }
+  .btn svg { margin-left: 7px; }
+  .btn svg:first-child:not(:last-child) { margin: 0 7px 0 -3px; }
+  /* Un simbolo suelto (LinkedIn) va relleno, no en trazo. */
+  .btn--icon svg { width: 19px; margin: 0; fill: currentColor; stroke: none; }
+  .link svg { display: inline-block; margin-left: 5px; vertical-align: -0.12em; }
+  /* Cada icono hace el gesto de lo que va a pasar: salir, bajar, subir, agregar. */
+  :is(.btn, .link):hover .out { transform: translate(2px, -2px); }
+  :is(.btn, .link):hover .jump { transform: translateY(3px); }
+  :is(.btn, .link):hover .jump--up { transform: translateY(-3px); }
+  :is(.btn, .link):hover .add { transform: rotate(90deg); }
+
+  .link {
+    padding: 0 0 2px;
+    border: 0;
+    background:
+      linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat,
+      linear-gradient(var(--echo), var(--echo)) 0 100% / 100% 1.5px no-repeat;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-size 0.4s var(--ease);
+  }
+  .link:hover { background-size: 100% 1.5px, 100% 1.5px; }
+
+  /* Boton redondo para avanzar, retroceder o cerrar. */
+  .round {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--control-small);
+    height: var(--control-small);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--deep);
+    box-shadow: var(--shadow-small);
+    cursor: pointer;
+    transition: background var(--quick) var(--ease);
+  }
+  .round:hover:not(:disabled) { background: var(--wash); }
+  .round:disabled { color: var(--faint); background: transparent; box-shadow: none; cursor: default; }
+  .round--quiet { background: none; box-shadow: none; color: var(--soft); }
+  .round--quiet:hover:not(:disabled) { color: var(--deep); }
+  .round svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Elegir ---------- */
+
+  /* Pastillas: .choice con radios para elegir una; .chip suelta para activar o filtrar. */
+  .choice { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .choice legend { padding: 0; margin-bottom: 14px; color: var(--soft); }
+  .choice label { position: relative; }
+  .choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .choice span, .chip {
+    display: block;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--mist);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--quick) var(--ease), color var(--quick) var(--ease);
+  }
+  [data-density="app"] :is(.choice span, .chip) { padding: 6px 14px; font-size: var(--text-ui); }
+  @media (pointer: coarse) { [data-density="app"] :is(.choice span, .chip) { padding-block: 11px; } }
+  .choice label:hover span, .chip:hover { background: var(--wash); }
+  .choice input:checked + span, .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--blue); color: #fff; }
+  .choice input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  /* Interruptor: <label class="switch"><input type="checkbox" role="switch"> texto</label> */
+  .switch { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; }
+  .switch input { appearance: none; flex: none; width: 42px; height: 26px; margin: 0; border-radius: var(--r-pill); background: var(--field); cursor: pointer; transition: background var(--quick) var(--ease); }
+  .switch input::before { content: ""; display: block; width: 20px; height: 20px; margin: 3px; border-radius: 50%; background: var(--paper); transition: translate var(--steady) var(--ease); }
+  .switch input:checked { background: var(--blue); }
+  .switch input:checked::before { translate: 16px 0; }
+
+  /* ---------- Escribir ---------- */
+
+  /* <label class="field">Nombre <input> <small>ayuda</small></label> */
+  .field { display: grid; gap: 6px; align-content: start; font-weight: 500; }
+  .field small { font-size: var(--text-small); font-weight: 400; line-height: 1.45; color: var(--soft); }
+  /* Campos cortos juntos: dos columnas si caben, una en el telefono. */
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 18px; }
+  .input {
+    width: 100%;
+    min-height: var(--control);
+    padding: 13px 16px;
+    border: 1px solid var(--field);
+    border-radius: var(--r-field);
+    background: var(--paper);
+    font-weight: 400;
+    line-height: 1.4;
+    transition: border-color var(--quick) var(--ease);
+  }
+  [data-density="app"] .input { padding: 8px 12px; }
+  .input:hover { border-color: var(--mid); }
+  textarea.input { min-height: 148px; resize: vertical; line-height: 1.5; }
+  [data-density="app"] textarea.input { min-height: 96px; }
+  select.input {
+    appearance: none;
+    padding-right: 38px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230e3685' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E") right 12px center / 18px no-repeat;
+  }
+  .input[aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+  .field .error { color: var(--red); font-weight: 500; }
+
+  /* ---------- Superficies ---------- */
+
+  /* La niebla agrupa una zona donde se hace algo. El blanco con sombra es un objeto. */
+  .panel { padding: clamp(22px, 3.4vw, 48px); border-radius: var(--r-panel); background: var(--mist); }
+  [data-density="app"] .panel { padding: 20px; }
+  .card { padding: 20px; border-radius: var(--r-card); background: var(--paper); box-shadow: 0 0 0 1px var(--line); }
+  .card--raised { box-shadow: var(--shadow), 0 0 0 1px var(--wash); }
+
+  /* Una captura o una app incrustada, dentro de su ventana. */
+  .win { overflow: hidden; border-radius: var(--r-card); background: var(--paper); box-shadow: var(--shadow), 0 0 0 1px var(--wash); }
+  .win__bar { overflow: hidden; padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--mist); color: var(--soft); font-size: var(--text-note); text-overflow: ellipsis; white-space: nowrap; }
+  .win__bar::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 46px; border-radius: 50%; background: var(--echo); box-shadow: 15px 0 0 var(--echo), 30px 0 0 var(--echo); }
+
+  /* Menu corto: <div popover class="menu"> */
+  .menu {
+    position: fixed;
+    inset: 80px 16px auto auto;
+    width: min(300px, calc(100vw - 32px));
+    margin: 0;
+    padding: 10px;
+    border: 0;
+    border-radius: var(--r-float);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow), 0 0 0 1px var(--wash);
+  }
+  .menu :is(a, button) { display: block; width: 100%; padding: 14px 16px; border: 0; border-radius: var(--r-inner); background: none; font-size: 1.125rem; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; }
+  [data-density="app"] .menu { width: 220px; padding: 6px; }
+  [data-density="app"] .menu :is(a, button) { padding: 8px 12px; font-size: var(--text-ui); }
+  .menu :is(a, button):hover { background: var(--mist); }
+  .menu a[aria-current] { background: var(--wash); color: var(--deep); }
+
+  /* Pegado al boton que lo abre. Donde el navegador no sabe hacerlo, sale arriba a la derecha. */
+  @supports (position-area: bottom) {
+    .menu--here { inset: auto; margin-block: 6px; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline; }
+  }
+
+  /* Ventana: <dialog class="dialog">. Escape y el foco los resuelve el navegador. */
+  .dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 28px; border: 0; border-radius: var(--r-float); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+  .dialog::backdrop { background: var(--veil); }
+  .dialog[open] { animation: arrive var(--slow) var(--ease); }
+  .dialog form { display: grid; gap: 18px; margin-top: 18px; }
+  .dialog .acts { justify-content: flex-end; margin-top: 6px; }
+
+  /* Etiqueta que aparece al detenerse. Nada importante vive solo aqui. */
+  .peek { z-index: 2; width: max-content; padding: 8px 14px; border-radius: var(--r-inner); background: var(--blue); color: #fff; font-size: var(--text-small); line-height: 1.35; text-align: center; pointer-events: none; animation: peek var(--quick) var(--ease); }
+
+  /* ---------- Contenido ---------- */
+
+  /* Raya, texto y mas: preguntas, puestos, detalles. <details class="fold"> */
+  .fold { margin-inline: -18px; padding-inline: 18px; border-radius: var(--r-item); transition: background var(--quick) var(--ease); }
+  .fold[open], details.fold:hover { background: var(--mist); }
+  .fold summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding-block: 14px; cursor: pointer; list-style: none; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold > p { max-width: 68ch; padding-bottom: 16px; color: var(--soft); }
+  .fold::details-content { block-size: 0; overflow: clip; transition: block-size var(--steady) var(--ease), content-visibility var(--steady) allow-discrete; }
+  .fold[open]::details-content { block-size: auto; }
+  .plus { width: 20px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; transition: rotate var(--steady) var(--ease); }
+  [open] > summary .plus { rotate: 45deg; }
+
+  /* Una idea por columna, separadas por una raya fina arriba. Sin cajas. */
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
+  .columns > * { padding-top: 16px; border-top: 1px solid var(--line); }
+  .columns p { margin-top: 6px; color: var(--soft); }
+
+  /* Estado corto. El icono o la palabra lo dicen; el color solo acompana. */
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--mist); color: var(--deep); font-size: var(--text-note); font-weight: 500; line-height: 1.6; white-space: nowrap; }
+  .tag--on { background: var(--wash); }
+  .tag--off { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+  .tag--alert { background: var(--red-wash); color: var(--red-deep); }
+  .tag svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Medida de 0 a 1 en --value. El numero va escrito al lado, siempre. */
+  .meter { height: 8px; border-radius: 4px; background: var(--wash); }
+  .meter::before { content: ""; display: block; width: calc(var(--value) * 100%); height: 100%; border-radius: 4px; background: var(--blue); transform-origin: 0 50%; animation: grow 0.7s var(--ease) backwards; }
+
+  /* ---------- La senal ----------
+   * La onda del portafolio. Se mueve mientras algo pasa, queda quieta cuando no.
+   * <span class="signal" role="status"><span class="sr">Cargando</span></span>
+   */
+  .signal { position: relative; display: block; width: 144px; height: 32px; mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+  .signal::before, .signal::after {
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='M-48 16c8.7-14.7 15.3-14.7 24 0s15.3 14.7 24 0 15.3-14.7 24 0 15.3 14.7 24 0 15.3-14.7 24 0 15.3 14.7 24 0'/%3E%3C/svg%3E");
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    mask: var(--wave) 0 50% / 48px 32px repeat-x;
+    animation: signal 1.1s linear infinite;
+  }
+  .signal::before { background: var(--echo); mask-position: 40px 50%; animation-name: signal-echo; }
+  .signal--still::before { display: none; }
+  .signal--still::after { height: 2px; inset: 15px 0 auto; mask: none; background: var(--trace); animation: none; }
+
+  /* ---------- Estados de una vista ---------- */
+
+  .empty { display: grid; justify-items: center; gap: 6px; padding: 56px 24px; border-radius: var(--r-panel); background: var(--mist); text-align: center; }
+  .empty p { max-width: 44ch; color: var(--soft); }
+  .empty .btn { margin-top: 14px; }
+
+  .notice { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 14px 18px; border-radius: var(--r-item); background: var(--mist); }
+  .notice > svg { width: 20px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .notice--alert { background: var(--red-wash); }
+  .notice--alert > svg { stroke: var(--red); }
+
+  .bone { display: block; height: 1em; border-radius: var(--r-thumb); background: var(--wash); animation: breathe 1.4s ease-in-out infinite alternate; }
+
+  /* Aviso que se va solo. Lo crea toast() de ui.js. */
+  .toast { position: fixed; inset: auto auto 24px 50%; translate: -50% 0; display: none; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 12px 20px; border: 0; border-radius: 24px; background: var(--ink); color: #fff; font-weight: 500; box-shadow: var(--shadow); }
+  .toast:popover-open { display: flex; animation: arrive var(--steady) var(--ease); }
+  .toast button { padding: 0; border: 0; background: none; color: var(--echo); font-weight: 600; cursor: pointer; }
+
+  /* ---------- Pagina ---------- */
+
+  .wrap { padding-inline: var(--edge); }
+  .section { padding-top: var(--section); }
+
+  /* Raya numerada que abre cada seccion. Solo en paginas que se leen en orden, nunca en una app. */
+  .mark { display: flex; align-items: center; gap: 12px; font-size: var(--text-small); font-weight: 500; line-height: 24px; white-space: nowrap; color: var(--soft); }
+  .mark .num { color: var(--blue); }
+  .mark::after { content: ""; flex: 1; height: 1px; margin-left: 4px; background: var(--line); transform-origin: 0 50%; }
+  @supports (animation-timeline: view()) {
+    .mark::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 16%; }
+  }
+
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 5vw, 72px); align-items: end; }
+  [data-density="app"] .head { align-items: baseline; }
+  .head p { max-width: 46ch; color: var(--soft); }
+  @media (max-width: 1000px) { .head { grid-template-columns: minmax(0, 1fr); } }
+
+  .skip { position: fixed; top: 12px; left: 12px; z-index: 60; padding: 10px 18px; border-radius: var(--r-pill); background: var(--blue); color: #fff; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+
+  /* ---------- Aplicacion ---------- */
+
+  /* Barra a la izquierda; en el telefono baja al pulgar. */
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100svh; }
+  .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; height: 100svh; padding: 20px 14px; background: var(--mist); }
+  .side__name { padding: 4px 12px 18px; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.025em; text-decoration: none; }
+  .side__item { display: flex; align-items: center; gap: 12px; min-height: var(--control); padding: 0 12px; border-radius: var(--r-item); color: var(--soft); font-weight: 500; text-decoration: none; transition: background var(--quick) var(--ease), color var(--quick) var(--ease); }
+  .side__item:hover { background: var(--wash); color: var(--ink); }
+  .side__item[aria-current] { background: var(--wash-deep); color: var(--deep); }
+  .side__item svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--steady) var(--ease); }
+  .side__item:hover svg { transform: translateY(-1.5px); }
+  .side__item .num { margin-left: auto; font-size: var(--text-note); }
+  .side__foot { margin-top: auto; }
+  .view { max-width: 1180px; width: 100%; padding: 28px var(--edge) 64px; }
+  .view__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .view__head p { margin-top: 4px; color: var(--soft); }
+
+  /* Cifras de cabecera: raya, numero, etiqueta. Tres o cuatro, nunca una pared. */
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 20px clamp(16px, 2.6vw, 32px); }
+  .figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 14px; border-top: 1px solid var(--line); }
+  .figures dt { font-weight: 400; color: var(--soft); }
+  .figures dd { margin: 0; color: var(--deep); font-family: var(--font-mono); font-size: 1.6875rem; font-weight: 500; font-variant-numeric: slashed-zero tabular-nums; letter-spacing: -0.03em; line-height: 1.3; }
+
+  /* Tabla. En el telefono cada fila se vuelve una ficha con la etiqueta de data-label. */
+  .records { width: 100%; border-collapse: collapse; }
+  .records th { padding: 0 12px 10px; font-size: var(--text-small); font-weight: 500; text-align: left; color: var(--soft); }
+  .records td { padding: 12px; border-top: 1px solid var(--line); }
+  .records :is(th, td):first-child { padding-left: 0; }
+  .records :is(th, td):last-child { padding-right: 0; }
+  .records .right { text-align: right; }
+  .records .right > .round { margin-left: auto; }
+  .records tbody tr { transition: background var(--quick) var(--ease); }
+  /* La niebla sobresale 14px con curva, igual que en .fold. Va en las celdas: un tr::before corre las columnas. */
+  @media (hover: hover) and (min-width: 681px) {
+    .records tbody tr:hover { background: linear-gradient(var(--mist) 0 0) 50% 100% / 100% calc(100% - 1px) no-repeat; }
+    .records td:is(:first-child, :last-child) { position: relative; }
+    .records tbody tr:hover td:is(:first-child, :last-child)::after { content: ""; position: absolute; inset: 0 auto 0 -14px; width: 14px; border-radius: var(--r-item) 0 0 var(--r-item); background: var(--mist); }
+    .records tbody tr:hover td:last-child::after { inset: 0 -14px 0 auto; border-radius: 0 var(--r-item) var(--r-item) 0; }
+  }
+
+  /*
+   * Barras de una sola serie. Cada li lleva --value de 0 a 1 y su dato en .peek.
+   * El aire de arriba es el sitio de la etiqueta de la barra mas alta.
+   */
+  .bars { display: flex; align-items: flex-end; gap: clamp(3px, 0.8vw, 10px); height: 224px; padding-top: 44px; border-bottom: 1px solid var(--field); }
+  .bars li { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; height: 100%; }
+  .bars li::before { content: ""; width: 62%; max-width: 22px; height: max(2px, calc(var(--value) * 100%)); border-radius: 4px 4px 0 0; background: var(--bar); transition: background var(--quick) var(--ease); }
+  .bars li[data-on="true"]::before, .bars li:is(:hover, :focus-visible)::before { background: var(--blue); }
+  .bars .peek { position: absolute; bottom: calc(var(--value) * 100% + 8px); display: none; }
+  /* En los extremos la etiqueta se pega al borde para no salirse. */
+  .bars li:first-child .peek { left: 0; }
+  .bars li:last-child .peek { right: 0; }
+  .bars li:is(:hover, :focus-visible) .peek { display: block; }
+  .bars + .axis { display: flex; gap: clamp(3px, 0.8vw, 10px); margin-top: 6px; font-size: var(--text-note); color: var(--soft); }
+  .axis > * { flex: 1; text-align: center; }
+
+  @media (max-width: 900px) {
+    .shell { display: block; padding-bottom: 76px; }
+    .side { position: fixed; inset: auto 0 0; z-index: 40; flex-direction: row; justify-content: space-around; gap: 4px; height: auto; padding: 6px 8px max(6px, env(safe-area-inset-bottom)); background: var(--paper); box-shadow: 0 -1px 0 var(--line); }
+    .side__name, .side__foot, .side__item .num { display: none; }
+    .side__item { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 4px; font-size: var(--text-note); }
+    .side__item[aria-current] { background: var(--wash); }
+    .toast { bottom: 88px; }
+  }
+  @media (max-width: 680px) {
+    .records, .records tbody { display: block; }
+    .records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .records tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .records td { padding: 0; border: 0; }
+    /* Arriba el nombre y el dato principal (data-key); debajo, el resto. */
+    .records td { order: 2; }
+    .records td:first-child { order: 0; flex: 1 1 calc(100% - 8rem - 14px); }
+    .records td[data-key] { order: 1; flex: 0 0 8rem; }
+    .records .right { margin-left: auto; }
+    /* El boton de la fila queda fijo a la derecha: todas las filas miden lo mismo. */
+    .records tr:has(td:last-child > .round) { position: relative; padding-right: 48px; }
+    .records td:last-child:has(> .round) { position: absolute; top: 50%; right: -12px; translate: 0 -50%; }
+    .records td[data-label]::before { content: attr(data-label) " "; font-family: var(--font-sans); font-weight: 400; color: var(--soft); }
+  }
+
+  @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes peek { from { opacity: 0; scale: 0.96; } }
+  @keyframes draw { from { transform: scaleX(0); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes signal { to { mask-position: 48px 50%; } }
+  @keyframes signal-echo { from { mask-position: 40px 50%; } to { mask-position: 88px 50%; } }
+  @keyframes breathe { to { opacity: 0.45; } }
+
+  /* Una animacion sin fin no se puede acortar: parpadearia. */
+  @media (prefers-reduced-motion: reduce) {
+    .signal::before, .signal::after, .bone { animation: none !important; }
+  }
+}

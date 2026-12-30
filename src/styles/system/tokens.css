@@ -1,0 +1,136 @@
+/*
+ * Design system de Samuel Ortega. Tokens.
+ * Sale del portafolio publicado el 30 de diciembre de 2026.
+ *
+ * Todo vive en la capa "system": lo que cada proyecto escriba fuera de una capa
+ * le gana siempre, sin pelear por especificidad. El orden deja sitio a Tailwind.
+ */
+@layer theme, base, system, components, utilities;
+
+@layer system {
+  :root {
+    color-scheme: light;
+
+    /*
+     * Un solo tono, 262. Si hace falta un color nuevo, sale de cambiar luminosidad
+     * o croma, nunca el tono. Va escrito y no en una variable para que Next pueda
+     * generar el color de respaldo de los navegadores que no entienden oklch.
+     */
+
+    /* Superficies, de la mas clara a la mas marcada */
+    --paper: #fff;
+    --mist: oklch(0.967 0.011 262);      /* panel, zona de trabajo */
+    --wash: oklch(0.925 0.032 262);      /* seleccion suave, boton secundario */
+    --wash-deep: oklch(0.885 0.048 262); /* el paso siguiente al pasar por encima */
+
+    /* Texto */
+    --ink: oklch(0.21 0.035 262);
+    --soft: oklch(0.45 0.035 262);
+    --faint: oklch(0.66 0.04 262);       /* solo controles desactivados */
+
+    /* Lineas */
+    --line: oklch(0.905 0.018 262);      /* separa, nunca decora */
+    --field: oklch(0.62 0.05 262);       /* borde de un campo: 3:1 sobre blanco */
+
+    /* Acento */
+    --blue: oklch(0.36 0.14 262);
+    --deep: oklch(0.29 0.115 262);
+    --mid: oklch(0.56 0.12 262);
+    --trace: oklch(0.84 0.055 262);      /* trazo o barra en reposo */
+    --bar: oklch(0.66 0.105 262);        /* dato en un grafico: 3:1 sobre blanco */
+    --echo: oklch(0.86 0.06 262);        /* la sombra de un trazo azul */
+
+    /* El rojo de la cinta del carnet. Solo cuando algo falla o se va a perder. */
+    --red: oklch(0.5 0.185 25);
+    --red-deep: oklch(0.42 0.16 25);
+    --red-wash: oklch(0.955 0.02 25);
+
+    /* Sombras: una sola luz, tenida del mismo tono */
+    --shadow-small: 0 1px 3px oklch(0.36 0.14 262 / 0.18);
+    --shadow-thumb: 0 6px 16px -8px oklch(0.36 0.14 262 / 0.45);
+    --shadow:
+      0 1px 2px oklch(0.36 0.14 262 / 0.1),
+      0 18px 40px -18px oklch(0.36 0.14 262 / 0.34);
+    --veil: oklch(0.21 0.035 262 / 0.55);
+
+    /* Letra */
+    --font-sans: var(--font-onest, "Onest"), system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains, "JetBrains Mono"), ui-monospace, monospace;
+    --text-h1: clamp(2.45rem, 4.75vw, 4.25rem);
+    --text-h2: clamp(2rem, 3.7vw, 3.35rem);
+    --text-title: clamp(1.5rem, 2.4vw, 2rem);
+    --text-subtitle: clamp(1.375rem, 2vw, 1.75rem);
+    --text-group: 1.3125rem;
+    --text-lead: 1.1875rem;
+    --text-body: 1.0625rem;
+    --text-ui: 1rem;
+    --text-small: 0.9375rem;
+    --text-note: 0.875rem;
+
+    /* Curvas, por el papel que cumple la pieza */
+    --r-panel: 28px;
+    --r-float: 20px;
+    --r-card: 18px;
+    --r-item: 16px;
+    --r-field: 14px;
+    --r-inner: 12px;
+    --r-thumb: 8px;
+    --r-pill: 999px;
+
+    /* Aire */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --section: clamp(80px, 9.5vw, 136px);
+    --edge: clamp(24px, 6.5vw, 72px);
+
+    /* Controles */
+    --control: 48px;
+    --control-small: 44px;
+    --control-pad: 22px;
+
+    /* Movimiento: responder, moverse, abrirse */
+    --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --quick: 0.2s;
+    --steady: 0.3s;
+    --slow: 0.45s;
+
+    interpolate-size: allow-keywords;
+  }
+
+  /*
+   * Densidad de aplicacion: una herramienta que se usa a diario. Mismos colores,
+   * misma letra, mismos gestos; todo un paso mas compacto.
+   */
+  :root[data-density="app"] {
+    --text-h1: 1.75rem;
+    --text-h2: 1.375rem;
+    --text-title: 1.375rem;
+    --text-subtitle: 1.1875rem;
+    --text-group: 1.0625rem;
+    --text-lead: 1.0625rem;
+    --text-body: 1rem;
+    --text-ui: 0.9375rem;
+    --text-small: 0.875rem;
+    --text-note: 0.8125rem;
+    --r-panel: 20px;
+    --r-float: 18px;
+    --r-card: 16px;
+    --r-item: 12px;
+    --r-field: 12px;
+    --r-inner: 10px;
+    --control: 40px;
+    --control-small: 36px;
+    --control-pad: 18px;
+    --section: 40px;
+    --edge: clamp(16px, 3vw, 40px);
+  }
+  /* Con el dedo no hay medio milimetro que valga. */
+  @media (pointer: coarse) {
+    :root[data-density="app"] { --control: 44px; --control-small: 44px; }
+  }
+}
