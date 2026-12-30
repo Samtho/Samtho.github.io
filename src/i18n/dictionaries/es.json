@@ -26,7 +26,7 @@
     "hints": {
       "overview": "Mueve el dial",
       "about": "Gira mi carnet",
-      "achievements": "Toca una cifra",
+      "achievements": "Pasa las tarjetas",
       "apps": "Pruébalas aquí",
       "capabilities": "Cambia la palabra",
       "method": "Toca el mapa",
@@ -73,8 +73,10 @@
   },
   "achievements": {
     "title": "Mis logros, en números",
-    "lead": "Toca una cifra y mira cómo llegué a ella.",
-    "list": "Mis logros"
+    "list": "Mis logros, se recorren de lado",
+    "position": "{value} de {total}",
+    "previous": "Logro anterior",
+    "next": "Logro siguiente"
   },
   "apps": {
     "title": "Apps que diseñé y publiqué",

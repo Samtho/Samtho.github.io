@@ -116,37 +116,56 @@ test.describe("carnet", () => {
 });
 
 test.describe("logros", () => {
-  test("todas las cifras a la vista y un solo logro abierto", async ({ page }) => {
+  const track = (page: Page) => page.locator(".deck__track");
+  const active = (page: Page) => page.locator('.deck__card[data-on="true"]');
+
+  test("los botones pasan por las seis tarjetas y cada una llega a verse entera", async ({ page }) => {
     await page.emulateMedia(calm);
-    for (const path of ["/", "/en/"]) {
-      await page.goto(path);
-      const wins = page.locator("#achievements");
-      await expect(wins.getByRole("tab")).toHaveCount(6);
-      await expect(wins.locator(".win-card:visible")).toHaveCount(1);
-      await expect(wins).not.toContainText("*");
+    await page.goto("/");
+    const next = page.getByRole("button", { name: "Logro siguiente" });
+    await track(page).scrollIntoViewIfNeeded();
+    const seen: string[] = [];
+    for (let step = 0; step < 6; step += 1) {
+      await expect(page.locator(".deck__nav")).toContainText(`${step + 1} de 6`);
+      await expect(active(page)).toHaveCount(1);
+      seen.push((await active(page).getAttribute("id")) ?? "");
+      const box = await active(page).boundingBox();
+      const wide = page.viewportSize()?.width ?? 0;
+      expect(box && box.x >= 0 && box.x + box.width <= wide + 1, seen.at(-1)).toBe(true);
+      if (step < 5) await next.click();
     }
+    expect(new Set(seen).size).toBe(6);
+    await expect(next).toBeDisabled();
   });
 
-  test("tocar una cifra o usar las flechas cambia el logro sin mover la pagina", async ({ page }) => {
+  test("arrastrar con el raton las mueve; la rueda vertical sigue bajando la pagina", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en el telefono se arrastra con el dedo");
     await page.emulateMedia(calm);
     await page.goto("/");
-    const wins = page.locator("#achievements");
-    const open = wins.locator(".win-card:visible");
-    const height = (await wins.boundingBox())?.height;
-    await wins.getByRole("tab", { name: /mentoría/ }).click();
-    await expect(open).toContainText("765 minutos");
-    await page.keyboard.press("ArrowRight");
-    await expect(open).toContainText("Scratch");
-    await page.keyboard.press("ArrowRight");
-    await expect(open).toContainText("Miro");
-    expect((await wins.boundingBox())?.height).toBe(height);
+    await track(page).scrollIntoViewIfNeeded();
+    const box = await track(page).boundingBox();
+    if (!box) throw new Error("sin pista");
+    const y = box.y + box.height / 2;
+    const left = () => track(page).evaluate((node) => node.scrollLeft);
+
+    const before = await page.evaluate(() => window.scrollY);
+    await page.mouse.move(box.x + 500, y);
+    await page.mouse.wheel(0, 120);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+    expect(await left()).toBe(0);
+
+    await page.mouse.down();
+    await page.mouse.move(box.x + 100, y, { steps: 5 });
+    await page.mouse.up();
+    expect(await left()).toBeGreaterThan(300);
   });
 
-  test("cabe entera en una pantalla de portatil", async ({ page, isMobile }) => {
-    test.skip(isMobile, "en el telefono se recorre");
-    await page.setViewportSize({ width: 1440, height: 800 });
+  test("tocar una tarjeta que asoma la trae", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en el telefono solo se ve una");
+    await page.emulateMedia(calm);
     await page.goto("/");
-    expect((await page.locator(".wins").boundingBox())?.height).toBeLessThan(520);
+    await page.locator("#bus-operators h3").click();
+    await expect(active(page)).toHaveAttribute("id", "bus-operators");
   });
 });
 
@@ -456,7 +475,8 @@ test.describe("reglas de diseno", () => {
           const wide = document.documentElement.clientWidth;
           const inside = [...document.querySelectorAll("main *, header *")].filter((node) => {
             const box = node.getBoundingClientRect();
-            return box.width > 0 && !node.closest("svg") && (box.right > wide + 1 || box.left < -1);
+            // Las tarjetas de logros se salen a proposito: se recorren de lado en su pista.
+            return box.width > 0 && !node.closest("svg, .deck__track") && (box.right > wide + 1 || box.left < -1);
           });
           const broken = [
             ...document.querySelectorAll(".btn, .chip, .words span, .apps__tabs button, .nav a:not(.companion__face)"),

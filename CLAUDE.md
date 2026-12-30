@@ -100,7 +100,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 |---|---|---|
 | `#overview` | Portada | El dial que recorre la trayectoria |
 | `#about` | Cómo llegué a producto | Girar el carnet |
-| `#achievements` | Mis logros, en números | Tocar una cifra y ver cómo se consiguió |
+| `#achievements` | Mis logros, en números | Pasar las tarjetas de lado |
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
 | `#method` | Cómo trabajo | El mapa de un Product Manager |
@@ -156,11 +156,12 @@ añadir uno hay que mirarlo: LinkedIn mostraba el de otra empresa en el BCV.
 
 ### Los logros (`src/data/achievements.ts`)
 
-Fórmula de Google: logré X, medido con Y, haciendo Z. `result` lleva X e Y, con las
-cifras entre asteriscos para resaltarlas; `how` lleva Z. `visual` es un dibujo pequeño con datos
-reales, nunca decorativo. Las seis cifras se ven a la vez y solo se lee un logro. La primera
-versión, con las seis frases en grande, no le gustó a Sam: parecía una página con zoom. Solo entra lo que tiene fuente y
-nada interno de Giunti: hay test. Las cifras de Miro y ADPList son del 30 de diciembre de 2026.
+Fórmula de Google: logré X (`title`), medido con Y (`figure`), haciendo Z (`how`). Solo
+entra lo que tiene fuente y nada interno de Giunti: hay test. Las cifras de Miro y ADPList
+son del 30 de diciembre de 2026.
+
+Son tarjetas en una pista que se recorre de lado, con botones, arrastrando o con el dedo. La
+rueda vertical nunca mueve la pista: Sam lo vio en otra web y le resultó raro.
 
 ### El mapa (`src/data/map.ts`)
 
@@ -271,7 +272,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
   Nada por debajo de peso 400.
 - Pocas líneas: se separa con espacio y fondos, no con filetes ni bordes.
 - El resaltado sobresale del texto y va detrás de las letras. Las comillas cuelgan.
-- El texto de un botón nunca se parte. Nada se desplaza de lado, desde 320px.
+- El texto de un botón nunca se parte. La página nunca se desplaza de lado, desde 320px. Solo lo hace la pista de los logros.
 - El anillo de foco no se quita nunca. Los estados se dicen con palabras.
 - Degradados con curva. Lo que se solapa se funde como un grupo.
 - `svh` para alturas. Animaciones por encima de 24 fps y `prefers-reduced-motion`.

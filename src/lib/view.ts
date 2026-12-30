@@ -246,53 +246,26 @@ export function clueViews(locale: Locale): ClueViews {
 
 export type AchievementView = {
   id: string;
+  icon: Achievement["icon"];
   figure: string;
-  label: string;
-  result: string;
+  unit?: string;
+  title: string;
+  place: string;
   how: string;
   proof?: { label: string; url: string };
-  visual:
-    | { kind: "bars"; caption: string; rows: Array<{ label: string; shown: string; share: number; main: boolean }> }
-    | { kind: "pairs"; caption: string; rows: Array<{ label: string; text: string }> }
-    | { kind: "dots" | "merge"; caption: string; count: number };
 };
 
 export function achievementViews(locale: Locale): AchievementView[] {
-  return achievements.map(({ id, figure, label, result, how, proof, visual }) => ({
+  return achievements.map(({ id, icon, figure, unit, title, place, how, proof }) => ({
     id,
+    icon,
     figure: figure[locale],
-    label: label[locale],
-    result: result[locale],
+    unit,
+    title: title[locale],
+    place: place[locale],
     how: how[locale],
     proof: proof ? { label: proof.label[locale], url: proof.url } : undefined,
-    visual: achievementVisual(visual, locale),
   }));
-}
-
-function achievementVisual(visual: Achievement["visual"], locale: Locale): AchievementView["visual"] {
-  const caption = visual.caption[locale];
-  switch (visual.kind) {
-    case "bars":
-      return {
-        kind: visual.kind,
-        caption,
-        rows: visual.rows.map((row) => ({
-          label: row.label[locale],
-          // "always": en espaniol 3000 saldria sin punto y el resto de la pagina lo lleva.
-          shown: `${row.value.toLocaleString(locale, { useGrouping: "always" })}${visual.suffix ?? ""}`,
-          share: row.value / visual.max,
-          main: row.main,
-        })),
-      };
-    case "pairs":
-      return {
-        kind: visual.kind,
-        caption,
-        rows: visual.rows.map((row) => ({ label: row.label[locale], text: row.text[locale] })),
-      };
-    default:
-      return { kind: visual.kind, caption, count: visual.count };
-  }
 }
 
 export type BadgeView = {

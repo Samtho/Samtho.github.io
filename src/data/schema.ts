@@ -356,35 +356,15 @@ export const metricSchema = z.object({
 });
 export type Metric = z.infer<typeof metricSchema>;
 
-/** El dibujo de un logro. Solo con datos reales, nunca decorativo. */
-export const achievementVisualSchema = z.discriminatedUnion("kind", [
-  z.object({
-    kind: z.literal("bars"),
-    caption: bilingualSchema,
-    /** El valor que llena la barra entera. */
-    max: z.number().positive(),
-    suffix: z.string().optional(),
-    rows: z
-      .array(z.object({ label: bilingualSchema, value: z.number().nonnegative(), main: z.boolean() }))
-      .min(2),
-  }),
-  z.object({
-    kind: z.literal("pairs"),
-    caption: bilingualSchema,
-    rows: z.array(z.object({ label: bilingualSchema, text: bilingualSchema })).min(2),
-  }),
-  z.object({ kind: z.literal("dots"), caption: bilingualSchema, count: z.number().int().min(2) }),
-  z.object({ kind: z.literal("merge"), caption: bilingualSchema, count: z.number().int().min(2) }),
-]);
-
-/** Un logro. Las cifras de `result` van entre asteriscos: "de *3,1* a *3,6*". */
+/** Un logro: `title` dice que consiguio, `figure` lo mide y `how` cuenta que hizo. */
 export const achievementSchema = z.object({
   id: z.string().min(1),
-  /** La cifra que se elige y lo que cuenta, en tres o cuatro palabras. */
+  icon: z.enum(["board", "bus", "target", "rise", "talk", "teach"]),
   figure: bilingualSchema,
-  label: bilingualSchema,
-  visual: achievementVisualSchema,
-  result: bilingualSchema,
+  /** Va mas pequenia, pegada a la cifra: "%" o "/5". */
+  unit: z.string().optional(),
+  title: bilingualSchema,
+  place: bilingualSchema,
   how: bilingualSchema,
   /** Donde se puede comprobar, si es publico. */
   proof: z.object({ label: bilingualSchema, url: z.url() }).optional(),

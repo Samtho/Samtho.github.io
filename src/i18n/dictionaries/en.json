@@ -26,7 +26,7 @@
     "hints": {
       "overview": "Move the dial",
       "about": "Flip my badge",
-      "achievements": "Tap a figure",
+      "achievements": "Swipe the cards",
       "apps": "Try them here",
       "capabilities": "Change the word",
       "method": "Tap the map",
@@ -73,8 +73,10 @@
   },
   "achievements": {
     "title": "My achievements, in numbers",
-    "lead": "Tap a figure and see how I got there.",
-    "list": "My achievements"
+    "list": "My achievements, scroll sideways",
+    "position": "{value} of {total}",
+    "previous": "Previous achievement",
+    "next": "Next achievement"
   },
   "apps": {
     "title": "Apps I designed and shipped",

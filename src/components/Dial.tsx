@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { centerOf, tune, type Segment } from "@/lib/dial";
 import type { Station } from "@/lib/view";
+import { Arrow } from "./Arrow";
 import { Wave } from "./Wave";
 
 type Props = {
@@ -171,13 +172,5 @@ export function Dial({ stations, segments, dictionary }: Props) {
         </div>
       </div>
     </section>
-  );
-}
-
-function Arrow({ back = false }: { back?: boolean }) {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d={back ? "M12.5 4.5 7 10l5.5 5.5" : "M7.5 4.5 13 10l-5.5 5.5"} />
-    </svg>
   );
 }
