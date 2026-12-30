@@ -16,6 +16,7 @@
     "label": "Main navigation",
     "menu": "Menu",
     "about": "About me",
+    "achievements": "Achievements",
     "apps": "Projects",
     "method": "How I work",
     "timeline": "Track record"
@@ -25,6 +26,7 @@
     "hints": {
       "overview": "Move the dial",
       "about": "How I started",
+      "achievements": "Tap a figure",
       "apps": "Try them here",
       "capabilities": "Change the word",
       "method": "Tap the map",
@@ -55,6 +57,11 @@
   "about": {
     "title": "How I got into product",
     "from": "from {value} to"
+  },
+  "achievements": {
+    "title": "My achievements, in numbers",
+    "lead": "Tap a figure and see how I got there.",
+    "list": "My achievements"
   },
   "apps": {
     "title": "Apps I designed and shipped",

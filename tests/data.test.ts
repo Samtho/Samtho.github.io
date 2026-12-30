@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { achievements } from "@/data/achievements";
 import { capabilities } from "@/data/capabilities";
 import { faq } from "@/data/faq";
 import { method } from "@/data/method";
@@ -19,6 +20,7 @@ import {
   dateSchema,
 } from "@/data/schema";
 import { timeline } from "@/data/timeline";
+import { splitFigures } from "@/lib/text";
 import { dataModules, walk } from "./helpers";
 import { z } from "zod";
 
@@ -60,6 +62,7 @@ describe("identificadores", () => {
     ["projects", projects],
     ["capabilities", capabilities],
     ["metrics", metrics],
+    ["achievements", achievements],
     ["faq", faq],
     ["method", method],
   ] as const;
@@ -79,6 +82,61 @@ describe("identificadores", () => {
   it("hay exactamente una competencia por cada tag del enum", () => {
     const tags = capabilities.map((capability) => capability.tag).sort();
     expect(tags).toEqual([...COMPETENCY_TAGS].sort());
+  });
+});
+
+describe("logros", () => {
+  const figures = (text: string) =>
+    splitFigures(text).filter((part) => part.figure).map((part) => part.text);
+  // 4.600 y 4,600 son la misma cifra escrita en cada idioma.
+  const digits = (text: string) => figures(text).map((figure) => figure.replace(/\D/g, ""));
+
+  it("cada uno resalta al menos una cifra y nada que no lo sea", () => {
+    for (const { id, result } of achievements) {
+      for (const text of [result.es, result.en]) {
+        expect(text.split("*").length % 2, `${id}: asteriscos sin pareja`).toBe(1);
+        expect(figures(text).length, id).toBeGreaterThan(0);
+        for (const figure of figures(text)) expect(figure, id).toMatch(/^[\d.,]+%?$/);
+      }
+    }
+  });
+
+  it("las cifras son las mismas en los dos idiomas", () => {
+    for (const { id, result, how } of achievements) {
+      expect(digits(result.en).sort(), id).toEqual(digits(result.es).sort());
+      const loose = (text: string) => (text.match(/\d[\d.,]*\d|\d/g) ?? []).map((n) => n.replace(/\D/g, "")).sort();
+      expect(loose(how.en), id).toEqual(loose(how.es));
+    }
+  });
+
+  it("la cifra que se elige es una de las de su frase", () => {
+    for (const { id, result, figure } of achievements) {
+      for (const locale of ["es", "en"] as const) {
+        expect(digits(result[locale]), id).toContain(figure[locale].replace(/\D/g, ""));
+      }
+    }
+  });
+
+  // Las barras y los puntos tienen que cuadrar con lo que dice la frase.
+  it("los dibujos no contradicen a la cifra", () => {
+    for (const { id, figure, visual } of achievements) {
+      const value = Number(figure.en.replace(/[^\d.]/g, ""));
+      if (visual.kind === "dots" || visual.kind === "merge") expect(visual.count, id).toBe(value);
+      if (visual.kind === "pairs") expect(visual.rows.length, id).toBe(value);
+      if (visual.kind !== "bars") continue;
+      const total = visual.rows.reduce((sum, row) => sum + row.value, 0);
+      const main = visual.rows.find((row) => row.main)?.value;
+      expect(main === value || total >= value, id).toBe(true);
+      for (const row of visual.rows) expect(row.value, id).toBeLessThanOrEqual(visual.max);
+    }
+  });
+
+  it("no cuentan nada interno del empleador actual", () => {
+    for (const { id, result, how } of achievements) {
+      for (const text of [result.es, result.en, how.es, how.en]) {
+        expect(text, id).not.toMatch(/giunti|galileo|magento/i);
+      }
+    }
   });
 });
 

@@ -13,7 +13,8 @@ import { entryRange, formatRange } from "@/lib/date";
 import { buildSegments } from "@/lib/dial";
 import { personJsonLd } from "@/lib/metadata";
 import { fill } from "@/lib/text";
-import { appViews, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
+import { achievementViews, appViews, clueViews, demoViews, evidence, mapViews, requestViews, stations, ticViews } from "@/lib/view";
+import { Achievements } from "./Achievements";
 import { Capabilities } from "./Capabilities";
 import { Certificate } from "./Certificate";
 import { Contact } from "./Contact";
@@ -102,6 +103,7 @@ export function Portfolio({ locale }: Props) {
           </div>
         </section>
 
+        <Achievements items={achievementViews(locale)} dictionary={t.achievements} />
         <Projects apps={appViews(locale)} dictionary={t.apps} />
         <Capabilities items={evidence(locale, t)} dictionary={t.capabilities} />
 

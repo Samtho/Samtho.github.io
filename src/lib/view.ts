@@ -1,8 +1,9 @@
+import { achievements } from "@/data/achievements";
 import { capabilities } from "@/data/capabilities";
 import { demos } from "@/data/demos";
 import { mapNodes } from "@/data/map";
 import { projectsByGroup, publicProjects } from "@/data/projects";
-import { COMPETENCY_TAGS, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
+import { COMPETENCY_TAGS, type Achievement, type CompetencyTag, type Demo, type Project, type Request, type TimelineEntry } from "@/data/schema";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { requests } from "@/data/sprint";
 import { tics, ticSample } from "@/data/tics";
@@ -237,4 +238,55 @@ export function clueViews(locale: Locale): ClueViews {
       date: meetingClues.date[locale],
     },
   };
+}
+
+export type AchievementView = {
+  id: string;
+  figure: string;
+  label: string;
+  result: string;
+  how: string;
+  proof?: { label: string; url: string };
+  visual:
+    | { kind: "bars"; caption: string; rows: Array<{ label: string; shown: string; share: number; main: boolean }> }
+    | { kind: "pairs"; caption: string; rows: Array<{ label: string; text: string }> }
+    | { kind: "dots" | "merge"; caption: string; count: number };
+};
+
+export function achievementViews(locale: Locale): AchievementView[] {
+  return achievements.map(({ id, figure, label, result, how, proof, visual }) => ({
+    id,
+    figure: figure[locale],
+    label: label[locale],
+    result: result[locale],
+    how: how[locale],
+    proof: proof ? { label: proof.label[locale], url: proof.url } : undefined,
+    visual: achievementVisual(visual, locale),
+  }));
+}
+
+function achievementVisual(visual: Achievement["visual"], locale: Locale): AchievementView["visual"] {
+  const caption = visual.caption[locale];
+  switch (visual.kind) {
+    case "bars":
+      return {
+        kind: visual.kind,
+        caption,
+        rows: visual.rows.map((row) => ({
+          label: row.label[locale],
+          // "always": en espaniol 3000 saldria sin punto y el resto de la pagina lo lleva.
+          shown: `${row.value.toLocaleString(locale, { useGrouping: "always" })}${visual.suffix ?? ""}`,
+          share: row.value / visual.max,
+          main: row.main,
+        })),
+      };
+    case "pairs":
+      return {
+        kind: visual.kind,
+        caption,
+        rows: visual.rows.map((row) => ({ label: row.label[locale], text: row.text[locale] })),
+      };
+    default:
+      return { kind: visual.kind, caption, count: visual.count };
+  }
 }

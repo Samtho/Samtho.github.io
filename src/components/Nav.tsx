@@ -12,7 +12,7 @@ type Props = {
   dictionary: Dictionary;
 };
 
-const LINKS = ["about", "apps", "method", "timeline"] as const;
+const LINKS = ["about", "achievements", "apps", "method", "timeline"] as const;
 
 export function Nav({ locale, name, photo, dictionary }: Props) {
   const menuRef = useRef<HTMLDivElement>(null);

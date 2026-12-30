@@ -5,18 +5,19 @@ import { faqItemSchema, type FaqItem } from "./schema";
  * Las preguntas que hace todo recruiter en los primeros cinco minutos.
  *
  * La de disponibilidad se quito a proposito: Sam esta empleado y esa
- * respuesta no compensa el riesgo de publicarla.
+ * respuesta no compensa el riesgo de publicarla. Por lo mismo no se pregunta que
+ * rol busca, sino hacia donde va su carrera.
  */
 export const faq: FaqItem[] = z.array(faqItemSchema).parse([
   {
-    id: "role",
+    id: "direction",
     question: {
-      es: "¿Qué tipo de rol buscas?",
-      en: "What kind of role are you looking for?",
+      es: "¿Hacia dónde va tu carrera?",
+      en: "Where is your career heading?",
     },
     answer: {
-      es: "Product Manager especializado en IA aplicada a producto. Me interesan equipos donde la IA forme parte del producto o del sistema de trabajo, no como capa de marketing.",
-      en: "A Product Manager focused on AI applied to the product. I am interested in teams where AI is part of the product or of the working system, not a marketing layer.",
+      es: "Hacia productos donde la IA cambia de verdad cómo trabaja la gente y donde producto participa en las decisiones del negocio. Hoy lo pongo en práctica en el ecommerce global de Giunti Psychometrics. Si tienes entre manos un reto así, escríbeme: siempre me interesa conversarlo.",
+      en: "Towards products where AI truly changes how people work and where product takes part in business decisions. Today I put that into practice in global ecommerce at Giunti Psychometrics. If you have a challenge like that on your hands, write to me: I am always interested in talking it through.",
     },
   },
   {

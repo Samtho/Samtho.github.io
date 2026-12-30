@@ -1,3 +1,4 @@
+import { achievements } from "@/data/achievements";
 import { capabilities } from "@/data/capabilities";
 import { greeting, meetingClues, ticketChecks } from "@/data/clues";
 import { demos } from "@/data/demos";
@@ -17,6 +18,7 @@ export const dataModules = [
   { file: "src/data/timeline.ts", value: timeline as unknown },
   { file: "src/data/projects.ts", value: projects as unknown },
   { file: "src/data/capabilities.ts", value: capabilities as unknown },
+  { file: "src/data/achievements.ts", value: achievements as unknown },
   { file: "src/data/metrics.ts", value: metrics as unknown },
   { file: "src/data/method.ts", value: method as unknown },
   { file: "src/data/faq.ts", value: faq as unknown },

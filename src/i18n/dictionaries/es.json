@@ -16,6 +16,7 @@
     "label": "Navegación principal",
     "menu": "Menú",
     "about": "Sobre mí",
+    "achievements": "Logros",
     "apps": "Proyectos",
     "method": "Cómo trabajo",
     "timeline": "Trayectoria"
@@ -25,6 +26,7 @@
     "hints": {
       "overview": "Mueve el dial",
       "about": "Así empecé",
+      "achievements": "Toca una cifra",
       "apps": "Pruébalas aquí",
       "capabilities": "Cambia la palabra",
       "method": "Toca el mapa",
@@ -55,6 +57,11 @@
   "about": {
     "title": "Cómo llegué a producto",
     "from": "de {value} a"
+  },
+  "achievements": {
+    "title": "Mis logros, en números",
+    "lead": "Toca una cifra y mira cómo llegué a ella.",
+    "list": "Mis logros"
   },
   "apps": {
     "title": "Apps que diseñé y publiqué",

@@ -2,7 +2,8 @@ import { z } from "zod";
 import { metricSchema, type Metric } from "./schema";
 
 /**
- * Numeros de la trayectoria. Las cuatro que Sam decidio publicar.
+ * Numeros de la trayectoria que Sam decidio publicar. El indice de agilidad
+ * vive en achievements.ts, con lo que hizo para moverlo.
  * Todas tienen que poder defenderse en una entrevista.
  */
 export const metrics: Metric[] = z.array(metricSchema).parse([
@@ -29,20 +30,6 @@ export const metrics: Metric[] = z.array(metricSchema).parse([
     label: {
       es: "certificaciones en marcos de producto y agilidad",
       en: "certifications in product and agile frameworks",
-    },
-  },
-  {
-    id: "agility-index",
-    value: 3.6,
-    baseline: 3.1,
-    suffix: "/5",
-    label: {
-      es: "índice de agilidad de equipo",
-      en: "team agility index",
-    },
-    source: {
-      es: "Medido con Scrum of Scrums en una organización del sector financiero.",
-      en: "Measured with Scrum of Scrums at a financial services organisation.",
     },
   },
 ]);

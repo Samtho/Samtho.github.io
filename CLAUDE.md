@@ -100,6 +100,7 @@ gimnasia de redirects en export estático y deja el español en la raíz.
 |---|---|---|
 | `#overview` | Portada | El dial que recorre la trayectoria |
 | `#about` | Cómo llegué a producto | Bio y cifras |
+| `#achievements` | Mis logros, en números | Tocar una cifra y ver cómo se consiguió |
 | `#apps` | Apps | Elegir una y usarla dentro de la página |
 | `#capabilities` | Un Product Manager que sabe de... | Cambiar la palabra y ver las pruebas |
 | `#method` | Cómo trabajo | El mapa de un Product Manager |
@@ -143,6 +144,14 @@ Cada etapa abre un hueco en el centro de la señal y ahí aparece su logo
 Wikimedia Commons y el de Inelectra de LinkedIn. Van en su color: es la única
 excepción al tono único, junto a la foto y las capturas de las apps. Antes de
 añadir uno hay que mirarlo: LinkedIn mostraba el de otra empresa en el BCV.
+
+### Los logros (`src/data/achievements.ts`)
+
+Fórmula de Google: logré X, medido con Y, haciendo Z. `result` lleva X e Y, con las
+cifras entre asteriscos para resaltarlas; `how` lleva Z. `visual` es un dibujo pequeño con datos
+reales, nunca decorativo. Las seis cifras se ven a la vez y solo se lee un logro. La primera
+versión, con las seis frases en grande, no le gustó a Sam: parecía una página con zoom. Solo entra lo que tiene fuente y
+nada interno de Giunti: hay test. Las cifras de Miro y ADPList son del 30 de diciembre de 2026.
 
 ### El mapa (`src/data/map.ts`)
 

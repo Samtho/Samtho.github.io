@@ -9,7 +9,6 @@ const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: "500",
   // Es secundaria: que no compita con la letra del titular.
   preload: false,
 });

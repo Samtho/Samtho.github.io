@@ -60,7 +60,7 @@ test.describe("proyectos", () => {
 
   test("Umbral solo se abre fuera", async ({ page }) => {
     await page.goto("/#umbral");
-    const panel = page.getByRole("tabpanel");
+    const panel = page.locator("#apps").getByRole("tabpanel");
     await expect(panel).toHaveAttribute("id", "umbral");
     await expect(panel.getByRole("button")).toHaveCount(0);
   });
@@ -70,7 +70,42 @@ test.describe("proyectos", () => {
     await page.getByRole("tab", { name: "Jano" }).focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("tab", { name: "Umbral" })).toBeFocused();
-    await expect(page.getByRole("tabpanel")).toHaveAttribute("id", "umbral");
+    await expect(page.locator("#apps").getByRole("tabpanel")).toHaveAttribute("id", "umbral");
+  });
+});
+
+test.describe("logros", () => {
+  test("todas las cifras a la vista y un solo logro abierto", async ({ page }) => {
+    await page.emulateMedia(calm);
+    for (const path of ["/", "/en/"]) {
+      await page.goto(path);
+      const wins = page.locator("#achievements");
+      await expect(wins.getByRole("tab")).toHaveCount(6);
+      await expect(wins.locator(".win-card:visible")).toHaveCount(1);
+      await expect(wins).not.toContainText("*");
+    }
+  });
+
+  test("tocar una cifra o usar las flechas cambia el logro sin mover la pagina", async ({ page }) => {
+    await page.emulateMedia(calm);
+    await page.goto("/");
+    const wins = page.locator("#achievements");
+    const open = wins.locator(".win-card:visible");
+    const height = (await wins.boundingBox())?.height;
+    await wins.getByRole("tab", { name: /mentoría/ }).click();
+    await expect(open).toContainText("765 minutos");
+    await page.keyboard.press("ArrowRight");
+    await expect(open).toContainText("Scratch");
+    await page.keyboard.press("ArrowRight");
+    await expect(open).toContainText("Miro");
+    expect((await wins.boundingBox())?.height).toBe(height);
+  });
+
+  test("cabe entera en una pantalla de portatil", async ({ page, isMobile }) => {
+    test.skip(isMobile, "en el telefono se recorre");
+    await page.setViewportSize({ width: 1440, height: 800 });
+    await page.goto("/");
+    expect((await page.locator(".wins").boundingBox())?.height).toBeLessThan(520);
   });
 });
 
@@ -81,7 +116,7 @@ test.describe("competencias", () => {
     await page.getByRole("radio", { name: "datos" }).check();
     await expect(page.getByRole("heading", { name: "Un Product Manager que sabe de datos" })).toBeVisible();
     await page.locator(".proof").getByRole("link", { name: /Panoplia/ }).click();
-    await expect(page.getByRole("tabpanel")).toHaveAttribute("id", "panoplia");
+    await expect(page.locator("#apps").getByRole("tabpanel")).toHaveAttribute("id", "panoplia");
     await expect(page).toHaveURL(/#panoplia$/);
   });
 });
@@ -371,7 +406,8 @@ test.describe("idioma", () => {
 
 test.describe("reglas de diseno", () => {
   for (const path of ["/", "/en/"]) {
-    for (const width of [320, 375, 768, 1024, 1440]) {
+    // 1181 es el primer ancho con todos los enlaces a la vista.
+    for (const width of [320, 375, 768, 1024, 1181, 1440]) {
       test(`${path} a ${width}: nada se sale y ningun boton se parte`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(path);
