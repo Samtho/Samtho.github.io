@@ -228,9 +228,13 @@ Ningún ejemplo sale del trabajo en un empleador.
 ### El formulario de contacto (`src/lib/form.ts`)
 
 Envía por Web3Forms, porque el sitio no tiene servidor. La clave (`formKey` en
-`profile.ts`) es pública por diseño. Va plegado por defecto. Sin clave se ve igual
-(decisión de Sam) y al enviar avisa de que no está conectado. Prohibido `mailto:` en toda la página: un test lo comprueba. Los tests
+`profile.ts`) es pública por diseño. Va plegado por defecto. Conectado el 30 de diciembre de 2026. Prohibido `mailto:` en toda la página: un test lo comprueba. Los tests
 nunca envían un mensaje de verdad.
+
+### El CV
+
+No se publica por ahora (decisión de Sam). No añadir el PDF al repositorio sin que lo pida: es público. El botón solo aparece si
+existe el archivo de `profile.cvPath`.
 
 ### Los certificados (`public/certs/`)
 
@@ -334,9 +338,7 @@ Reglas que pidió Sam. Las que se pueden medir tienen test en `tests/e2e`.
 
 - `TODO: Sam debe rellenar` nunca se renderiza. Es un dato que falta.
 - `[por definir]` ya no puede llegar a la página: un test rompe el build.
-- Falta la clave del formulario (`profile.formKey`). Conectarla antes de compartir la URL.
-- Faltan: una foto con más resolución, PDF del CV en `public/cv-samuel-ortega.pdf`
-  (el botón aparece solo cuando el archivo existe) y revisar el inglés.
+- Faltan: una foto con más resolución y revisar el inglés.
 
 ## Comandos
 

@@ -355,6 +355,12 @@ test.describe("contacto", () => {
     await expect(page.getByLabel("Tu mensaje")).toBeHidden();
   });
 
+  test("el CV no se ofrece mientras Sam no lo publique", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Descargar CV" })).toHaveCount(0);
+    expect((await request.get("/cv-samuel-ortega.pdf")).status()).toBe(404);
+  });
+
   test("Escribeme de la portada abre el formulario", async ({ page }) => {
     await page.emulateMedia(calm);
     await page.goto("/");

@@ -45,3 +45,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# El CV no se publica hasta que Sam lo pida
+/public/cv-*.pdf

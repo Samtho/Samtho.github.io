@@ -39,7 +39,6 @@ export const profile: Profile = profileSchema.parse({
   // Decisiones de Sam: el telefono no se publica y el blog personal
   // (thepandoramachine.blogspot.com) no se enlaza por ahora.
   cvPath: "/cv-samuel-ortega.pdf",
-  // Falta sacar la clave en web3forms.com. Sin ella el formulario se ve,
-  // pero al enviar avisa de que no esta conectado y ofrece copiar el correo.
-  formKey: undefined,
+  // Clave de Web3Forms. Es publica por disenio: solo sirve para escribirle a Sam.
+  formKey: "c71d197a-1766-488a-ad05-32b790ef0ec4",
 });
