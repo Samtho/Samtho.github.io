@@ -83,12 +83,12 @@ export const projects: Project[] = z.array(projectSchema).parse([
     group: "apps",
     name: "Aura Closet",
     tagline: {
-      es: "Prototipo de gestión de armario personal: inventario, outfits, calendario de uso y recomendaciones con IA.",
-      en: "A personal wardrobe management prototype: inventory, outfits, a wear calendar and AI recommendations.",
+      es: "Tu armario en una app con probador virtual: eliges las prendas y ves el look puesto en tu avatar.",
+      en: "Your wardrobe in an app with a virtual fitting room: pick the clothes and see the look on your avatar.",
     },
     description: {
-      es: "Prototipo funcional en un solo archivo HTML con persistencia en localStorage. Siete secciones conectadas entre sí: inventario de prendas, composición de outfits, calendario, ciclo de lavado, perfil de estilo y un motor de recomendaciones que combina reglas, datos de Open-Meteo y un narrador opcional con IA.",
-      en: "A working prototype in a single HTML file with localStorage persistence. Seven connected sections: garment inventory, outfit composition, calendar, laundry cycle, style profile and a recommendation engine combining rules, Open-Meteo data and an optional AI narrator.",
+      es: "Prototipo funcional con ocho secciones conectadas entre sí. El probador viste a un avatar con las prendas que eliges: los looks de ejemplo son míos y con tu foto más una clave de Gemini puedes generar los tuyos. Alrededor están el inventario, los outfits, el calendario, el lavado, el perfil de estilo y las recomendaciones con el clima real de Open-Meteo.",
+      en: "A working prototype with eight connected sections. The fitting room dresses an avatar in the clothes you pick: the sample looks are mine, and with your photo and a Gemini key you can generate your own. Around it sit the inventory, outfits, calendar, laundry cycle, style profile and recommendations based on live Open-Meteo weather.",
     },
     year: "2026",
     problem: {
@@ -97,10 +97,10 @@ export const projects: Project[] = z.array(projectSchema).parse([
     },
     role: { es: "Producto y desarrollo", en: "Product and development" },
     decision: {
-      es: "Motor de reglas con el clima real en vez de un modelo generativo. Una recomendación de ropa tiene que ser explicable y funcionar sin depender de una API de pago.",
-      en: "A rules engine fed by real weather instead of a generative model. A clothing recommendation has to be explainable, and it has to work without depending on a paid API.",
+      es: "IA solo donde aporta: generar la imagen del look. Las recomendaciones salen de reglas con el clima real, porque tienen que ser explicables y funcionar sin una API de pago.",
+      en: "AI only where it adds something: generating the picture of the look. Recommendations come from rules fed by real weather, because they have to be explainable and work without a paid API.",
     },
-    stack: ["HTML", "CSS", "JavaScript", "Open-Meteo"],
+    stack: ["HTML", "CSS", "JavaScript", "Gemini", "Open-Meteo"],
     tags: ["discovery", "ai"],
     liveUrl: "https://samtho.github.io/Aura-closet/",
     repoUrl: "https://github.com/Samtho/Aura-closet",

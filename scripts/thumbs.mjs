@@ -68,16 +68,11 @@ export const SHOTS = [
     slug: "aura-closet",
     project: "aura-closet",
     url: "https://samtho.github.io/Aura-closet/",
-    // Arranca con un tour de siete pasos encima del inventario. Se cierra
-    // con "Saltar tour", que pide confirmacion con un confirm() nativo.
-    async prepare(page) {
-      page.on("dialog", (dialog) => dialog.accept());
-      await page.getByRole("button", { name: /saltar tour/i }).first().click();
-    },
-    // El aviso de "tour completado" tarda unos segundos en irse.
-    settleMs: 6_000,
+    // Abre en el probador con un look de ejemplo. La foto entra con un fundido.
+    settleMs: 2_000,
     async verify(page) {
-      await page.getByRole("heading", { name: /^Inventario$/ }).waitFor({ timeout: 5_000 });
+      // Sin la foto, la app cae a un estado vacio que no vale como miniatura.
+      await page.locator('#srStage[data-state="exact"] #frAiResult:not([hidden])').waitFor({ timeout: 5_000 });
     },
   },
   {
