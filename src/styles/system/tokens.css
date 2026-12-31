@@ -51,7 +51,17 @@
     --shadow:
       0 1px 2px oklch(0.36 0.14 262 / 0.1),
       0 18px 40px -18px oklch(0.36 0.14 262 / 0.34);
-    --veil: oklch(0.21 0.035 262 / 0.55);
+
+    /*
+     * Vidrio: solo en lo que flota sobre contenido que se mueve (cabecera, barra de
+     * abajo, menu, aviso) y detras de una ventana. Nunca en botones, tarjetas ni texto.
+     * Con menos blanco que este, el texto de encima deja de leerse: hay test.
+     */
+    --glass: oklch(1 0 262 / 0.8);
+    --glass-ink: oklch(0.21 0.035 262 / 0.86);
+    --glass-blur: blur(20px) saturate(1.6);
+    --veil: oklch(0.21 0.035 262 / 0.28);
+    --veil-blur: blur(6px);
 
     /* Letra */
     --font-sans: var(--font-onest, "Onest"), system-ui, sans-serif;
@@ -73,6 +83,7 @@
     --r-card: 18px;
     --r-item: 16px;
     --r-field: 14px;
+    --r-control: var(--r-field);         /* boton y filtro: la misma curva que el campo de al lado */
     --r-inner: 12px;
     --r-thumb: 8px;
     --r-pill: 999px;
@@ -132,5 +143,12 @@
   /* Con el dedo no hay medio milimetro que valga. */
   @media (pointer: coarse) {
     :root[data-density="app"] { --control: 44px; --control-small: 44px; }
+  }
+  /* Quien pide menos transparencia, o un navegador que no desenfoca, ve fondo solido. */
+  @media (prefers-reduced-transparency: reduce) {
+    :root { --glass: var(--paper); --glass-ink: var(--ink); --glass-blur: none; --veil: oklch(0.21 0.035 262 / 0.55); --veil-blur: none; }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --glass: var(--paper); --glass-ink: var(--ink); --veil: oklch(0.21 0.035 262 / 0.55); }
   }
 }

@@ -12,7 +12,9 @@
 .block > .mark, .contact > .mark { margin-bottom: clamp(28px, 4vw, 48px); }
 
 /* Cabecera */
-.nav { position: sticky; top: 0; z-index: 50; background: var(--paper); }
+.nav { position: sticky; top: 0; z-index: 50; }
+/* El vidrio va en una capa aparte: puesto en .nav, la foto que acompana (fixed) dejaria de bajar con la pantalla. */
+.nav__bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 /* Cuanto llevas leido. Sin soporte del navegador, sencillamente no aparece. */
 @supports (animation-timeline: scroll()) {
   .nav::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--blue); transform-origin: 0 50%; animation: read linear both; animation-timeline: scroll(root); }
@@ -106,14 +108,14 @@
 .nav__name strong { font-weight: 500; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.15; }
 .nav__name span { font-size: var(--text-ui); line-height: 1.3; color: var(--soft); }
 .nav__links { position: relative; display: flex; gap: 4px; margin-left: auto; }
-.nav__links::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--wide, 0); border-radius: var(--r-pill); background: var(--wash); opacity: var(--on, 0); transform: translateX(var(--at, 0)); transition: transform var(--slow) var(--ease), width var(--slow) var(--ease), opacity var(--quick) var(--ease); }
+.nav__links::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--wide, 0); border-radius: var(--r-control); background: var(--wash); opacity: var(--on, 0); transform: translateX(var(--at, 0)); transition: transform var(--slow) var(--ease), width var(--slow) var(--ease), opacity var(--quick) var(--ease); }
 .nav__links a { position: relative; }
 .nav__links a[aria-current] { color: var(--deep); }
 .nav__links a[aria-current]:hover { background: none; }
 .menu a[aria-current] { background: var(--wash); color: var(--deep); }
 .nav__links a, .nav__lang {
   padding: 9px 14px;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -262,7 +264,7 @@
 .world__peek strong { display: block; }
 .world__peek span { display: block; font-size: var(--text-note); }
 .world ul { display: flex; flex-wrap: wrap; gap: 2px; margin: 16px 0 0 -10px; }
-.world button { padding: 7px 10px; border: 0; border-radius: var(--r-pill); background: none; color: var(--soft); font-size: var(--text-small); line-height: 1.4; cursor: pointer; transition: background var(--quick) var(--ease), color var(--quick) var(--ease); }
+.world button { padding: 7px 10px; border: 0; border-radius: var(--r-inner); background: none; color: var(--soft); font-size: var(--text-small); line-height: 1.4; cursor: pointer; transition: background var(--quick) var(--ease), color var(--quick) var(--ease); }
 .world button[data-on="true"] { background: var(--wash); color: var(--deep); }
 .facts small { display: block; margin-top: 2px; font-size: var(--text-small); line-height: 1.45; color: var(--soft); }
 
@@ -609,7 +611,7 @@ blockquote p { text-indent: -0.44em; color: var(--deep); }
 .case__tools li { display: flex; align-items: center; gap: 7px; }
 .case__tools img { width: 18px; height: 18px; object-fit: contain; }
 .case__scene { margin-top: -48px; }
-.case__scene button { display: block; margin: 6px 0 0 auto; min-height: 36px; font-size: var(--text-note); padding: 4px 10px; border: 0; border-radius: var(--r-pill); background: none; color: var(--deep); font-weight: 500; cursor: pointer; }
+.case__scene button { display: block; margin: 6px 0 0 auto; min-height: 36px; font-size: var(--text-note); padding: 4px 10px; border: 0; border-radius: var(--r-inner); background: none; color: var(--deep); font-weight: 500; cursor: pointer; }
 .case__scene button:hover { background: var(--mist); }
 /* El dibujo parte del final y la animacion cuenta como se llega: sin movimiento no hay nada que ocultar. */
 .scene { --t: 9s; width: 100%; height: auto; padding: 10px; border-radius: var(--r-float); background: var(--mist); }
@@ -847,7 +849,7 @@ details.fold > .cert .cert__peek { right: auto; left: calc(100% + 18px); }
   .cert__thumb:hover + .cert__peek, .cert__thumb:focus-visible + .cert__peek { display: block; }
 }
 .cert__full { max-width: min(1000px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 14px; border: 0; border-radius: var(--r-float); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
-.cert__full::backdrop { background: var(--veil); }
+.cert__full::backdrop { background: var(--veil); -webkit-backdrop-filter: var(--veil-blur); backdrop-filter: var(--veil-blur); }
 .cert__full img { width: auto; max-width: 100%; max-height: calc(100svh - 130px); margin-inline: auto; border-radius: 10px; }
 .cert__full .btn { display: flex; margin: 14px auto 0; }
 .cv__roles { padding-bottom: 18px; }
@@ -944,7 +946,7 @@ details.fold > .cert .cert__peek { right: auto; left: calc(100% + 18px); }
   .only-wide { display: none; }
   .apps { grid-template-columns: minmax(0, 1fr); }
   .apps__tabs { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-left: 0; }
-  .apps__tabs button { padding: 10px 16px; border-radius: var(--r-pill); background: var(--mist); font-size: var(--text-ui); color: var(--ink); }
+  .apps__tabs button { padding: 10px 16px; border-radius: var(--r-control); background: var(--mist); font-size: var(--text-ui); color: var(--ink); }
   .apps__tabs button[aria-selected="true"], .app__open.btn.alt { background: var(--blue); color: #fff; }
   .app__open.btn.alt:hover { background: var(--deep); }
 }

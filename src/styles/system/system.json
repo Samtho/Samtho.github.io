@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "next",
   "files": {
-    "tokens.css": "b628b6ba4d967cbb2877641493fed93da4023662d55f032175c0eff4f9f4a8d0",
+    "tokens.css": "f07e083d3f6fa5f934c19d42896252acec412054cd308139a5d1a172dcaf5da1",
     "base.css": "bbfa202ea9f5f0739f4cf45cd2ab32fe9a93f9f255f1ccd2a617bca668360dac",
-    "components.css": "ab20b33559f5d41502fcba7a73ddfde3b76b4252700d3a01db424f59b86d758a",
+    "components.css": "6f30fdb965ca855d3fd846abe0e0c7361e9cab48ab5941fd402b3d957e39fded",
     "ui.js": "ba10adf81061eb2a41e0f47b811de7af2d561eceaa45b1064d892937cbfc2cd2"
   }
 }

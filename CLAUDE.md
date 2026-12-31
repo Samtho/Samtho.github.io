@@ -317,6 +317,9 @@ Colores, letra, curvas, botones, campos, rayas y listas vienen del design system
 `DESIGN.md`). `src/styles/system/` no se edita: el cambio se hace allá y se reinstala con su `install.mjs`. Hay test. Lo que
 `globals.css` escribe va fuera de una capa y le gana al sistema.
 
+Botones y filtros llevan la curva de los campos (`--r-control`). La cabecera es de vidrio (`--glass`) en `.nav__bar::before`,
+nunca en `.nav`: ahí la foto que acompaña dejaría de bajar.
+
 - **Fondo blanco, siempre.** Sin tema oscuro, aunque el sistema lo pida.
 - **Un solo tono, 262.** Texto, fondos, sombras y acento cambian de luminosidad o
   croma, nunca de tono. Las sombras van teñidas.
